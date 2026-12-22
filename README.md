@@ -4,6 +4,8 @@
 
 <p align="center">The ShopOS website. Paper, scissors, a peacock with a tape measure.</p>
 
+<p align="center"><a href="https://saitec.github.io/shopos-wild/"><b>See it live</b></a></p>
+
 Average is free now. Every brand has the same tools, the same prompts and the same grey sheep. ShopOS rolls up creative studios and straps a jetpack to each, so that a brand can be the one that isn't average. This is the site that says so.
 
 ## Have a look
