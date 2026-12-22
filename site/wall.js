@@ -16,7 +16,7 @@ window.Wall = class {
     const key = this.tags.map(t => [t, t.w * (.82 + Math.random() * .36)]).sort((a, b) => b[1] - a[1]).map(a => a[0]);
     for (let s = 1; s > .2 && !got; s -= .02) {
       const px = 15 * s + 3, py = 11 * s + 3, gap = phone ? 5 : 9 * s, th = Math.min(112, 74) * s + py * 2, rows = Math.floor((end - top + gap) / (th + gap)); if (!rows) continue; const step = (end - top - th) / Math.max(1, rows - 1), spans = [];
-      for (let i = 0; i < rows; i++) { const y = top + i * step, hit = y + th > K.t && y < K.b; (hit ? [[mx, K.l], [K.r, W - mx]] : [[mx, W - mx]]).forEach(([a, b]) => { if (b - a > 40) spans.push({ a, b: !phone && y + th > H - 175 ? Math.min(b, W - 150) : b, y: y + th / 2, th, left: (!phone && y + th > H - 175 ? Math.min(b, W - 150) : b) - a + gap, in: [] }); }); }
+      for (let i = 0; i < rows; i++) { const y = top + i * step, hit = y + th > K.t && y < K.b; (hit ? [[mx, K.l], [K.r, W - mx]] : [[mx, W - mx]]).forEach(([a, b]) => { if (b - a > 40) spans.push({ a, b: !phone && y + th > H - 290 ? Math.min(b, W - 150) : b, y: y + th / 2, th, left: (!phone && y + th > H - 290 ? Math.min(b, W - 150) : b) - a + gap, in: [] }); }); }
       const ok = key.every(t => { const z = Math.min(s * .74, (th - py * 2) / t.h), tw = t.w * z + px * 2, sp = spans.reduce((m, o) => o.left / (o.b - o.a) > m.left / (m.b - m.a) && o.left >= tw + gap || m.left < tw + gap ? o : m); if (sp.left < tw + gap) return false; sp.left -= tw + gap; sp.in.push([t, tw, t.h * z + py * 2, z]); return true; });
       if (ok) got = { spans, gap };
     }
