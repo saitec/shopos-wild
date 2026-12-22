@@ -35,6 +35,7 @@ def poster(c,up,pic,lo,rest,i=''): return f'''<section class="sheet poster {c}"{
   {pic}
   {rest}
 </div></section>'''
+NAMES=''.join(f'<li>{n[0]}</li>' for n in __import__('json').loads(open('site/logos.js').read()[len('window.LOGOS='):-2])).replace('&','&amp;')
 HOW=dict(cosmix='drop',dressfolk='roll',oddgiraffe='sprout',necesera='wave',petsy='tumble',myavni='swing')
 CASES=[('pea','A pea pod with huge arms lifting a barbell made of two scoops of plant protein','cosmix','Cosmix','7x','growth in Shopify revenue','green','l'),
 ('camel','A camel wearing a silk saree and marigolds','dressfolk','Dressfolk','3x','return on festive ads','pink','r'),
@@ -59,7 +60,7 @@ html=f'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <title>ShopOS: keeping the internet alive and tasty</title>
-<meta name="claude:search" content="The ShopOS website as a paper-cutout scroll story. Forty identical ads wake up, a giant mouth eats a century of famous ads, a grandmother rolls up a ball of creative studios, a shop with a jetpack rides a compounding curve, six case studies march past as creatures, scissors cut the page in half, and a waiter takes your email under a silver cloche.">
+<meta name="claude:search" content="The ShopOS website as a paper-cutout scroll story. Forty identical ads wake up, a giant mouth eats a century of famous ads, a grandmother rolls up a ball of creative studios, thousands of ants in tiny hats work on one paper shop, six case studies march past as creatures, scissors cut the page in half, and a waiter takes your email under a silver cloche.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Keeping the internet alive and tasty. ShopOS is an AI lab that rolls up creative studios. We strap jetpacks to your brand.">
 <link rel="icon" href="img/shopos-mark-black.svg" type="image/svg+xml">
@@ -125,7 +126,7 @@ html=f'''<!DOCTYPE html>
 </div></section>
 </div>
 
-<!-- 7. how: the ball, the studios, the compounding -->
+<!-- 7. how: the ball, the studios, the brand and its agents -->
 <section class="sheet pin ball" id="rollup" data-pin style="--len:3.4"><div class="stage">
   <h2>{F('An AI lab|that','up',boil=True,k='slab')} {F('rolls up|studios.','lo',boil=True,k='tumble')}</h2>
   <canvas id="bigball" role="img" aria-label="A rolling ball picking up everything in its way: lamps, cameras, a knight's helmet, a piano accordion, a birthday cake, a whole shop"></canvas>
@@ -139,13 +140,11 @@ html=f'''<!DOCTYPE html>
   {book}
 </div></section>
 
-<section class="sheet pin grow" id="grow" data-pin style="--len:4.6"><div class="stage">
-  <h2>{F('It gets|better',k='sprout')} {F('each time.',k='sprout')}</h2>
-  <p class="count" aria-hidden="true"><b id="times">1.0x</b><span><span id="round">round 1</span><small>if each round is 20% better</small></span></p>
-  <p class="bang">Stop shopping for agencies. Start compounding creativity.</p>
-  <div class="loop" id="loop"><ol><li>Make the ad.</li><li>See who buys.</li><li>Make a better one.</li></ol><p>That's a reinforcement learning environment. Ours is built around your brand.</p></div>
-  <div class="bars" id="bars" aria-hidden="true"></div>
-  <div class="rider" id="rider" aria-hidden="true">{I('jetpack')}</div>
+<section class="sheet pin grow" id="grow" data-pin style="--len:4"><div class="stage">
+  <h2>{F('A brand is an','up',k='wave')} {F('RL environment','lo',boil=True,k='sprout')}</h2>
+  <p class="crew"><span class="sr">With tens, hundreds, or thousands of agents working on it.</span><span aria-hidden="true">with <b id="crew">tens</b> of agents working on it.</span></p>
+  <div class="brand" id="brand">{I('jetpack','A little paper shop')}</div>
+  <canvas id="ants" aria-hidden="true"></canvas>
 </div></section>
 
 <!-- 8. the outcome -->
@@ -154,7 +153,7 @@ html=f'''<!DOCTYPE html>
 
 <!-- 9. the brands -->
 <section class="sheet brands" id="brands"><div class="stage">
-  <ul class="orbit" id="orbit" aria-label="Some of our brands"></ul>
+  <canvas class="tags" id="tags" aria-hidden="true"></canvas><ul class="sr" aria-label="Brands we have worked with">{NAMES}</ul>
   <h2 id="keep" data-k="scatter">100+ brands at the table.</h2>
 </div></section>
 </div>
@@ -169,7 +168,7 @@ html=f'''<!DOCTYPE html>
 <section class="sheet pin show" id="show" data-pin style="--len:10" aria-label="Case studies"><div class="stage">
   <ol class="track" id="track">{panels}<li class="panel turn" style="--g:var(--orange)"><article>
       <h3>{F("Who's",k='swing')} {F("next?",boil=True)}</h3>
-      <div class="pitch"><p>We work with select brands whose ambition is as crazy as ours. <a href="stories.html">Read all the stories.</a></p><p class="btns"><a class="btn" href="tasting.html">Do this for my brand</a><button class="btn pale" id="shuffle" type="button">Shuffle</button></p></div>
+      <div class="pitch"><p>We work with select brands whose ambition is as crazy as ours. <a href="stories.html">Read all the stories.</a></p><p class="btns"><a class="btn" href="tasting.html">Do this for my brand</a></p></div>
       {MIX}
     </article></li></ol>
 </div></section>
@@ -217,11 +216,14 @@ html=f'''<!DOCTYPE html>
 <script defer src="ads.js"></script>
 <script defer src="reel.js"></script>
 <script defer src="yard.js"></script>
-<script defer src="orbit.js"></script>
+<script defer src="logos.js"></script>
+<script defer src="wall.js"></script>
+<script defer src="ants.js"></script>
 <script defer src="crumple.js"></script>
 <script defer src="ball.js"></script>
 <script defer src="book.js"></script>
 <script defer src="mix.js"></script>
+<script defer src="ascii.js"></script>
 <script defer src="app.js"></script>
 {hot}'''
 open('site/index.html','w').write(html);shutil.copy('tools/r9.css','site/style.css') if __import__('os').path.exists('tools/r9.css') else 0;print(len(html),html.count('—'))

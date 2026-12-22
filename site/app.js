@@ -14,9 +14,9 @@
   /* ---------- lights: off makes every face go weird ---------- */
   const WILD = new Set(['pearl-puffer-gloss', 'gogh-bomber', 'mona-hood-puffer', 'nefertiti-trench', 'david-pants', 'venusmilo-maxi-dress', 'rosie', 'sam', 'ducreux', 'nefertiti', 'napalps', 'elephant', 'cheetah', 'duck', 'gran', 'sheep']);
   const { isDark, lights, near: soon } = Kit;
-  const face = n => isDark() && WILD.has(n) ? 'img/night/' + n + '.webp' : src(n);
+  const face = n => isDark() && WILD.has(n) && n !== 'sheep' ? 'img/night/' + n + '.webp' : src(n);
   function faces() { $$('img').forEach(i => { const n = (i.getAttribute('src') || '').match(/^img\/(?:night\/)?([\w-]+)\.webp$/)?.[1]; if (n && WILD.has(n) && i.getAttribute('src') !== face(n)) i.src = face(n); }); }
-  Kit.onLights(() => { faces(); sayHand(); if (tears) tears.reset(); ask(); });
+  Kit.onLights(() => { faces(); paint(); sayHand(); if (tears) tears.reset(); ask(); });
 
   /* ---------- keeping (the internet, your brand, good ideas) alive and tasty ---------- */
   const KEEP = ['the internet', 'your brand', 'good ideas'], flicks = $$('.flick'); let kept = 0;
@@ -27,12 +27,16 @@
 
   /* ---------- the wall: every ad the same, then every one different ---------- */
   const wall = $('#wall'), LIVE = mix(['samosa', 'ducky', 'croissant', 'disco', 'cassette', 'toaster', 'hotdog', 'bananaphone', 'lava', 'glove', 'boot', 'pineapple', 'tiffin', 'egg', 'joystick', 'pug', 'cat', 'flamingo', 'frog', 'raccoon', 'llama', 'crab', 'telly', 'gnome', 'lobster', 'pancakes', 'cone', 'lips', 'spoon'].map(n => 'odd/' + n).concat(['burger', 'donut', 'melon', 'nigiri', 'pretzel', 'chilli', 'chai', 'cheese', 'lolly', 'cactus'].map(n => 'cast/' + n)));
+  // card colours for the wall: [paper, characters] with the lights on, then off. Quieter than the sections, so the cutouts do the shouting
+  const CARD = [['#dcb544', '#a67f12', '#6b4d10', '#d9a93a'], ['#d2705a', '#9c3d2a', '#702619', '#e0745c'], ['#a3bed6', '#6386a8', '#1d466e', '#79b0e0'], ['#dda3b3', '#ab6379', '#702c4a', '#e08aac'], ['#9fc3a4', '#5f8f69', '#1b5039', '#6fbd92'], ['#b9acd8', '#7c6ba8', '#443270', '#a68fe0'], ['#4a5da8', '#8fa0e0', '#0f1537', '#5a70d6'], ['#d79a5e', '#a2652a', '#6f3a14', '#e09350']];
+  const ascii = new Ascii(wall, calm); let typed = 0;
+  function paint() { ascii.lay($$('.tile:not(.me)', wall).map(el => { const c = CARD[el.dataset.c], n = isDark() ? 2 : 0; el.style.setProperty('--c', c[n]); return { el, ink: c[n + 1] }; })); $('.tile.me', wall).style.setProperty('--c', CARD[0][isDark() ? 2 : 0]); typed = innerWidth; }
   function buildWall() {
     const cols = small.matches ? 4 : 8, rows = small.matches ? 7 : 5; if (wall.dataset.n == cols) return; wall.dataset.n = cols; wall.style.setProperty('--cols', cols); let k = 0;
     const bx = small.matches ? 3 : 6, by = small.matches ? 1 : 0, far = Math.hypot(cols, rows); // the black sheep: the wall wakes up outward from here
-    wall.innerHTML = Array.from({ length: cols * rows }, (_, i) => { const x = i % cols, y = i / cols | 0, me = x === bx && y === by, at = me ? 0 : c01(.21 + Math.hypot(x - bx, y - by) / far * .85 + Math.random() * .06); return `<div class="tile${me ? ' me' : ''}" style="--i:${at.toFixed(3)};--c:${FILL[(x * 3 + y * 5) % 8]}"><div class="same">Elevate your everyday.</div><div class="live"><img src="${me ? 'img/tile-black.webp' : src(LIVE[k++])}" alt="" loading="lazy"></div></div>`; }).join('');
+    wall.innerHTML = Array.from({ length: cols * rows }, (_, i) => { const x = i % cols, y = i / cols | 0, me = x === bx && y === by, at = me ? 0 : c01(.21 + Math.hypot(x - bx, y - by) / far * .85 + Math.random() * .06); return `<div class="tile${me ? ' me' : ''}" data-c="${(x * 3 + y * 5) % 8}" style="--i:${at.toFixed(3)}"><div class="same">Elevate your everyday.</div><div class="live">${me ? '' : '<canvas aria-hidden="true"></canvas>'}<img src="${me ? 'img/tile-black.webp' : src(LIVE[k++])}" alt="" loading="lazy"></div></div>`; }).join(''); paint();
   }
-  buildWall(); small.addEventListener('change', buildWall);
+  buildWall(); addEventListener('resize', () => { if (innerWidth !== typed) paint(); }); small.addEventListener('change', buildWall);
 
   /* ---------- the greats: scattered, then swallowed ---------- */
   const adsBox = $('#ads'), gob = $('#gob'), FRAMES = $$('.gob img'), feast = $('#taste');
@@ -94,22 +98,15 @@
   // both hands flip over their own length as you scroll, palm up, palm down, two full turns, slowing each time they are the right way up
   function twirl(r) { const n = small.matches ? (vh / 2 - r.top - r.height / 2) / vh : -r.top / Math.max(1, r.height - vh), turn = 720 * (n - Math.sin(n * 12.5664) / 12.5664 * .7); hands.style.setProperty('--turn', turn.toFixed(1) + 'deg'); }
 
-  /* ---------- compounding: 24 rounds, each 20% taller than the last. Honest maths: height = 1.2 to the power of the round ---------- */
-  const N = 24, UNIT = .9, RATE = 1.2, barsBox = $('#bars'), rider = $('#rider'), times = $('#times'), round = $('#round'), steps = $$('#loop li');
-  const bars = Array.from({ length: N }, (_, i) => { // dead cardboard, then cracked earth with shoots, then moss, then jungle
-    const b = document.createElement('div'), k = i < 7 ? 'grey' : i < 13 ? 'sprout' : i < 18 ? 'moss' : 'leaf', g = c01((i - 8) / 15); b.className = 'bar'; b.dataset.b = k; b.style.cssText = `--x:${(i * 37) % 100}%;--z:${k === 'leaf' ? 34 : 15}vw;--tw:${(110 + g * 95).toFixed(0)}%;--f:${i % 2 ? -1 : 1};height:calc(${(UNIT * RATE ** (i + 1)).toFixed(2)}svh + 10px)`; b.innerHTML = '<s></s>' + (i > 8 ? '<img src="img/tex/tuft.webp" width="420" height="208" alt="" loading="lazy">' : ''); barsBox.append(b); return b; });
-  soon($('#grow'), () => bars.forEach(b => b.style.setProperty('--b', `url(img/tex/bar-${b.dataset.b}.webp)`)));
-  function climb(p) {
-    const r = c01((p - .04) / .76) * N, off = ease(c01((p - .82) / .16)), W = barsBox.clientWidth, v = RATE ** r, rw = rider.offsetWidth, rh = rider.offsetHeight;
-    bars.forEach((b, i) => { const t = c01(r - i), leafy = i > 8 ? 9 : 0; b.style.transform = `translateY(${((1 - ease(t)) * (101 + leafy * 6)).toFixed(2)}%)`; b.style.visibility = t ? 'visible' : 'hidden'; if (leafy) b.lastChild.style.scale = ease(c01(r - i - .4)).toFixed(3); });
-    times.textContent = (v < 10 ? v.toFixed(1) : Math.round(v)) + 'x'; round.textContent = 'round ' + Math.max(1, Math.round(r)); const lit = r >= N ? 3 : Math.floor(r * 3 / 2) % 3; steps.forEach((s, i) => s.classList.toggle('lit', lit === 3 || lit === i));
-    const x = Math.min(W - rw * .55, Math.max(rw * .5, r / N * W)) + off * rw * 1.6, y = vh - vh * UNIT / 100 * v - rh * .55 - off * vh * 1.1; // rides the top of the curve, then leaves the page
-    rider.style.transform = `translate(${(x - rw / 2).toFixed(1)}px,${(y - rh / 2 + Math.sin(p * 60) * 5).toFixed(1)}px) rotate(${(-4 + r * .9 + off * 10).toFixed(1)}deg)`;
+  /* ---------- a brand is an environment, and its agents go to work: tens, hundreds, thousands ---------- */
+  const brand = $('#brand'), crew = $('#crew'), ants = new Ants($('#ants'), brand, calm), CREW = ['tens', 'hundreds', 'thousands']; soon($('#grow'), () => ants.warm());
+  function hire(p) {
+    ants.set(p); const n = CREW[p < .28 ? 0 : p < .6 ? 1 : 2], big = ease(c01((p - .05) / .75)); if (crew.textContent !== n) { crew.textContent = n; crew.classList.remove('new'); void crew.offsetWidth; crew.classList.add('new'); }
+    brand.style.transform = `translateY(${(-ease(c01((p - .66) / .2)) * vh * .03).toFixed(1)}px) rotate(${(Math.sin(p * 70) * big * 2.4).toFixed(2)}deg) scale(${(.72 + big * .34).toFixed(3)})`; // by the end they have picked the whole shop up
   }
 
-  /* ---------- brands in orbit, each on its own snipped bit of paper ---------- */
-  const LOGOS = [["6th-street",220,130],["aditya-birla-lifestyle-brands",156,152],["agilitas",303,113],["ajio",348,101],["amazon-basics",199,130],["apparel-group",360,68],["armani-exchange",360,166],["babyshop",360,78],["beco",358,81],["blackberrys",360,45],["calvin-klein",360,57],["campus-sutra",181,120],["celio",360,78],["country-bean",360,54],["cred",154,183],["dekor",327,183],["derby-jeans",312,116],["dressfolk",360,33],["french-connection",178,33],["gap",191,142],["gerber",212,183],["giva",348,101],["gudhgrams",360,117],["hamleys",261,140],["john-player-special",92,106],["juicy-chemistry",360,83],["landmark-group",360,79],["lee-cooper",205,118],["libas",181,135],["lifestyle",360,51],["max",350,89],["mothercare",360,55],["myntra",356,116],["narayana-health",341,135],["nautica",360,51],["necesera",360,82],["nothing-phone",360,48],["odd-giraffe",280,69],["one8",152,183],["perfora",360,110],["petsy",258,101],["phool",360,113],["r-and-b",265,108],["r-for-rabbit",272,183],["raid-london",360,76],["shein",360,76],["sleepy-owl",360,131],["sonic-lamb",360,98],["splash",302,118],["story-tv",278,77],["the-bear-house",360,100],["tommy-hilfiger",360,20],["van-heusen",360,67],["wakefit",340,108],["wellversed",360,100]];
-  soon($('#brands'), () => new Orbit($('#brands .stage'), $('#orbit'), $('#keep'), mix(LOGOS.filter(l => !['dressfolk', 'odd-giraffe', 'necesera', 'petsy'].includes(l[0]))).map(([n, w, h]) => ['img/logos/' + n + '.webp', w, h, n.replace(/-/g, ' ')]), calm, snip));
+  /* ---------- the brands ---------- */
+  soon($('#brands'), () => new Wall($('#brands .stage'), $('#tags'), $('#keep'), calm));
 
   /* ---------- survival of the tastiest: one word at a time, slow while you read it, then the whole line lands ---------- */
   const cases = $('#cases'), words = calm.matches ? null : Type.words($$('.pass .fit')), lands = $$('h2 .fit', cases);
@@ -117,11 +114,11 @@
 
   /* ---------- case studies: sideways, one creature at a time ---------- */
   const show = $('#show'), track = $('#track'), panels = $$('.panel'), heads = panels.map(b => $('.fit', b));
-  const book = new Mix($('#mix'), calm.matches); let mixed = false; $('#shuffle').addEventListener('click', () => book.shuffle()); soon(show, () => book.warm());
+  const book = new Mix($('#mix'), calm.matches); soon(show, () => book.warm());
   const HOLD = .3; // how much of the scroll each case stays put for, on either side of its resting point
   function parade(p) {
     const n = panels.length - 1, at = p * n, i = Math.min(n - 1, at | 0), x = i + ease(c01((at - i - HOLD) / (1 - HOLD * 2)));
-    track.style.transform = `translateX(${(-x * innerWidth).toFixed(1)}px)`; panels.forEach((b, k) => { b.style.setProperty('--d', Math.max(-1.2, Math.min(1.2, k - x)).toFixed(3)); b.inert = Math.abs(k - x) > .5; if (k) type.drive(heads[k], c01(1.1 - (k - x) * 1.3)); }); if (n - x < .5 && !mixed) { mixed = true; book.shuffle(); } else if (n - x > .95) mixed = false;
+    track.style.transform = `translateX(${(-x * innerWidth).toFixed(1)}px)`; panels.forEach((b, k) => { b.style.setProperty('--d', Math.max(-1.2, Math.min(1.2, k - x)).toFixed(3)); b.inert = Math.abs(k - x) > .5; if (k) type.drive(heads[k], c01(1.1 - (k - x) * 1.3)); });
   }
   // stop between two cases and the page finishes the turn for you
   const goCase = (k, how) => { scrollTo({ top: show.getBoundingClientRect().top + scrollY + (show.offsetHeight - vh) * k / (panels.length - 1), behavior: how || 'smooth' }); };
@@ -180,11 +177,12 @@
   function tick() {
     queued = false;
     pins.forEach(s => { const r = s.getBoundingClientRect(), span = r.height - vh; s._p = span > 0 ? c01(-r.top / span) : 0; s._raw = r.top > 0 ? -r.top / vh * .1 : s._p; s._on = r.top < vh && r.bottom > 0; });
+    ascii.run(story._on && story._p > .42);
     if (story._on) {
       const p = story._p, f = p < .42 ? 0 : p < .47 ? .17 : .17 + .83 * c01((p - .47) / .13); wall.style.setProperty('--f', f.toFixed(3)); wallStage.classList.toggle('woke', f > .5);
       beats.forEach(b => { const on = p >= b.s && p < b.e; b.el.style.visibility = on || Math.abs(p - b.e) < .06 ? 'visible' : 'hidden'; b.el.classList.toggle('on', on && story.getBoundingClientRect().top < vh * .45); b.el.classList.toggle('gone', p >= b.e); }); late.classList.toggle('on', p >= +late.dataset.s);
     }
-    if (some._on) someone(some._p, some._raw); if (feast._on) eat(feast._raw); if (rollS._on) rollUp(rollS._p); if (grow._on) climb(grow._p); if (show._on) parade(show._p); if (cut._on) slice(cut._p);
+    if (some._on) someone(some._p, some._raw); if (feast._on) eat(feast._raw); if (rollS._on) rollUp(rollS._p); if (grow._on) hire(grow._p); if (show._on) parade(show._p); if (cut._on) slice(cut._p);
     showReel(cut._on && cut._p > .3);
     if (!calm.matches) posters.forEach(s => { const t = s.getBoundingClientRect().top; if (t < vh * 1.2) { const v = c01((vh - t) / (vh * .92)); s.style.setProperty('--in', v.toFixed(3)); s.classList.toggle('here', v > .9 || (v > .5 && s.classList.contains('here'))); } }); else posters.forEach(s => s.classList.add('here'));
     if (cases._on) survive(cases._p, cases._raw); if (tears && tears.frame(vh)) ask(); if (type.frame(vh)) ask(); { const r = mani.getBoundingClientRect(); if (!calm.matches && r.top < vh && r.bottom > 0) twirl(r); }
@@ -199,7 +197,7 @@
   /* ---------- the heap in the footer ---------- */
   const HEAP = mix([['sam', 1.1], ['milkmaid', 1.15], ['aldrin', 1.2], ['nefertiti', 1.05], ['mango', .75], ['fish', .9], ['pigeon', .8], ['boombox', .95], ['rickshaw', 1.15], ['cast/gander', 1], ['cast/lady', 1.05], ['cast/shade', .9], ['cast/helmet', .9], ['cast/monkey', .95], ['cast/cockatoo', .95], ['cast/chair', 1.05], ['cast/owl', .85], ['cast/hippo', .9], ['cast/bear', 1], ['cast/goat', .95], ['cast/sofa', 1.15], ['cast/mules', .85], ['cast/throne', 1.1]]);
   const bye = $('#bye'), yard = new Yard($('#yard'), $('#floor'), HEAP, face, calm); let dropped = 0;
-  new IntersectionObserver(es => { const e = es.at(-1); if (e.isIntersecting) { if (!dropped) { yard.fill(); dropped = innerWidth; } yard.run(); } else yard.stop(); }, { threshold: .12 }).observe(bye);
+  new IntersectionObserver(es => { const e = es.at(-1); if (e.isIntersecting) { if (!dropped) { yard.fill(); dropped = innerWidth; } yard.run(); } else yard.stop(); }, { threshold: .45 }).observe(bye);
   let rz; addEventListener('resize', () => { if (dropped && Math.abs(innerWidth - dropped) > 20) { clearTimeout(rz); rz = setTimeout(() => { dropped = innerWidth; yard.fill(); yard.wake(); }, 250); } });
 
   /* ---------- book a tasting: saved here if the page can save, otherwise a ready-made email ---------- */
@@ -241,7 +239,7 @@
   $('#makerShut').addEventListener('click', () => { shut = true; setMaker('peek'); makerBtn.focus({ preventScroll: true }); });
   ['pointermove', 'pointerdown', 'keydown', 'scroll'].forEach(t => addEventListener(t, () => { quietSince = Date.now(); if (t === 'scroll' && state() === 'loud' && !typing()) setMaker('peek'); }, { passive: true }));
   setInterval(() => { if (mode() !== 'taste' || swapping || booked || shut || typing() || document.hidden || nags >= 2 || Date.now() - quietSince < IDLE || near('#hi') || near('#bye') || [show, cut, grow].some(s => s._on)) return; if (state() === 'open' || state() === 'loud') return; nags++; setMaker('loud'); setTimeout(sprinkle, 300); }, 500);
-  sayHand(); const late0 = root.classList.contains('intro') && !calm.matches && scrollY < 50 ? 3300 : 0; setTimeout(() => setMaker('up'), 500 + late0); setTimeout(() => { waved = true; where(); }, calm.matches ? 600 : 3300 + late0); setTimeout(() => root.classList.remove('intro'), 5200);
+  sayHand(); const late0 = root.classList.contains('intro') && !calm.matches && scrollY < 50 ? 1300 : 0; setTimeout(() => setMaker('up'), 500 + late0); setTimeout(() => { waved = true; where(); }, calm.matches ? 600 : 2600 + late0); setTimeout(() => root.classList.remove('intro'), 2600);
 
   const hello = $('#hello'); if (matchMedia('(hover: hover)').matches) hello.addEventListener('pointermove', e => { if (calm.matches) return; hello.style.setProperty('--mx', (e.clientX / innerWidth - .5).toFixed(3)); hello.style.setProperty('--my', (e.clientY / innerHeight - .5).toFixed(3)); });
   if (!calm.matches) $$('.poster:not(.hero):not(.p5) h2').forEach(h => { h.setAttribute('aria-label', h.textContent.replace(/\s+/g, ' ').trim()); let n = 0; $$('.up', h).forEach(u => n = spell(u, n)); if (h.closest('.p2')) spell($('.lo', h)); });
@@ -254,4 +252,6 @@
     $$('.book li').forEach(e => { e.classList.add('rise'); seen.observe(e); });
   }
   faces(); measure(); tick();
+  /* ---------- fetch what is coming, in the order you will meet it, so nothing turns up late ---------- */
+  Kit.ahead(() => [() => { ants.warm(); book.warm(); }, ...HEAP.map(h => face(h[0])), 'img/logos.webp', 'img/reel-strip.webp', ...(innerWidth < 700 ? [] : [...WILD].filter(n => n !== 'sheep').map(n => isDark() ? src(n) : 'img/night/' + n + '.webp'))]);
 })();
