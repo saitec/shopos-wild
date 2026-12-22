@@ -1,0 +1,28 @@
+/* ShopOS design system, 2027 Paper 1.0. The small start: colours, type, paper, one scene, slips, buttons. Put fonts/ and img/tex/ next to it. The full site is style.css + sub.css. */
+@font-face{font-family:Bright;src:url(fonts/brightons.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Wiggle;src:url(fonts/wiggle-bold.woff2) format("woff2");font-weight:700;font-display:block}
+@font-face{font-family:News;src:url(fonts/newsreader.woff2) format("woff2");font-weight:400 600;font-display:swap}
+:root{color-scheme:light;
+  --ink:#14110f;--paper:#fffdf8;--yellow:#ffd21f;--sky:#a6d2ff;--red:#ff5a3c;--lilac:#cbb5ff;--orange:#ffa63d;--cobalt:#2f5bff;--pink:#ff9ec4;--green:#8fdda3;--beige:#e0d8c9;--black:#0c0c0c;
+  --on-cobalt:#fffdf8;--card:#fffdf8;--card-ink:#14110f;--marker:#fbf14f;
+  --cotton:url(img/tex/cotton.webp) 0 0/900px;--specks:url(img/tex/specks.webp) 0 0/900px;--dots:url(img/tex/dots.webp) 0 0/900px;
+  --edge:clamp(18px,4vw,64px);--rw:max(100vw,1300px);--rh:calc(var(--rw)*.0625);
+  --shadow:drop-shadow(0 2px 1px rgb(20 17 15/.22)) drop-shadow(0 14px 12px rgb(20 17 15/.2));--spring:cubic-bezier(.3,1.5,.5,1)}
+[data-theme="dark"]{color-scheme:dark;--ink:#fff3d6;--paper:#11142a;--yellow:#1b1d3d;--sky:#12305c;--red:#5c1523;--lilac:#35226b;--orange:#5a2c0b;--cobalt:#16246e;--pink:#5a1640;--green:#0e4434;--beige:#2b2a28;--on-cobalt:#fff3d6;--card:#fff8e6}
+*{box-sizing:border-box;margin:0}
+body{background:var(--cotton),var(--paper);color:var(--ink);font:400 clamp(1.18rem,.95rem + .72vw,1.85rem)/1.16 Bright,Impact,sans-serif;letter-spacing:.012em;overflow-x:clip}
+h1,h2,h3{font:700 1em/.84 Wiggle,Impact,sans-serif;text-transform:uppercase;font-feature-settings:"calt" 0}
+/* a scene: one flat paper, torn along the top. Set --g to its colour */
+.sheet{--g:var(--paper);position:relative;min-height:100svh;padding:12vh var(--edge) calc(var(--rh) + 30px);background:var(--cotton),var(--g);isolation:isolate;overflow-x:clip}
+.sheet+.sheet::before,.sheet+.sheet::after{content:"";position:absolute;left:50%;width:var(--rw);height:var(--rh);translate:-50% 0;bottom:calc(100% - 2px)}
+.sheet+.sheet::before{background:url(img/tex/rip1.webp) 0 0/100% 100%;filter:drop-shadow(0 -5px 4px rgb(20 17 15/.2))}.sheet+.sheet::after{background:var(--cotton),var(--g);-webkit-mask:url(img/tex/rip1m.webp) 0 0/100% 100%;mask:url(img/tex/rip1m.webp) 0 0/100% 100%}
+/* a headline that fills the width. --em is its measured width in ems: python fit.py "Your line" */
+.fit{display:block;white-space:nowrap;text-align:center;font:700 min(calc(var(--fill,92vw)/var(--em)),var(--cap,40svh))/.84 Wiggle,Impact,sans-serif;text-transform:uppercase;font-feature-settings:"calt" 0}
+.fit i{font-style:normal;display:inline-block;position:relative;isolation:isolate;color:var(--card-ink);padding:.12em .22em .04em;rotate:-2deg}.fit i::before{content:"";position:absolute;inset:-.1em -.1em -.12em;z-index:-1;background:url(img/tex/strip1.webp) 0 0/100% 100%}
+@keyframes boil{0%,33.32%{font-feature-settings:"calt" 0}33.33%,66.65%{font-feature-settings:"calt" 0,"ss01" 1}66.66%,100%{font-feature-settings:"calt" 0,"ss02" 1}}.boil{animation:boil 2.4s steps(1) infinite}
+.slip{background:var(--cotton),var(--card);color:var(--card-ink);padding:.8em 1em;rotate:-1.4deg;max-width:17em;filter:drop-shadow(0 10px 9px rgb(0 0 0/.22))}
+.btn{display:inline-block;background:var(--cotton),#14110f;color:#fffdf8;padding:.7em 1em .6em;text-decoration:none;border:0;font:inherit;rotate:-1.5deg;transition:rotate .15s,translate .15s}.btn.pale{background:var(--cotton),#fffdf8;color:#14110f;rotate:1.2deg}.btn:hover{rotate:0deg;translate:0 -3px}
+.mark{background:var(--marker);color:#14110f;padding:0 .2em}.star{height:80svh;width:auto;filter:var(--shadow)}
+.read{font:400 clamp(1.18rem,1.42vw,1.5rem)/1.52 News,Georgia,serif;max-width:42rem;letter-spacing:0}
+:focus-visible{outline:4px solid currentColor;outline-offset:4px}
+@media (prefers-reduced-motion:reduce){.boil{animation:none}.btn{transition:none}}

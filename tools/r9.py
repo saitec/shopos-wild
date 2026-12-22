@@ -1,0 +1,227 @@
+# round 9: writes site/index.html. F() measures each headline so it fills the width. Then: r9.css is copied to site/style.css
+import re,shutil
+from PIL import ImageFont,Image
+S=re.search(r'^S="(.*)"',open('tools/fonts.sh').read(),re.M)[1];f=ImageFont.truetype(S+'/wiggle/WiggleWiggle-Bold.otf',1000)
+w=lambda t:f.getlength(t.upper())/1000*1.02
+def F(t,c='',box=False,boil=False,k=''): # k: how it moves with the scroll, see type.js
+    L=t.split('|');pad=.44 if box else 0;one=w(' '.join(L))+pad;ph=max(map(w,L))+pad;b=' '.join(f'<b>{x}</b>' for x in L);b=f'<i>{b}</i>' if box else b
+    return f'<span class="fit {c}{" boil" if boil else ""}" style="--em:{one:.2f};--pem:{ph:.2f}"{f' data-k="{k}"' if k else ''}>{b}</span>'
+def I(n,alt='',c='',x='loading="lazy"'):
+    W,H=Image.open(f'site/img/{n}.webp').size;return f'<img{f" class={chr(34)}{c}{chr(34)}" if c else ""} src="img/{n}.webp" width="{W}" height="{H}" alt="{alt}" {x}>'
+clip=lambda n,c,alt='':f'<figure class="clip {c}">{I(n if n.startswith("case") else "sig/"+n,alt)}</figure>'
+v1=open('tools/v1.html').read();r7=open('tools/v7.html').read()
+march=re.search(r'<ol class="march".*?</ol>',r7,re.S)[0]
+STUDIOS=[('herd','elephant','An elephant in round glasses and a red turtleneck','https://content-factory-liard.vercel.app/herdunherd','patch-herdunherd','Herd Unherd','Creatives who address the elephant in the room: why can\'t AI do this?'),
+('cf','octopus','An octopus with a pencil, a brush, a camera, scissors and a coffee','https://content-factory-liard.vercel.app','patch-content-factory','Content Factory','Code that builds whole pages of short-form content, the kind people learn to trust.'),
+('crafeed','cheetah','A cheetah straightening its tie','https://content-factory-liard.vercel.app/crafeed','patch-crafeed','Crafeed','The bridge between creative strategy and performance. Better ads, and a lot more of them.'),
+('ktlg','peacock','A peacock in glasses with a tape measure','https://katalog-virid.vercel.app','patch-ktlg','KTLG','Recursive self-improvement for storefront visuals. Every picture learns from the last one.'),
+('sloosh','duck','A duck in a raincoat and red boots','https://sloosh.ai','patch-sloosh','Sloosh','A harness that makes your agents creative, and your brand with them.'),
+('lunch','hare','A hare with huge ears holding a tiffin','','patch-4lunches','4Lunches','Listening exercises that tell you what customers really say about your brand.')]
+# the hero's second line: a different wish on every refresh, in this order, starting from sales
+WISH=['More sales.','More customers.','More eyeballs.','More dollar,|dollar, dollar.','More repeat|orders.','More full carts.','More five-star|reviews.','More word|of mouth.','More sold out|signs.','More fans.']
+def wish(s):
+    L=s.split('|');return [L,round(w(' '.join(L))+.44,2),round(max(map(w,L))+.44,2)]
+WANTS='(function(){var W='+__import__('json').dumps([wish(s) for s in WISH],separators=(',',':'))+',n;try{n=(+(localStorage.getItem("shopos-wish")||-1)+1)%W.length;localStorage.setItem("shopos-wish",n)}catch(e){n=Math.floor(Math.random()*W.length)}var s=document.querySelector("#hello .lo"),x=W[n];s.style.setProperty("--em",x[1]);s.style.setProperty("--pem",x[2]);s.classList.toggle("two",x[1]>9);s.firstChild.innerHTML=x[0].map(function(b){return"<b>"+b+"</b>"}).join(" ")})()'
+def studio(c,pic,alt,url,mark,name,line):
+    named=' class="named"' if c in('herd','crafeed') else '';tag=f'a href="{url}"' if url else 'div';end='a' if url else 'div'
+    return f'<li class="s-{c}">{I(pic,alt,"beast")}<{tag} class="slab"><h3{named}>{I(mark,"" if named else name,"mark")}{f"<b>{name}</b>" if named else ""}</h3><p>{line}</p></{end}></li>'
+book='<ul class="book" id="book">'+''.join(studio(*s) for s in STUDIOS)+f'''<li class="s-new">{I("cast/goose","A goose in a hard hat in front of a half-built studio","beast")}<a class="slab" href="mailto:hi@shopos.ai?subject=I%27m%20building%20a%20creative%20studio"><h3>Building a creative studio?</h3><p>Say hi. If we're impressed, there's a term sheet in your hands within two weeks of us getting to know you.</p><span class="btn">Say hi</span></a></li></ul>'''
+maker=re.search(r'<aside class="maker".*?</aside>',r7,re.S)[0];hot=r7[r7.index('<script type="module">'):]
+motto='<span class="sr">Keeping the internet alive and tasty.</span><span aria-hidden="true">Keeping <span class="flick">the internet</span> alive and tasty.</span>'
+# the mix and match book: three strips of pages on one wire. mix.js turns them
+MIX='<div class="mix" id="mix"><p class="dub" role="status"><span>This one is called</span> <b>Eleminster</b></p>'+''.join(f'<button type="button" class="strip s{i}" aria-label="Change the {n}"></button>' for i,n in enumerate(('head','middle','legs')))+'<i class="wire" aria-hidden="true"></i></div>'
+def poster(c,up,pic,lo,rest,i=''): return f'''<section class="sheet poster {c}"{f' id="{i}"' if i else ''}><div class="stage">
+  <h2>{up} {lo}</h2>
+  {pic}
+  {rest}
+</div></section>'''
+HOW=dict(cosmix='drop',dressfolk='roll',oddgiraffe='sprout',necesera='wave',petsy='tumble',myavni='swing')
+CASES=[('pea','A pea pod with huge arms lifting a barbell made of two scoops of plant protein','cosmix','Cosmix','7x','growth in Shopify revenue','green','l'),
+('camel','A camel wearing a silk saree and marigolds','dressfolk','Dressfolk','3x','return on festive ads','pink','r'),
+('giraffe','A giraffe in a cardigan balancing a tower of notebooks','oddgiraffe','Odd Giraffe','120%','growth in revenue','sky','l'),
+('sloth','A sloth in satin pyjamas on a beanbag','necesera','NeceSera','2x','revenue, at a lower cost per order','lilac','r'),
+('corgi','A corgi in a cape and sunglasses on a skateboard','petsy','Petsy','Less','spent to win every new customer','yellow','l'),
+('polar','A polar bear hugging a hot water bottle','myavni','My Avni','40%','more customers coming back','red','r')]
+LG=dict(cosmix=('cosmix.svg',160,30),dressfolk=('dressfolk.webp',),oddgiraffe=('odd-giraffe.webp',),necesera=('necesera.webp',),petsy=('petsy.webp',),myavni=('my-avni.webp',))
+def logo(cid,name):
+    f=LG[cid];W,H=f[1:] if len(f)>1 else Image.open('site/img/logos/'+f[0]).size;k=min(1,(W/H/3.4)**.5 if W/H<3.4 else 1)
+    return f'<img class="client" src="img/logos/{f[0]}" width="{W}" height="{H}" alt="{name}" style="--lk:{k:.2f}">'
+panels=''.join(f'''<li class="panel {side}" data-case="{cid}" style="--g:var(--{g})"><article>
+      <p class="num">{F(n,k=HOW[cid])}</p>
+      <div class="tale"><h3>{logo(cid,name)}</h3><p>{what}</p><a class="btn read" href="case-{cid}.html" aria-label="Read the case study: {name}">Read the case study</a></div>
+      {I("cast/"+pic,alt,"star "+pic)}
+      {clip("case-"+cid,"proof","")}
+    </article></li>
+    ''' for pic,alt,cid,name,n,what,g,side in CASES)
+paper=f'<p class="k-say">Brands get stiff.<br>Scissors help.</p><p class="pa">{F("Time to")}</p><p class="pb">{F("cut loose.")}</p>'
+html=f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ShopOS: keeping the internet alive and tasty</title>
+<meta name="claude:search" content="The ShopOS website as a paper-cutout scroll story. Forty identical ads wake up, a giant mouth eats a century of famous ads, a grandmother rolls up a ball of creative studios, a shop with a jetpack rides a compounding curve, six case studies march past as creatures, scissors cut the page in half, and a waiter takes your email under a silver cloche.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Keeping the internet alive and tasty. ShopOS is an AI lab that rolls up creative studios. We strap jetpacks to your brand.">
+<link rel="icon" href="img/shopos-mark-black.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/wiggle-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/brightons.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/tex/cotton.webp" as="image">
+<link rel="preload" href="img/tex/strip1.webp" as="image">
+<link rel="stylesheet" href="style.css">
+<script>try{{var t=localStorage.getItem('shopos-lamp');if(t)document.documentElement.dataset.theme=t}}catch(e){{}};if(!location.hash)document.documentElement.classList.add('intro')</script>
+</head>
+<body>
+<a class="skip" href="#dead">Skip to the story</a>
+<header class="top">
+  <a class="logo" href="#hello" aria-label="ShopOS, back to the top"><span class="wordmark" role="img" aria-label="ShopOS"></span></a>
+  <nav aria-label="Main"><a href="theory.html">Why</a><a href="stories.html">Work</a><a href="#studios">Studios</a><a href="tasting.html">Book a tasting</a></nav>
+</header>
+<main>
+
+<div class="stack">
+<!-- 1. hello -->
+<section class="sheet poster hero" id="hello"><div class="stage">
+  <h1>{F('Great|taste.','up',boil=True)} {F('More sales.','lo',True,True)}</h1>
+  <script>{WANTS}</script>
+  {I('pearl-puffer-gloss','Girl with a Pearl Earring, cut out of paper, wearing a glossy black puffer jacket','pic','fetchpriority="high"')}
+  <p class="motto">{motto}</p>
+  <div class="say"><p>An AI lab that rolls up creative studios. We strap jetpacks to your brand.</p><a class="btn" href="tasting.html">Come in for a tasting</a></div>
+</div></section>
+
+<!-- 2. where everything is going -->
+{poster('d1',F('Dead|Internet','up'),I('deadpc','An old beige computer lying in a small coffin with lilies','pic'),F('Theory.','lo',True),'<p class="say">In 2021, a forum post said the web was mostly bots talking to bots. Everyone laughed. Scrolled lately?</p>'+clip('lowquality','c1','A wall of video thumbnails with the words: enter low quality title here for maximum engagement')+clip('hopescroll','c2','A person at a desk under the word hopescrolling'),'dead')}
+
+<!-- 3. the wall: every ad the same, then every one alive -->
+<section class="sheet pin story" id="story" data-pin style="--len:6"><div class="stage">
+  <div class="wall" id="wall" aria-hidden="true"></div>
+  <div class="beat" data-s="-1" data-e=".25"><h2><span>Now every brand</span> <span>has the same tools.</span></h2><p class="chip">Same models. Same prompts. Same ad, forty times.</p></div>
+  <div class="beat" data-s=".25" data-e=".43"><h2 class="big"><span>The middle is where</span> <span>brands go to die.</span></h2></div>
+  <div class="beat lit" data-s=".6" data-e="2"><h2><span>But what if</span> <span>the internet was</span> <span class="huge">alive?</span> <span class="huge late" data-s=".78">And tasty?</span></h2>{I('alivepc','The same computer, alive again, dancing in red clogs','dancer')}</div>
+</div></section>
+</div>
+
+<!-- 4. what AI still needs -->
+<section class="sheet mani" id="needs"><div class="stage">
+  <p class="m1">AI can make anything. It can't tell you what's good.</p>
+  <h2 class="m2"><span data-k="spread">It still takes</span> <span class="flip" id="flip">{I('hand-adam','','ha')}<b>good humans</b>{I('hand-god','','hg')}</span> <span data-k="scatter">to make something magical.</span></h2>
+  {clip('unicorn','k1')}{clip('star','k2')}{clip('train','k3')}{clip('carpets','k4')}{clip('tv','k5')}
+</div></section>
+<section class="sheet pin some" id="some" data-pin style="--len:3.6"><div class="stage">
+  <h2 class="sr">Someone has to laugh at the joke first. Someone has to say "no, weirder." Someone has to bin the other 399.</h2>
+  <div class="s-top" aria-hidden="true">{F('Someone|has to')}</div>
+  <div class="ends" aria-hidden="true">{clip('dino','grin')}{I('sig/hotdog','','weird')}<div class="bin" id="bin"></div>
+    <p class="end">{F('laugh at the|joke first.','',True)}</p><p class="end">{F('say|"no, weirder."','',True)}</p><p class="end">{F('bin the|other 399.','',True)}</p></div>
+</div></section>
+
+<div class="stack">
+<!-- 5. why -->
+{poster('why',F('Average','up'),I('sig/robot','A black humanoid robot standing to attention','pic'),F('is free now.','lo',True),'<p class="say">Left alone, every model drifts to the middle. It\'s crowded there. Your brand has to be the one that isn\'t.</p>'+clip('algorithms','c1','A handmade collage that says algorithms make everything look the same')+clip('sameface','c2','A grid of near-identical selfies'),'why')}
+
+<!-- 6. the greats, eaten -->
+<section class="sheet pin feast" id="taste" data-pin style="--len:5"><div class="stage">
+  <h2>{F("We own|the taste.","",boil=True,k="wave")}</h2>
+  <div class="ads" id="ads" role="img" aria-label="Twenty-six famous ads, from Le Chat Noir to Think Small, all swallowed by one giant mouth"></div>
+  <div class="gob" id="gob" aria-hidden="true">{I('cast/mouth-open')}{I('cast/mouth-half')}{I('cast/mouth-shut')}</div>
+</div></section>
+</div>
+
+<!-- 7. how: the ball, the studios, the compounding -->
+<section class="sheet pin ball" id="rollup" data-pin style="--len:3.4"><div class="stage">
+  <h2>{F('An AI lab|that','up',boil=True,k='slab')} {F('rolls up|studios.','lo',boil=True,k='tumble')}</h2>
+  <canvas id="bigball" role="img" aria-label="A rolling ball picking up everything in its way: lamps, cameras, a knight's helmet, a piano accordion, a birthday cake, a whole shop"></canvas>
+  {I('gran','A grandmother in a magenta sari and sneakers pushing the ball','gran')}
+  <p class="say">Small studios with great taste, one roof, the same jetpack for each. The bigger the ball gets, the more talent lands on your brand.</p>
+</div></section>
+
+<section class="sheet studios" id="studios"><div class="stage">
+  <h2>{F("The studios own",k='swing')} {F("how you|get there.",k='tumble')}</h2>
+  <p class="say">One team on your brand. Brief it once.</p>
+  {book}
+</div></section>
+
+<section class="sheet pin grow" id="grow" data-pin style="--len:4.6"><div class="stage">
+  <h2>{F('It gets|better',k='sprout')} {F('each time.',k='sprout')}</h2>
+  <p class="count" aria-hidden="true"><b id="times">1.0x</b><span><span id="round">round 1</span><small>if each round is 20% better</small></span></p>
+  <p class="bang">Stop shopping for agencies. Start compounding creativity.</p>
+  <div class="loop" id="loop"><ol><li>Make the ad.</li><li>See who buys.</li><li>Make a better one.</li></ol><p>That's a reinforcement learning environment. Ours is built around your brand.</p></div>
+  <div class="bars" id="bars" aria-hidden="true"></div>
+  <div class="rider" id="rider" aria-hidden="true">{I('jetpack')}</div>
+</div></section>
+
+<!-- 8. the outcome -->
+<div class="stack" id="outcome">
+{poster('p0',F('The outcome','up'),I('till','An old brass cash register with its drawer open','pic'),F('is on us.','lo',True),'<p class="say">Agencies sell hours. Software sells logins. You wanted sales. If the number doesn\'t move, it was only pretty. <a class="btn" href="more.html">Tell me more</a></p>')}
+
+<!-- 9. the brands -->
+<section class="sheet brands" id="brands"><div class="stage">
+  <ul class="orbit" id="orbit" aria-label="Some of our brands"></ul>
+  <h2 id="keep" data-k="scatter">100+ brands at the table.</h2>
+</div></section>
+</div>
+
+<!-- 10. case studies -->
+<section class="sheet pin cases" id="cases" data-pin style="--len:3.6"><div class="stage">
+  <div class="pass" aria-hidden="true">{F("Because")}{F("it's")}{F("survival")}{F("of the")}</div>
+  <p class="because">Because it's</p>
+  <h2>{F('survival of',k='drop')} {F('the tastiest.','',True,True,k='stretch')}</h2>
+  {march}
+</div></section>
+<section class="sheet pin show" id="show" data-pin style="--len:10" aria-label="Case studies"><div class="stage">
+  <ol class="track" id="track">{panels}<li class="panel turn" style="--g:var(--orange)"><article>
+      <h3>{F("Who's",k='swing')} {F("next?",boil=True)}</h3>
+      <div class="pitch"><p>We work with select brands whose ambition is as crazy as ours. <a href="stories.html">Read all the stories.</a></p><p class="btns"><a class="btn" href="tasting.html">Do this for my brand</a><button class="btn pale" id="shuffle" type="button">Shuffle</button></p></div>
+      {MIX}
+    </article></li></ol>
+</div></section>
+
+<!-- 11. cut loose: one sheet of paper, one pair of scissors -->
+<section class="sheet pin cut" id="cut" data-pin style="--len:3.6"><div class="stage">
+  <h2 class="sr">Time to cut loose.</h2>
+  <div class="film">
+    <button class="hole" id="reelBtn" type="button" aria-label="Pause the film"><video id="reel" muted loop playsinline preload="none" poster="img/reel.webp"><source src="img/reel.mp4" type="video/mp4"></video></button>
+    <canvas class="tl" id="tl" tabindex="0" role="slider" aria-label="Film timeline" aria-valuemin="0" aria-valuemax="19" aria-valuenow="0"></canvas>
+    {I('sig/dogcam','A black dog holding a camcorder with a helping hand','dogcam')}
+  </div>
+  <div class="half hl" aria-hidden="true"><div class="face">{paper}</div><i class="fold"></i></div>
+  <div class="half hr" aria-hidden="true"><div class="face">{paper}</div><i class="fold"></i></div>
+  {I('hand-cut','','snip')}
+</div></section>
+
+<!-- 12. come in: the email goes on the tray -->
+<section class="sheet hi" id="hi"><div class="stage">
+  <h2>{F('Come in,|join us','',boil=True,k='drop')} {F('for a|tasting.','',boil=True,k='roll')}</h2>
+  {I('ducreux','Joseph Ducreux in a big hat, laughing and pointing at you','host')}
+  <form class="ask order" id="order" novalidate>
+    <label for="mail2">Leave your email on the tray.</label>
+    <input id="mail2" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@brand.com">
+    <button class="btn" type="submit">Book my tasting</button>
+    <p class="err" role="status"></p>
+    <p class="free">It's free. You'll hear, kindly, what's bland.</p>
+    <p class="or">or say hi on <a id="wa" href="mailto:hi@shopos.ai">WhatsApp</a>, <a id="im" href="mailto:hi@shopos.ai">iMessage</a> or <a href="mailto:hi@shopos.ai">hi@shopos.ai</a></p>
+  </form>
+  <div class="tray" id="tray" aria-hidden="true">{I('cast/plate')}<p class="card" id="card"><span>you@brand.com</span></p>{I('cast/lid','','lid')}</div>
+</div></section>
+</main>
+
+<footer class="sheet foot-sheet" id="bye">
+  <div class="yard" id="yard" aria-hidden="true"></div>
+  <p class="motto bye-line">{motto}</p>
+  <span class="wordmark floor" id="floor" role="img" aria-label="ShopOS"></span>
+  <ul class="links"><li><a href="theory.html">Why</a></li><li><a href="https://www.instagram.com/shop.os.ai">Instagram</a></li><li><a href="https://x.com/shoposai">X</a></li><li><a href="https://www.linkedin.com/company/shopos-ai">LinkedIn</a></li><li><a href="more.html">Tell me more</a></li><li><a href="stories.html">Stories</a></li><li><a href="culture.html">Culture</a></li></ul>
+</footer>
+
+{maker}
+<script defer src="kit.js"></script>
+<script defer src="type.js"></script>
+<script defer src="tear.js"></script>
+<script defer src="ads.js"></script>
+<script defer src="reel.js"></script>
+<script defer src="yard.js"></script>
+<script defer src="orbit.js"></script>
+<script defer src="crumple.js"></script>
+<script defer src="ball.js"></script>
+<script defer src="book.js"></script>
+<script defer src="mix.js"></script>
+<script defer src="app.js"></script>
+{hot}'''
+open('site/index.html','w').write(html);shutil.copy('tools/r9.css','site/style.css') if __import__('os').path.exists('tools/r9.css') else 0;print(len(html),html.count('—'))

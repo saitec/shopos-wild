@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ShopOS: great taste, more sales</title>
+<meta name="claude:search" content="A paper-cutout website for ShopOS, a family of creative studios that makes product pictures, ads and store pages for brands. You can change what the Girl with a Pearl Earring wears, pick one ad out of a pile, throw a Twinkie at a rolling ball of stuff, and pull a lamp cord to switch between day and night. It ends with a store link box for a free audit.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="ShopOS is a family of creative studios. We make your product pictures, your ads and your store pages, and we answer for the sales number.">
+<link rel="icon" href="img/shopos-mark-black.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/wiggle-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>try{var t=localStorage.getItem('shopos-lamp');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<a class="skip" href="#promise">Skip to what we do</a>
+
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="ring" viewBox="0 0 300 120" preserveAspectRatio="none"><path d="M40 70C28 30 110 8 178 12c70 4 112 26 106 56-7 34-92 46-160 40C62 102 14 84 26 54 36 30 96 14 150 10" /></symbol>
+  <symbol id="arrow" viewBox="0 0 120 90"><path d="M8 14c34-10 74 8 86 58M72 58c8 6 16 12 23 18 3-10 6-19 12-28"/></symbol>
+  <symbol id="line" viewBox="0 0 300 24" preserveAspectRatio="none"><path d="M4 14c60-10 180-12 292-5M22 20c70-7 150-8 240-5"/></symbol>
+  <symbol id="cross" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M10 12c24 26 52 54 80 78M90 8C66 34 36 62 10 92"/></symbol>
+</svg>
+
+<header class="top">
+  <a class="logo" href="#hello" aria-label="ShopOS, back to the top"><span class="wordmark" role="img" aria-label="ShopOS"></span></a>
+  <nav aria-label="Main">
+    <a href="#work">Work</a>
+    <a href="#studios">Studios</a>
+    <a href="#hi">Say hi</a>
+  </nav>
+</header>
+
+<button class="cord" id="cord" type="button" aria-pressed="false" aria-label="Pull the cord to switch the lights">
+  <span class="cord-string"></span><span class="cord-knob"></span><span class="cord-tip" aria-hidden="true">pull me</span>
+</button>
+
+<main>
+
+<!-- 1. WHO WE ARE -->
+<section class="sheet hero" id="hello">
+  <div class="stage">
+    <h1 class="hero-title">
+      <span class="w behind boil fit" style="--em:6.05"><span class="w1">Great</span> <span class="w2">taste.</span></span>
+      <span class="w front fit" style="--em:6.4"><span class="boil">More sales.</span></span>
+    </h1>
+    <button class="model" id="model" type="button" aria-label="Change who is modelling">
+      <img id="modelImg" src="img/pearl-puffer-gloss.webp" width="794" height="1338" alt="Girl with a Pearl Earring, cut out of paper, wearing a glossy black puffer jacket" fetchpriority="high">
+    </button>
+    <p class="scrib tapme" aria-hidden="true"><span>tap her. she has<br>friends to dress.</span><svg class="ink"><use href="#arrow"/></svg></p>
+    <div class="hero-say">
+      <p>ShopOS is a family of creative studios. We make your product pictures, your ads and your store pages, and we answer for the <mark>sales number</mark>.</p>
+    </div>
+    <form class="audit" data-form="hero" novalidate>
+      <label for="store1">Drop your store link. Get a free audit.</label>
+      <div class="field"><input id="store1" name="store" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="yourstore.com"><button type="submit">Free audit</button></div>
+      <p class="err" role="alert"></p>
+    </form>
+  </div>
+</section>
+
+<!-- 2. WHAT WE PROMISE -->
+<section class="sheet vow" id="promise">
+  <div class="stage">
+    <h2>Five things we put<br><span class="ringed">our name<svg class="ink"><use href="#ring"/></svg></span> on.</h2>
+    <img class="arm" src="img/arm.webp" width="1200" height="612" alt="" data-par=".04" loading="lazy">
+  </div>
+</section>
+
+<div class="stack">
+  <section class="sheet poster p1">
+    <div class="stage">
+      <h3 class="big"><span class="fit" style="--em:6.15">Your catalog,</span> <span class="fit" style="--em:7.6">live in 24 hours.</span></h3>
+      <p class="say">Send us the product today. See it on people tomorrow. A normal shoot takes six weeks.</p>
+      <div class="lineup" role="img" aria-label="Van Gogh in a bomber jacket, Nefertiti in a trench coat, Mona Lisa in a hooded puffer, Michelangelo's David in snake print trousers and the Venus de Milo in a blue dress">
+        <img src="img/gogh-bomber.webp" width="755" height="1025" alt="" class="l1">
+        <img src="img/nefertiti-trench.webp" width="685" height="1350" alt="" class="l2">
+        <img src="img/mona-hood-puffer.webp" width="734" height="732" alt="" class="l3">
+        <img src="img/david-pants.webp" width="441" height="1300" alt="" class="l4">
+        <img src="img/venusmilo-maxi-dress.webp" width="835" height="1150" alt="" class="l5">
+      </div>
+      <p class="scrib note">clothes by KTLG,<br>bodies by art history</p>
+      <img class="snail" src="img/snail.webp" width="717" height="900" alt="A snail carrying a whole photo studio on its back" loading="lazy">
+      <p class="scrib snail-note">everyone else's shoot</p>
+    </div>
+  </section>
+
+  <section class="sheet poster p2">
+    <div class="stage">
+      <h3 class="big"><span class="up fit" style="--em:2.95">Double</span> <span class="lo fit" style="--em:4.8">your ROAS.</span></h3>
+      <img class="pic" src="img/rosie.webp" width="880" height="1000" alt="Rosie the Riveter flexing her arm" data-par=".05" loading="lazy">
+      <p class="say">Same ad budget, twice the sales. Better ads, better pages behind them, and one team watching the number.</p>
+    </div>
+  </section>
+
+  <section class="sheet poster p3">
+    <div class="stage">
+      <h3 class="big"><span class="up fit" style="--em:2.62">Pages</span> <span class="lo fit" style="--em:5.1"><i>that sell.</i></span></h3>
+      <img class="pic" src="img/sam.webp" width="836" height="1100" alt="Uncle Sam pointing straight at you" data-par=".05" loading="lazy">
+      <p class="say">We find the page on your store that is losing sales. Then we fix it.</p>
+      <p class="strip-note">I want YOU to add to cart</p>
+    </div>
+  </section>
+
+  <section class="sheet poster p4">
+    <div class="stage">
+      <h3 class="big"><span class="up fit" style="--em:6.5">AI gets asked.</span> <span class="lo fit" style="--em:7.1"><i>You get named.</i></span></h3>
+      <img class="pic" src="img/phone.webp" width="938" height="800" alt="A black rotary telephone from the fifties" data-par=".05" loading="lazy">
+      <p class="bubble b1">What's a good sunscreen for oily skin?</p>
+      <p class="bubble b2">Yours.</p>
+      <p class="say">People ask ChatGPT what to buy now. We get your brand into the answer.</p>
+    </div>
+  </section>
+
+  <section class="sheet poster p5">
+    <div class="stage">
+      <h3 class="big"><span class="up fit" style="--em:3.85">Ads that</span> <span class="lo fit" style="--em:5.85">stop thumbs.</span></h3>
+      <img class="pic" src="img/napalps.webp" width="1015" height="1100" alt="Napoleon on a rearing horse" data-par=".05" loading="lazy">
+      <p class="say">New ones every week, so nobody gets tired of you.</p>
+      <p class="scrib note">the horse was<br>mid-scroll</p>
+    </div>
+  </section>
+</div>
+
+<!-- 3. WHY WE CAN -->
+<section class="sheet pile" id="how">
+  <div class="stage">
+    <div class="pile-head">
+      <h2><span class="boil">200 drafts.</span> <span>A person picks one.</span></h2>
+      <p class="say">Our own tools make the pile. Then someone with taste goes through it and bins the rest. <b>Your turn. Tap the one you'd run.</b></p>
+    </div>
+    <img class="picker" src="img/pick.webp" width="1400" height="558" alt="" loading="lazy">
+    <div class="drafts" id="drafts" role="group" aria-label="Draft ads. Pick one."></div>
+    <div class="pile-foot">
+      <p class="verdict" id="verdict" role="status">Go on, be picky.</p>
+      <button class="btn" id="again" type="button" hidden>Deal me again</button>
+      <p class="foot">Blipo, Hushel, Norrow, Ovvie and Zubbo are brands we made up to practise on.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. PROOF -->
+<section class="sheet work" id="work">
+  <div class="stage">
+    <h2 class="boil fit" style="--em:4.5">Receipts.</h2>
+    <img class="till" src="img/till.webp" width="929" height="1000" alt="An old brass cash register with its drawer open" loading="lazy">
+    <ul class="receipts" id="receipts"></ul>
+    <p class="work-go"><a class="btn" href="#hi">Do this for my store</a></p>
+  </div>
+</section>
+
+<section class="sheet brands" id="brands">
+  <div class="stage">
+    <h2>60+ brands make with our studios.</h2>
+    <p class="scrib">they're stickers. move them around.</p>
+    <ul class="stickers" id="stickers"></ul>
+    <img class="pigeon" src="img/pigeon.webp" width="748" height="760" alt="A pigeon in white high-tops stealing a sticker" loading="lazy">
+  </div>
+</section>
+
+<!-- 5. THE ROLL-UP -->
+<section class="sheet twink" id="rollup">
+  <div class="stage">
+    <h2><span class="t1 fit" style="--em:5.85">This Twinkie</span> <span class="t2 fit" style="--em:7.95">cost $5.6 billion.</span></h2>
+    <img class="twinkie" src="img/twinkie.webp" width="1000" height="545" alt="A Twinkie, cut in half" data-par=".07" loading="lazy">
+    <p class="tag" aria-hidden="true"><s>$5.6B</s><b>about $2B off</b></p>
+    <p class="say">In 2023 the jam people, Smucker's, bought the company that makes it. By June 2025 they had written off <a href="https://www.fool.com/investing/2025/06/12/why-jm-smucker-stock-plummeted-this-week/">about $2 billion</a> of that. That's called a roll-up. You buy small companies, you stick them together, you hope.</p>
+  </div>
+</section>
+
+<section class="sheet taste" id="taste">
+  <div class="stage">
+    <h2><span class="t1 boil fit" style="--em:4.95">We roll up</span> <span class="t2 boil fit" style="--em:3.05">taste.</span></h2>
+    <img class="gran" src="img/gran.webp" width="798" height="1150" alt="A grandmother in a magenta sari and sneakers pushing the ball" loading="lazy">
+    <canvas id="bigball" width="900" height="900" role="img" aria-label="A big rolling ball with cameras, pencils, logos and paper people stuck all over it"></canvas>
+    <button class="throw" id="throw" type="button" aria-label="Throw the Twinkie at the ball"><img src="img/twinkie.webp" width="1000" height="545" alt="" draggable="false"></button>
+    <p class="scrib tries" id="tries" role="status">drag the Twinkie onto the ball</p>
+    <p class="say">We find small studios with great taste, bring them under one roof, and give them all the same tools. The ball gets bigger. Your brand gets everyone on it.</p>
+  </div>
+</section>
+
+<!-- 6. STUDIOS -->
+<section class="sheet studios" id="studios">
+  <div class="stage">
+    <h2>Six studios. One team on your brand.</h2>
+    <ul class="book" id="book">
+      <li class="s-herd"><img class="beast" src="img/sheep.webp" width="751" height="1050" alt="A black sheep in a red turtleneck" loading="lazy"><a href="https://content-factory-liard.vercel.app/herdunherd"><img class="mark" src="img/patch-herdunherd.webp" width="868" height="868" alt="" loading="lazy"><h3>Herd Unherd</h3><p>Makes the one thing nobody in your feed is making.</p></a></li>
+      <li class="s-cf"><img class="beast" src="img/octopus.webp" width="1000" height="898" alt="An octopus with a pencil, a brush, a camera, scissors and a coffee" loading="lazy"><a href="https://content-factory-liard.vercel.app"><img class="mark" src="img/patch-content-factory.webp" width="900" height="590" alt="" loading="lazy"><h3>Content Factory</h3><p>Turns ideas into posts, every day.</p></a></li>
+      <li class="s-crafeed"><img class="beast" src="img/cheetah.webp" width="819" height="1050" alt="A cheetah straightening its tie" loading="lazy"><a href="https://content-factory-liard.vercel.app/crafeed"><img class="mark" src="img/patch-crafeed.webp" width="838" height="854" alt="" loading="lazy"><h3>Crafeed</h3><p>Runs the ads, the creative in them, and the store they land on.</p></a></li>
+      <li class="s-ktlg"><img class="beast" src="img/peacock.webp" width="681" height="1100" alt="A peacock in glasses with a tape measure" loading="lazy"><a href="https://katalog-virid.vercel.app"><img class="mark" src="img/patch-ktlg.webp" width="900" height="385" alt="" loading="lazy"><h3>KTLG</h3><p>Tests your product pictures and keeps the one that sells.</p></a></li>
+      <li class="s-sloosh"><img class="beast" src="img/duck.webp" width="555" height="1050" alt="A duck in a raincoat and red boots" loading="lazy"><a href="https://sloosh.ai"><img class="mark" src="img/patch-sloosh.webp" width="900" height="376" alt="" loading="lazy"><h3>Sloosh</h3><p>Puts every image and video model in one place.</p></a></li>
+      <li class="s-lunch"><img class="beast" src="img/hare.webp" width="561" height="1100" alt="A hare with huge ears holding a tiffin" loading="lazy"><div><img class="mark" src="img/patch-4lunches.webp" width="900" height="217" alt="" loading="lazy"><h3>4Lunches</h3><p>Listens to what your customers are saying.</p><span class="soon">soon</span></div></li>
+    </ul>
+    <p class="join">Run a studio with great taste? <a href="#hi" data-who="studio">Get stuck to the ball.</a></p>
+  </div>
+</section>
+
+<!-- 7. MEMORY -->
+<section class="sheet memory" id="memory">
+  <div class="stage">
+    <h2><span class="fit" style="--em:6.95">It gets better</span> <span class="fit gapped" style="--em:6.6"><b>each</b> <b>time.</b></span></h2>
+    <div class="bust"><img src="img/nefertiti.webp" width="648" height="1150" alt="The bust of Nefertiti covered in sticky notes" data-par=".04" loading="lazy">
+      <ul class="stickies" id="stickies" data-round="3">
+        <li class="n1" data-r="1">no beige. ever.</li>
+        <li class="n2" data-r="1">founder hates fake smiles</li>
+        <li class="n3" data-r="2">outdoor shots beat studio</li>
+        <li class="n4" data-r="2">logo small. smaller.</li>
+        <li class="n5" data-r="3">Diwali: start in August</li>
+        <li class="n6" data-r="3">she liked the weird one</li>
+        <li class="n7" data-r="3">never crop the shoes</li>
+      </ul>
+    </div>
+    <div class="mem-side">
+      <p class="say">Every brief, every yes, every "please, no" gets remembered. So round two starts ahead of round one.</p>
+      <div class="rounds" role="group" aria-label="Choose a round"><button type="button" data-round="1">Round 1</button><button type="button" data-round="2">Round 2</button><button type="button" data-round="3" aria-pressed="true">Round 3</button></div>
+      <p class="foot">Example notes. We don't show anyone's real ones.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 8. MANIFESTO -->
+<section class="sheet mani" id="manifesto">
+  <div class="stage">
+    <p class="m1">The internet is filling up with pictures nobody made. Blending in has never been easier.</p>
+    <p class="m2"><span>It takes</span> <span class="flip" id="flip"><img class="ha" src="img/hand-adam.webp" width="1100" height="359" alt="" loading="lazy"><b>humans</b><img class="hg" src="img/hand-god.webp" width="1015" height="485" alt="" loading="lazy"></span> <span>to make something magical.</span></p>
+    <div class="hole"><video id="reel" muted loop playsinline preload="none" poster="img/reel.webp" aria-label="Clips from films made by ShopOS"><source src="img/reel.mp4" type="video/mp4"></video></div>
+    <button class="btn small" id="reelBtn" type="button">Pause the film</button>
+  </div>
+</section>
+
+<!-- VISION -->
+<section class="sheet space" id="vision">
+  <div class="stage">
+    <h2><span class="v1 fit" style="--em:3.65">One day,</span> <span class="v2 fit gapped" style="--em:4.9"><b>this</b> <b>big.</b></span></h2>
+    <img class="earth" src="img/earth.webp" width="995" height="1000" alt="Planet Earth" data-par="-.05" loading="lazy">
+    <img class="fish" src="img/fish.webp" width="488" height="950" alt="A goldfish in a space helmet, giving a thumbs up" data-par="-.09" loading="lazy">
+    <img class="aldrin" src="img/aldrin.webp" width="407" height="799" alt="Buzz Aldrin on the Moon, cut out of paper" data-par=".06" loading="lazy">
+    <p class="say">The biggest marketing group on the planet, run like a small studio.</p>
+  </div>
+</section>
+
+<!-- 9. START -->
+<section class="sheet hi" id="hi">
+  <div class="stage">
+    <h2 class="fit" style="--em:8.1"><span class="boil">Stop by and say hi.</span></h2>
+    <img class="host" src="img/ducreux.webp" width="717" height="1200" alt="Joseph Ducreux in a big hat, laughing and pointing at you" data-par=".04" loading="lazy">
+    <div class="hi-card">
+      <div class="who" role="group" aria-label="Who are you?"><button type="button" data-who="brand" aria-pressed="true">I run a brand</button><button type="button" data-who="studio" aria-pressed="false">I run a studio</button></div>
+      <form class="audit" data-form="hi" novalidate>
+        <label for="store2" id="hiLabel">Drop your store link. A person looks at it and tells you what's costing you sales.</label>
+        <div class="field"><input id="store2" name="store" type="text" inputmode="url" autocapitalize="none" spellcheck="false" placeholder="yourstore.com"><button type="submit" id="hiBtn">Free audit</button></div>
+        <p class="err" role="alert"></p>
+      </form>
+      <div class="ready" id="ready" hidden>
+        <p><b>One step left.</b> Send this to <a href="mailto:hi@shopos.ai">hi@shopos.ai</a>:</p>
+        <blockquote id="letter"></blockquote>
+        <p class="ready-go"><a class="btn" id="mail" href="mailto:hi@shopos.ai">Open my email</a><button class="btn plain" id="copy" type="button">Copy it</button></p>
+      </div>
+    </div>
+    <div class="hi-ball"><canvas id="endball" width="700" height="700" aria-hidden="true"></canvas><p class="label" id="label">you, here</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot-sheet">
+  <span class="wordmark" role="img" aria-label="ShopOS"></span>
+  <ul class="links">
+    <li><a href="mailto:hi@shopos.ai">hi@shopos.ai</a></li>
+    <li><a href="https://www.instagram.com/shop.os.ai">Instagram</a></li>
+    <li><a href="https://x.com/shoposai">X</a></li>
+    <li><a href="https://www.linkedin.com/company/shopos-ai">LinkedIn</a></li>
+    <li><a href="https://www.linkedin.com/company/shopos-ai/jobs/">Jobs</a></li>
+  </ul>
+  <details><summary>Who's in the pictures</summary>
+    <p>Girl with a Pearl Earring by Vermeer, Mona Lisa by Leonardo, self-portraits by Van Gogh and Joseph Ducreux, the Venus de Milo, Napoleon by Jacques-Louis David, Rosie by J. Howard Miller, Uncle Sam by James Montgomery Flagg, and Buzz Aldrin and the Earth by NASA are all in the public domain, from Wikimedia Commons.</p>
+    <p><a href="https://commons.wikimedia.org/wiki/File:Nofretete_Neues_Museum.jpg">Nefertiti</a> by Philip Pikart, <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. <a href="https://commons.wikimedia.org/wiki/File:Michelangelo%27s_David_-_right_view_2.jpg">David</a> by Commonists, <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Both were cut out and dressed up by us, and our versions carry the same licences. Twinkies by Evan-Amos, CC0.</p>
+    <p>The clothes are KTLG's. The animals, the grandmother and the other odd things were made in Sloosh, then cut out. No museum, estate or snack company has anything to do with this page.</p>
+  </details>
+</footer>
+
+<canvas id="roller" width="360" height="360" aria-hidden="true"></canvas>
+
+<script src="ball.js"></script>
+<script src="app.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
