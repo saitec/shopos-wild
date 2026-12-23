@@ -5,6 +5,7 @@ gif(){ ffmpeg -v error -y -i showcase/$1.mp4 -vf "fps=$3,scale=$2:-1:flags=lancz
 want(){ [ -z "$ONLY" ] || case " $ONLY " in *" $1 "*) true;; *) false;; esac; }
 want hello && $R hello 1280 720 index.html light "w18 >#dead:70 w22 >#story@.2:70 w14" && gif hello 900 12
 want tear && $R tear 1280 720 index.html light ">#needs@1:2 w6 >#some:60 w8 >#needs@1:60 w4 >#some:60 w10" && gif tear 720 12
+want grow && $R grow 1280 720 index.html light ">#grow:2 w10 >#grow@1:90 w12" && gif grow 720 12
 want toys && $R toys 1280 720 more.html light ">.striker:2 w20 !#hit w34 !#hit w34 !#hit w44" && gif toys 720 12
 want culture && $R culture 1280 720 culture.html light "w40 >.lab:60 w16 ![data-f=idea] w34 ![data-f=meet] w34" && gif culture 720 12
 want stories && $R stories 1280 720 stories.html light "w14 700 700 700 700" && gif stories 720 12

@@ -49,6 +49,8 @@
   }
   const crumbs = ads.flatMap(o => [0, 1, 2].map(k => { const el = document.createElement('i'); el.className = 'crumb'; el.style.cssText = `--s:${R(9, 26).toFixed(0)}px;--c:${FILL[(o.i + k * 3) % 8]};clip-path:${snip(22)}`; adsBox.append(el); return { el, at: 0, o, a: R(-2.7, -.45), v: R(.5, 1.15), t: R(-500, 500) }; }));
   const chewBox = document.createElement('canvas'); chewBox.id = 'chew'; adsBox.append(chewBox); const chew = new Crumple(chewBox); let wet = false;
+  // print every ad for the chewing before the mouth gets there, one per beat, so nothing has to stop and wait
+  soon(adsBox.closest('.sheet'), () => { FRAMES.forEach(f => { f.loading = 'eager'; f.decode().catch(() => {}); }); let i = 0; const next = () => { const o = ads[i]; if (!o || calm.matches) return; const img = o.img || (o.img = $('img', o.el)); chew.size(adsBox.clientWidth, adsBox.clientHeight); if (img.naturalWidth && !o.paper) { o.paper = chew.sheet(o, img, o.cut); if (!wet) { chew.draw(o.paper, -999, -999, 0, .1, .5); } i++; setTimeout(next, 60); } else if (o.paper) { i++; next(); } else setTimeout(next, 250); }; next(); });
   // the mouth is three photographs, never a stretched one: open, chewing, shut
   function eat(p) {
     const IN = .13, A = .22, B = .84, H = adsBox.clientHeight, STEP = (B - A) * .76, BITE = (B - A) * .24; chew.size(adsBox.clientWidth, H); if (wet) chew.clear(); wet = false;
@@ -98,11 +100,10 @@
   // both hands flip over their own length as you scroll, palm up, palm down, two full turns, slowing each time they are the right way up
   function twirl(r) { const n = small.matches ? (vh / 2 - r.top - r.height / 2) / vh : -r.top / Math.max(1, r.height - vh), turn = 720 * (n - Math.sin(n * 12.5664) / 12.5664 * .7); hands.style.setProperty('--turn', turn.toFixed(1) + 'deg'); }
 
-  /* ---------- a brand is an environment, and its agents go to work: tens, hundreds, thousands ---------- */
-  const brand = $('#brand'), crew = $('#crew'), ants = new Ants($('#ants'), brand, calm), CREW = ['tens', 'hundreds', 'thousands']; soon($('#grow'), () => ants.warm());
+  /* ---------- a brand is an environment: the more agents work on it, the steeper it climbs ---------- */
+  const brand = $('#brand'), crew = $('#crew'), graph = new Graph($('#grow .stage'), brand, calm), CREW = ['tens', 'hundreds', 'thousands'];
   function hire(p) {
-    ants.set(p); const n = CREW[p < .28 ? 0 : p < .6 ? 1 : 2], big = ease(c01((p - .05) / .75)); if (crew.textContent !== n) { crew.textContent = n; crew.classList.remove('new'); void crew.offsetWidth; crew.classList.add('new'); }
-    brand.style.transform = `translateY(${(-ease(c01((p - .66) / .2)) * vh * .03).toFixed(1)}px) rotate(${(Math.sin(p * 70) * big * 2.4).toFixed(2)}deg) scale(${(.72 + big * .34).toFixed(3)})`; // by the end they have picked the whole shop up
+    graph.set(p); const n = CREW[p < .28 ? 0 : p < .6 ? 1 : 2]; if (crew.textContent !== n) { crew.textContent = n; crew.classList.remove('new'); void crew.offsetWidth; crew.classList.add('new'); }
   }
 
   /* ---------- the brands ---------- */
@@ -253,5 +254,5 @@
   }
   faces(); measure(); tick();
   /* ---------- fetch what is coming, in the order you will meet it, so nothing turns up late ---------- */
-  Kit.ahead(() => [() => { ants.warm(); book.warm(); }, ...HEAP.map(h => face(h[0])), 'img/logos.webp', 'img/reel-strip.webp', ...(innerWidth < 700 ? [] : [...WILD].filter(n => n !== 'sheep').map(n => isDark() ? src(n) : 'img/night/' + n + '.webp'))]);
+  Kit.ahead(() => [() => { book.warm(); }, ...HEAP.map(h => face(h[0])), 'img/logos.webp', 'img/reel-strip.webp', ...(innerWidth < 700 ? [] : [...WILD].filter(n => n !== 'sheep').map(n => isDark() ? src(n) : 'img/night/' + n + '.webp'))]);
 })();
