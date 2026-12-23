@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The crease | ShopOS</title>
+<link rel="icon" href="../img/shopos-mark-black.svg" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Nothing to see.">
+<meta name="robots" content="noindex">
+<link rel="preload" href="fonts/wiggle-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fold.css">
+<script>try{var t=localStorage.getItem('shopos-lamp');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+</head>
+<body>
+<main id="room">
+<div id="stage" data-state="boot">
+  <section id="secret" class="face" aria-labelledby="s1">
+    <a class="logo" href="../index.html" aria-label="ShopOS, back to the front page"></a>
+    <img src="img/sloth.webp" alt="A sloth in silk pyjamas, asleep in a bean bag">
+    <h1 id="s1" class="boil"><span>Nope.</span> <span>Too flat.</span></h1>
+    <p>Something lives in the crease. Your screen has no crease.</p>
+    <a class="btn" href="../culture.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4 6 12l8 8"/></svg>Back you go</a>
+  </section>
+  <section id="closed" class="face" aria-labelledby="c1" hidden>
+    <span class="logo" aria-hidden="true"></span>
+    <div class="gob" aria-hidden="true"><img src="img/mouth-shut.webp" alt=""><img src="img/mouth-half.webp" alt=""><img src="img/mouth-open.webp" alt=""></div>
+    <h1 id="c1" class="boil"><span>Fold</span><span>me</span><span>open</span></h1>
+    <p id="c2">Go on. Both hands.</p>
+  </section>
+  <canvas id="three" hidden aria-hidden="true"></canvas>
+  <section id="book" hidden aria-live="polite"><div id="spread"><article id="words"></article><div id="right"><div class="front"><canvas id="pic" role="img"></canvas><div class="bar"><p id="cap"></p></div></div><div class="back"></div></div></div><div id="pile" aria-hidden="true"></div>
+    <button id="shuffle" type="button" aria-label="Shuffle, next card"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c1.7 0 2.9-1.2 3.9-2.8M13.2 9.4C14.200 8 15.500 7 17.500 7H21M18 4l3 3-3 3M18 14l3 3-3 3"/></svg></button>
+  </section>
+</div>
+<div id="preview" hidden></div>
+</main>
+<script type="module" src="fold.js"></script>
+</body>
+</html>

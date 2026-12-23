@@ -31,6 +31,7 @@ Average is free now. Every brand has the same tools, the same prompts and the sa
 | `more.html` | Tell me more: the catalog, the ads, the AI answers, the films |
 | `stories.html` | All the customer stories, and `case-*.html` for each |
 | `culture.html` | Who we are and how to join in |
+| `crease/` | A secret deck of 100 cards. It only opens on a phone that folds. Way in: the culture page |
 | `theory.html` | Why the internet went grey |
 | `tasting.html` | Come in for a tasting |
 
@@ -63,6 +64,7 @@ sh tools/build.sh
 | Words on the front page | `tools/r9.py` |
 | A customer story | `stories/<name>.md` |
 | Culture, Tell me more | `tools/culture.py`, `tools/more.py` |
+| The crease | `site/crease/` (`cards.js` for the words, `show.js` for the paper theatre, `fold.js` for the folding) |
 | Looks | `tools/r9.css` (front page), `site/sub.css` (the rest) |
 | The rip | `site/tear.js` |
 | How letters arrive | `site/type.js` |

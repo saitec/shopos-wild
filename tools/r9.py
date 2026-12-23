@@ -4,7 +4,9 @@ from PIL import ImageFont,Image
 S=re.search(r'^S="(.*)"',open('tools/fonts.sh').read(),re.M)[1];f=ImageFont.truetype(S+'/wiggle/WiggleWiggle-Bold.otf',1000)
 w=lambda t:f.getlength(t.upper())/1000*1.02
 def F(t,c='',box=False,boil=False,k=''): # k: how it moves with the scroll, see type.js
-    L=t.split('|');pad=.44 if box else 0;one=w(' '.join(L))+pad;ph=max(map(w,L))+pad;b=' '.join(f'<b>{x}</b>' for x in L);b=f'<i>{b}</i>' if box else b
+    L=t.split('|');pad=.44 if box else 0;one=w(' '.join(L))+pad;ph=max(map(w,L))+pad;
+    if boil: one*=1.025;ph*=1.025 # the three drawings differ in width: leave room so the boil never pushes past the page
+    b=' '.join(f'<b>{x}</b>' for x in L);b=f'<i>{b}</i>' if box else b
     return f'<span class="fit {c}{" boil" if boil else ""}" style="--em:{one:.2f};--pem:{ph:.2f}"{f' data-k="{k}"' if k else ''}>{b}</span>'
 def I(n,alt='',c='',x='loading="lazy"'):
     W,H=Image.open(f'site/img/{n}.webp').size;return f'<img{f" class={chr(34)}{c}{chr(34)}" if c else ""} src="img/{n}.webp" width="{W}" height="{H}" alt="{alt}" {x}>'
