@@ -2,6 +2,8 @@
 window.Kit = (function () {
   const root = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)'), dark = matchMedia('(prefers-color-scheme: dark)');
   const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : dark.matches, heard = [];
+  // the stop-motion clock: everything made of paper changes pose twelve times a second, on the same beat
+  const beat = () => performance.now() / 83 | 0;
   const tell = () => heard.forEach(f => f()); dark.addEventListener('change', tell);
   function lights() { root.dataset.theme = isDark() ? 'light' : 'dark'; try { localStorage.setItem('shopos-lamp', root.dataset.theme); } catch (e) {} tell(); }
   // run once, a screen and a half before el turns up
@@ -35,5 +37,5 @@ window.Kit = (function () {
     (function step(now) { const t = Math.min(1, (now - t0) / T), q = t < .5 ? 2 * t * t : 1 - (2 - 2 * t) ** 2 / 2, x = -w * .5 + q * (W + w * .62); mop.style.transform = `translate(${x.toFixed(1)}px,${(Math.sin(t * 9) * 8).toFixed(1)}px) rotate(${(Math.sin(t * 7) * 1.2).toFixed(2)}deg)`; clean.style.clipPath = `inset(0 ${Math.max(0, W - x - edge).toFixed(1)}px 0 0)`; if (t < 1) requestAnimationFrame(step); else location.href = a.href; })(t0);
   });
   addEventListener('pageshow', e => { if (e.persisted && wiping) { wiping.remove(); wiping = null; } });
-  return { root, calm, isDark, lights, near, ahead, onLights: f => heard.push(f) };
+  return { root, calm, beat, isDark, lights, near, ahead, onLights: f => heard.push(f) };
 })();

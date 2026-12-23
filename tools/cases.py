@@ -17,8 +17,17 @@ bearhouse=('bigbear','A brown bear flexing in an olive camp collar shirt','yello
 petsy=('corgi','A corgi in a cape and sunglasses on a skateboard','sky','r','petsy.webp','ads'),
 celio=('penguin','A king penguin in a linen shirt and straw hat with a baguette','green','l','celio.webp','catalog film'),
 myavni=('polar','A polar bear hugging a hot water bottle','pink','r','my-avni.webp','ads'),
-popclub=('roo','A kangaroo mid-jump, its pouch spilling shopping and popcorn','orange','l','','catalog'))
-ORDER=[k for k in Z if not(PUBLIC and k in HOLD)]
+popclub=('roo','A kangaroo mid-jump, its pouch spilling shopping and popcorn','orange','l','','catalog'),
+redchief=('buffalo','A water buffalo in four polished leather boots, a shoe brush behind its ear','sky','l','red-chief.webp','cro'),
+bummer=('baboon','A baboon looking over its shoulder in pineapple boxer shorts','pink','r','bummer.webp','cro'),
+shoemart=('ostrich','An ostrich wearing one trainer and one gold heel','lilac','l','shoemart.webp','cro'),
+lukson=('mole','A mole in a lab coat and diamonds, inspecting a stone with tweezers','green','r','lukson-jewels.webp','cro'),
+pointtaken=('porcupine','A porcupine with a sticky note on nearly every quill','yellow','l','','cro'),
+hometown=('hermit','A hermit crab with a whole living room for a shell','sky','r','hometown.webp','workshop'),
+eustress=('capybara','A calm capybara with a kettlebell on its head and three alarm clocks around it','orange','l','eustress-life.webp','workshop'),
+confluxe=('pelican','A pelican with a beak full of handbags, shoes and scarves','lilac','r','confluxe.webp','workshop'),
+opptra=('inky','An octopus with a different product in every arm','cobalt','l','opptra.webp','workshop'))
+ORDER=[k for k in 'cosmix derby redchief vanheusen hometown dressfolk bummer shein oddgiraffe opptra holydrip lukson necesera cred eustress bearhouse shoemart petsy confluxe celio pointtaken myavni popclub'.split() if not(PUBLIC and k in HOLD)]
 ILL='Made up by us, on Sloosh. The rest of the page is true.'
 # pictures we have. slot number -> files, caption. The rest stay as empty frames that say what belongs there
 M={'cosmix':{1:(['pea-kitchen'],ILL)},'dressfolk':{1:(['camel-calendar'],ILL)},'necesera':{1:(['sloth-button'],ILL)},'oddgiraffe':{1:(['giraffe-desk'],ILL)},'petsy':{1:(['corgi-crowd'],ILL)},
@@ -27,6 +36,7 @@ M={'cosmix':{1:(['pea-kitchen'],ILL)},'dressfolk':{1:(['camel-calendar'],ILL)},'
 'derby':{1:(['derby-1','derby-2','derby-3','derby-4'],'One Derby T-shirt, four pictures, no photographer waiting for the sun.'),2:(['derby-film'],'Two men, one old car, a race track. Derby\'s own film.')},
 'celio':{1:(['celio-paris'],'Celio at the Eiffel Tower. Everybody else is in a hurry.'),3:(['celio-window'],'A shop window that performs.')},
 'shein':{1:(['shein-in','shein-out'],'In: trousers on a mannequin. Out: trousers with a life.')},
+**{k:{1:(['scene-'+k],ILL)} for k in 'redchief bummer shoemart lukson pointtaken hometown eustress confluxe opptra'.split()},
 'vanheusen':{2:(['vh-cover'],'Watch the film on YouTube: This Onam, Bring an Upgrade Home.')}}
 # extra pictures, after section n
 EX={'cosmix':{2:(['../story-cosmix'],'Cosmix plant protein, in person.')},'dressfolk':{5:(['../story-dressfolk'],'A Dressfolk saree, sitting well.')},'necesera':{5:(['../story-necesera'],'NeceSera, dressed for nothing in particular.')},'oddgiraffe':{5:(['../story-oddgiraffe'],'An Odd Giraffe wallet among the flowers.')},'petsy':{6:(['../story-petsy'],'Petsy, waiting for a train.')},'myavni':{1:(['polar-parcel'],ILL),5:(['../story-myavni'],'My Avni cotton pads.')},
@@ -113,8 +123,8 @@ page('stories','Customer stories | ShopOS','What happened to the brands that let
   <div class="troupe" aria-hidden="true">{''.join(I("cast/"+Z[k][0],'','t'+str(n)) for n,k in enumerate(['derby','celio','bearhouse','shein','cred']) if k in Z)}</div>
 </div></section>
 <section class="sheet st-list"><div class="stage">
-  <div class="sift" role="group" aria-label="Show stories about"><button type="button" aria-pressed="true" data-f="">Everything</button><button type="button" aria-pressed="false" data-f="ads">Ads that sell</button><button type="button" aria-pressed="false" data-f="catalog">Catalogs</button><button type="button" aria-pressed="false" data-f="film">Films</button></div>
-  <ul class="cards" id="cards">{''.join(card(k,n,n in(0,5,10,13)) for n,k in enumerate(feat))}</ul>
+  <div class="sift" role="group" aria-label="Show stories about"><button type="button" aria-pressed="true" data-f="">Everything</button><button type="button" aria-pressed="false" data-f="ads">Ads that sell</button><button type="button" aria-pressed="false" data-f="catalog">Catalogs</button><button type="button" aria-pressed="false" data-f="film">Films</button><button type="button" aria-pressed="false" data-f="cro">Agentic CRO</button><button type="button" aria-pressed="false" data-f="workshop">Workshops</button></div>
+  <ul class="cards" id="cards">{''.join(card(k,n,n in(0,5,10,15,20)) for n,k in enumerate(feat))}</ul>
 </div></section>
 <section class="sheet last" style="--g:var(--pink)"><div class="stage">
   <h2>{F("Your story|next?",k='stretch')}</h2>

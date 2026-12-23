@@ -40,7 +40,8 @@
     drive(el, v) { const o = this.all.find(o => o.el === el); if (o) o.goal = v; } // a pinned scene sets the number itself
     put(o, v) { o.v = v; o.L.forEach(l => { const t = c01(v * 2.4 - l.q * 1.4), st = l.s.style; if (l.t === t) return; l.t = t; st.transform = t >= 1 ? '' : o.k.at(1 - o.k.ease(t), l); st.opacity = t >= 1 ? '' : Math.min(1, t * 5).toFixed(2); }); }
     frame(vh) { // true while something is still settling
-      if (!this.io) return false; const now = performance.now(), dt = Math.min(50, now - this.t || 16), k = 1 - Math.exp(-dt / 85), y = scrollY, end = y + innerHeight > document.documentElement.scrollHeight - 4; let busy = false; this.t = now;
+      if (!this.io) return false; const b = Kit.beat(); if (b === this.beat) return this.busy; this.beat = b; // letters change pose with the paper
+      const now = performance.now(), dt = Math.min(90, now - this.t || 16), k = 1 - Math.exp(-dt / 85), y = scrollY, end = y + innerHeight > document.documentElement.scrollHeight - 4; let busy = false; this.t = now;
       this.all.forEach(o => {
         if (!o.near && o.v !== -1) return; const goal = o.now ? 1 : o.goal ?? (end ? 1 : this.up(o, vh));
         if (o.v === -1) return this.put(o, o.now ? 0 : goal), busy = busy || o.now; if (o.v === goal) return;
@@ -49,7 +50,7 @@
       // lean into the scroll: the faster you go, the more the big words slant
       const v = Math.max(-1, Math.min(1, (y - this.y) / dt / 4)); this.y = y; this.lean += (v - this.lean) * k; if (Math.abs(this.lean) < .004) this.lean = 0; const s = this.lean ? `skewX(${(-this.lean * 11).toFixed(2)}deg)` : '';
       if (s !== this.was) { this.was = s; this.swayers.forEach(e => { const r = e.getBoundingClientRect(); e.style.transform = r.top < vh && r.bottom > 0 ? s : ''; }); busy = busy || !!s; }
-      return busy;
+      return this.busy = busy;
     }
   }
   // one word at a time: up from below, slow while you read it, then away. Letters follow each other in a wave and grow out of the middle of the word

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>ShopOS: keeping the internet alive and tasty</title>
-<meta name="claude:search" content="The ShopOS website as a paper-cutout scroll story. Forty identical ads wake up, a giant mouth eats a century of famous ads, a grandmother rolls up a ball of creative studios, thousands of ants in tiny hats work on one paper shop, six case studies march past as creatures, scissors cut the page in half, and a waiter takes your email under a silver cloche.">
+<meta name="claude:search" content="The ShopOS website as a paper-cutout scroll story. Forty identical ads wake up, a giant mouth eats a century of famous ads, a grandmother rolls up a ball of creative studios, one paper shop with jetpacks rides an exponential curve filled with emoji, six case studies march past as creatures, scissors cut the page in half, and a waiter takes your email under a silver cloche.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Keeping the internet alive and tasty. ShopOS is an AI lab that rolls up creative studios. We strap jetpacks to your brand.">
 <link rel="icon" href="img/shopos-mark-black.svg" type="image/svg+xml">
@@ -94,8 +94,9 @@
 <section class="sheet pin grow" id="grow" data-pin style="--len:4"><div class="stage">
   <h2><span class="fit up" style="--em:5.63;--pem:5.63" data-k="wave"><b>A brand is an</b></span> <span class="fit lo boil" style="--em:7.39;--pem:7.39" data-k="sprout"><b>RL environment</b></span></h2>
   <p class="crew"><span class="sr">With tens, hundreds, or thousands of agents working on it.</span><span aria-hidden="true">with <b id="crew">tens</b> of agents working on it.</span></p>
-  <div class="brand" id="brand"><img src="img/jetpack.webp" width="893" height="1250" alt="A little paper shop" loading="lazy"></div>
-  <canvas id="ants" aria-hidden="true"></canvas>
+  <div class="brand" id="brand"><img src="img/jetpack.webp" width="893" height="1250" alt="A little paper shop with jetpacks, riding a growth curve" loading="lazy"></div>
+  <canvas id="pile" aria-hidden="true"></canvas>
+  <svg id="curve" aria-hidden="true" preserveAspectRatio="none"><path/><polyline/></svg>
 </div></section>
 
 <!-- 8. the outcome -->
@@ -108,7 +109,7 @@
 
 <!-- 9. the brands -->
 <section class="sheet brands" id="brands"><div class="stage">
-  <canvas class="tags" id="tags" aria-hidden="true"></canvas><ul class="sr" aria-label="Brands we have worked with"><li>Aditya Birla Lifestyle Brands</li><li>Ajmal</li><li>CRED</li><li>Fizzy Goblet</li><li>Gap</li><li>Gerber</li><li>John Player Special</li><li>Libas</li><li>McLeod Russel</li><li>Mensa Brands</li><li>My Avni</li><li>one8</li><li>TipsyFly</li><li>VS Mani &amp; Co</li><li>Polka Pop</li><li>R for Rabbit</li><li>Campus Sutra</li><li>Amazon Basics</li><li>Heelium</li><li>6thStreet</li><li>Kalyan Silks</li><li>Lee Cooper</li><li>Dekor</li><li>Hamleys</li><li>Armani Exchange</li><li>Calcutta Chai Co</li><li>RangSutra</li><li>Curious Cub</li><li>Samah</li><li>R&amp;B</li><li>Narayana Health</li><li>Splash</li><li>Art Of Living</li><li>Petsy</li><li>Agilitas</li><li>Derby Jeans</li><li>Sleepy Owl</li><li>Manetain</li><li>Aliste</li><li>Myntra</li><li>Gudhgrams</li><li>Gush</li><li>HolyDrip</li><li>Ketofy</li><li>Wakefit</li><li>Coca-Cola</li><li>Knya</li><li>Phool</li><li>Perfora</li><li>S Health</li><li>Smartivity</li><li>Ajio</li><li>GIVA</li><li>Sanfe</li><li>Infiniti</li><li>Story TV</li><li>The Bear House</li><li>Wellversed</li><li>Sonic Lamb</li><li>Max</li><li>Odd Giraffe</li><li>Juicy Chemistry</li><li>Talisman</li><li>Beco</li><li>NeceSera</li><li>Babyshop</li><li>Celio</li><li>Landmark Group</li><li>Hesthetic</li><li>Newton School</li><li>RAID London</li><li>Raisin</li><li>SHEIN</li><li>Chaika</li><li>Beverly Hills Polo Club</li><li>Campus Shoes</li><li>Apparel Group</li><li>Babies &amp; More</li><li>Cosmix</li><li>French Connection</li><li>Van Heusen</li><li>The EleFant</li><li>Tuna</li><li>Starstruck</li><li>Awear Beauty</li><li>Cult.fit</li><li>Lotto</li><li>Superdry</li><li>Calvin Klein</li><li>Mothercare</li><li>Country Bean</li><li>Lifestyle</li><li>Nautica</li><li>Nothing Phone</li><li>Animall</li><li>Blackberrys</li><li>Clearica</li><li>Wild Oak</li><li>Dressfolk</li><li>Louis Philippe</li><li>The Plated Project</li><li>Tommy Hilfiger</li></ul>
+  <canvas class="tags" id="tags" aria-hidden="true"></canvas><ul class="sr" aria-label="Brands we have worked with"><li>Aditya Birla Lifestyle Brands</li><li>Ajmal</li><li>CRED</li><li>Fizzy Goblet</li><li>Gap</li><li>Gerber</li><li>John Player Special</li><li>Libas</li><li>McLeod Russel</li><li>Mensa Brands</li><li>My Avni</li><li>one8</li><li>Red Chief</li><li>TipsyFly</li><li>VS Mani &amp; Co</li><li>Polka Pop</li><li>R for Rabbit</li><li>Campus Sutra</li><li>Amazon Basics</li><li>Heelium</li><li>6thStreet</li><li>Kalyan Silks</li><li>Lee Cooper</li><li>Dekor</li><li>Hamleys</li><li>Armani Exchange</li><li>Calcutta Chai Co</li><li>RangSutra</li><li>Curious Cub</li><li>Samah</li><li>R&amp;B</li><li>Narayana Health</li><li>Splash</li><li>Art Of Living</li><li>Petsy</li><li>Agilitas</li><li>Derby Jeans</li><li>Sleepy Owl</li><li>Manetain</li><li>Aliste</li><li>Myntra</li><li>Gudhgrams</li><li>Gush</li><li>HolyDrip</li><li>Ketofy</li><li>Wakefit</li><li>Coca-Cola</li><li>Knya</li><li>Phool</li><li>Perfora</li><li>S Health</li><li>Smartivity</li><li>Ajio</li><li>GIVA</li><li>Sanfe</li><li>Infiniti</li><li>Story TV</li><li>The Bear House</li><li>Wellversed</li><li>Sonic Lamb</li><li>Max</li><li>Odd Giraffe</li><li>Lukson</li><li>Juicy Chemistry</li><li>Talisman</li><li>Beco</li><li>NeceSera</li><li>Opptra</li><li>Babyshop</li><li>Celio</li><li>Landmark Group</li><li>Hesthetic</li><li>Newton School</li><li>RAID London</li><li>Raisin</li><li>SHEIN</li><li>Chaika</li><li>Beverly Hills Polo Club</li><li>Bummer</li><li>Campus Shoes</li><li>Apparel Group</li><li>Babies &amp; More</li><li>Point Taken</li><li>Cosmix</li><li>French Connection</li><li>Van Heusen</li><li>The EleFant</li><li>Tuna</li><li>Starstruck</li><li>Awear Beauty</li><li>Cult.fit</li><li>Lotto</li><li>Superdry</li><li>Calvin Klein</li><li>Eustress Life</li><li>Mothercare</li><li>Confluxe</li><li>Country Bean</li><li>Lifestyle</li><li>Nautica</li><li>Nothing Phone</li><li>Animall</li><li>Blackberrys</li><li>HomeTown</li><li>Shoemart</li><li>Clearica</li><li>Wild Oak</li><li>Dressfolk</li><li>Louis Philippe</li><li>The Plated Project</li><li>Tommy Hilfiger</li></ul>
   <h2 id="keep" data-k="scatter">100+ brands at the table.</h2>
 </div></section>
 </div>
@@ -220,7 +221,7 @@
 <script defer src="yard.js"></script>
 <script defer src="logos.js"></script>
 <script defer src="wall.js"></script>
-<script defer src="ants.js"></script>
+<script defer src="graph.js"></script>
 <script defer src="crumple.js"></script>
 <script defer src="ball.js"></script>
 <script defer src="book.js"></script>

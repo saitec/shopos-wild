@@ -60,7 +60,7 @@ html=f'''<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <title>ShopOS: keeping the internet alive and tasty</title>
-<meta name="claude:search" content="The ShopOS website as a paper-cutout scroll story. Forty identical ads wake up, a giant mouth eats a century of famous ads, a grandmother rolls up a ball of creative studios, thousands of ants in tiny hats work on one paper shop, six case studies march past as creatures, scissors cut the page in half, and a waiter takes your email under a silver cloche.">
+<meta name="claude:search" content="The ShopOS website as a paper-cutout scroll story. Forty identical ads wake up, a giant mouth eats a century of famous ads, a grandmother rolls up a ball of creative studios, one paper shop with jetpacks rides an exponential curve filled with emoji, six case studies march past as creatures, scissors cut the page in half, and a waiter takes your email under a silver cloche.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Keeping the internet alive and tasty. ShopOS is an AI lab that rolls up creative studios. We strap jetpacks to your brand.">
 <link rel="icon" href="img/shopos-mark-black.svg" type="image/svg+xml">
@@ -143,8 +143,9 @@ html=f'''<!DOCTYPE html>
 <section class="sheet pin grow" id="grow" data-pin style="--len:4"><div class="stage">
   <h2>{F('A brand is an','up',k='wave')} {F('RL environment','lo',boil=True,k='sprout')}</h2>
   <p class="crew"><span class="sr">With tens, hundreds, or thousands of agents working on it.</span><span aria-hidden="true">with <b id="crew">tens</b> of agents working on it.</span></p>
-  <div class="brand" id="brand">{I('jetpack','A little paper shop')}</div>
-  <canvas id="ants" aria-hidden="true"></canvas>
+  <div class="brand" id="brand">{I('jetpack','A little paper shop with jetpacks, riding a growth curve')}</div>
+  <canvas id="pile" aria-hidden="true"></canvas>
+  <svg id="curve" aria-hidden="true" preserveAspectRatio="none"><path/><polyline/></svg>
 </div></section>
 
 <!-- 8. the outcome -->
@@ -218,7 +219,7 @@ html=f'''<!DOCTYPE html>
 <script defer src="yard.js"></script>
 <script defer src="logos.js"></script>
 <script defer src="wall.js"></script>
-<script defer src="ants.js"></script>
+<script defer src="graph.js"></script>
 <script defer src="crumple.js"></script>
 <script defer src="ball.js"></script>
 <script defer src="book.js"></script>

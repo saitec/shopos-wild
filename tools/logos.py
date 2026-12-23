@@ -2,7 +2,7 @@
 import os,glob,json,re
 from PIL import Image
 from playwright.sync_api import sync_playwright
-NAMES={'6th-street':'6thStreet','cred':'CRED','gap':'Gap','giva':'GIVA','r-and-b':'R&B','r-for-rabbit':'R for Rabbit','raid-london':'RAID London','shein':'SHEIN','story-tv':'Story TV','necesera':'NeceSera','one8':'one8','mcleod-russel':'McLeod Russel','vs-mani-co':'VS Mani & Co','the-elefant':'The EleFant','tipsyfly':'TipsyFly','coca-cola':'Coca-Cola','cult-fit':'Cult.fit','rangsutra':'RangSutra','babies-and-more':'Babies & More','holydrip':'HolyDrip'}
+NAMES={'hometown':'HomeTown','lukson-jewels':'Lukson','opptra':'Opptra','6th-street':'6thStreet','cred':'CRED','gap':'Gap','giva':'GIVA','r-and-b':'R&B','r-for-rabbit':'R for Rabbit','raid-london':'RAID London','shein':'SHEIN','story-tv':'Story TV','necesera':'NeceSera','one8':'one8','mcleod-russel':'McLeod Russel','vs-mani-co':'VS Mani & Co','the-elefant':'The EleFant','tipsyfly':'TipsyFly','coca-cola':'Coca-Cola','cult-fit':'Cult.fit','rangsutra':'RangSutra','babies-and-more':'Babies & More','holydrip':'HolyDrip'}
 X=glob.glob(os.path.expanduser('~/Library/Caches/ms-playwright/chromium_headless_shell-*/*/chrome-headless-shell'))[-1]
 def trim(im): im=im.convert('RGBA');return im.crop(im.getchannel('A').point(lambda v:255*(v>24)).getbbox())
 os.makedirs('gen',exist_ok=True)

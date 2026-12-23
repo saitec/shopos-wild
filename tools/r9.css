@@ -184,10 +184,12 @@ h1,h2,h3{font:700 1em/.84 Wiggle,Impact,sans-serif;text-transform:uppercase;lett
 
 /* 7 the compounding */
 .grow{--g:var(--sky)}.grow .stage>*{position:absolute}
-.grow h2{z-index:5;left:0;right:0;top:clamp(26px,5vh,60px);pointer-events:none}.grow .up{--fill:50vw;--cap:15svh}.grow .lo{--fill:88vw;--cap:25svh;margin-top:.04em}
-.crew{z-index:6;left:0;right:0;top:calc(clamp(26px,5vh,60px) + min(19vw,36svh));text-align:center;font-size:clamp(1.3em,2.3vw,2em);line-height:1.1}.crew b{display:inline-block;font:700 1.75em/.9 Wiggle,sans-serif;text-transform:uppercase;font-feature-settings:"calt" 0;background:var(--cotton),#fbf14f;color:#14110f;padding:.2em .3em .06em;rotate:-2deg;vertical-align:-.12em;margin:0 .08em}.crew b.new{animation:slap .3s cubic-bezier(.3,1.5,.5,1)}
-.brand{z-index:3;left:50%;bottom:5svh;width:min(22vw,33svh);translate:-50% 0;transform-origin:50% 100%}.brand img{width:100%;height:auto}
-#ants{inset:0;z-index:4;width:100%;height:100%;pointer-events:none}
+.grow h2{z-index:5;left:var(--edge);top:clamp(70px,11vh,120px);pointer-events:none}.grow h2 .fit{text-align:left}.grow .up{--fill:36vw;--cap:13svh}.grow .lo{--fill:58vw;--cap:21svh;margin-top:.04em}
+.crew{z-index:6;left:var(--edge);top:calc(clamp(70px,11vh,120px) + min(14.5vw,33svh));font-size:clamp(1.3em,2.3vw,2em);line-height:1.1}.crew b{display:inline-block;font:700 1.75em/.9 Wiggle,sans-serif;text-transform:uppercase;font-feature-settings:"calt" 0;background:var(--cotton),#fbf14f;color:#14110f;padding:.2em .3em .06em;rotate:-2deg;vertical-align:-.12em;margin:0 .08em}.crew b.new{animation:slap .3s cubic-bezier(.3,1.5,.5,1)}
+.brand{visibility:hidden;z-index:4;left:0;top:0;width:min(19vw,31svh);transform-origin:50% 100%;will-change:transform}.brand img{width:100%;height:auto;position:relative}
+.puff{left:0;top:0;z-index:4;visibility:hidden;font:normal min(9vw,14svh)/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+#curve{inset:0;z-index:3;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}#curve polyline{stroke-width:9}#curve path{stroke-width:2;stroke-dasharray:3 13;opacity:.4}
+#pile{inset:0;z-index:2;width:100%;height:100%;pointer-events:none}
 
 /* 8 the outcome */
 .p0{--g:var(--pink)}.p0 .up{--cap:40svh}.p0 .lo{--fill:86vw;--cap:36svh}.p0 .pic{height:72%;top:22%}.p0 .say{top:34%;max-width:12em}.p0 .btn{display:table;margin-top:.9em;font-size:1em}
@@ -308,7 +310,7 @@ h1,h2,h3{font:700 1em/.84 Wiggle,Impact,sans-serif;text-transform:uppercase;lett
   .feast h2 .fit{--pcap:15svh}.feast .say{top:calc(clamp(44px,6vh,72px) + min(48vw,26.5svh));padding:0 18px;font-size:1.15em}.gob{width:128vw;bottom:2svh}
   .ball .up{--pcap:15svh;top:64px}.ball .lo{--pcap:15svh;bottom:18svh}.gran{height:25svh;right:auto;left:-3vw;bottom:33svh}.ball .say{top:auto;left:18px;right:18px;bottom:3svh;max-width:none;font-size:.95em}
   .studios h2 .fit{--pcap:99svh}.book{grid-template-columns:1fr 1fr;gap:26px 12px}.slab{padding:16px 14px 18px}.book p{font-size:.98em;margin-top:10px}.mark{height:24vw!important}.beast{height:52vw!important}.s-new{flex-direction:column!important;align-items:center!important}.s-new .beast{height:84vw!important;margin:0 0 -30px}.s-new .slab{padding:44px 20px 26px}.s-new h3{font-size:13vw}.named .mark{max-width:34%}.named b{font-size:5.9vw;line-height:.95}.s-new p{font-size:1.1em}
-  .grow h2{top:58px}.grow .up{--pfill:74vw;--pcap:9svh}.grow .lo{--pfill:92vw;--pcap:19svh}.crew{left:18px;right:18px;top:calc(58px + min(42vw,23svh));font-size:1.2em;text-wrap:balance}.brand{width:min(66vw,34svh);bottom:9svh}
+  .grow h2{top:64px}.grow .up{--pfill:70vw;--pcap:9svh}.grow .lo{--pfill:91vw;--pcap:17svh}.crew{right:18px;top:calc(64px + min(41vw,22svh));font-size:1.2em;text-wrap:balance}.brand{width:min(38vw,20svh)}#curve polyline{stroke-width:7}
   #keep{font-size:14.8vw}.brands{height:auto}.brands .stage{position:relative;height:max(165svh,1250px)}
   .cases h2 .fit{--pcap:99svh}.march img{height:calc(31vw*var(--k))}.march span{top:-1.35em}
   .num{top:7svh}.num .fit{--pfill:88vw;--pcap:30svh}.panel.r .num{right:18px}.tale{left:18px;bottom:auto;top:36svh;max-width:calc(100vw - 60px)}.panel.r .tale{right:18px}.client{width:calc(58vw*var(--lk))}.tale p{font-size:1.15em}
@@ -321,3 +323,5 @@ h1,h2,h3{font:700 1em/.84 Wiggle,Impact,sans-serif;text-transform:uppercase;lett
 }
 @media (max-height:720px) and (min-width:901px){.poster .say{font-size:.95em}}
 @media (prefers-reduced-motion:reduce){.cases.pin{height:auto}.cases.pin>.stage{position:relative;height:auto;min-height:100svh}.cases h2{visibility:visible!important}.pass{display:none}.cases :is(.march li,.because){transform:none!important;opacity:1!important}*,*::before,*::after{animation:none!important;transition:none!important}.poster{--in:1!important}.rise{opacity:1;transform:none}.end{transition:none!important}html{scroll-behavior:auto}}
+/* Safari redraws blurred shadows on the slow path, so there the paper gets one crisp cut shadow instead */
+@supports (font:-apple-system-body){:root:root:root{--shadow:drop-shadow(0 4px 0 rgb(20 17 15/.24))}:is(.ads .ad,.clip,.tale,.chip,.dub,.bin i,.beat h2 span,.fit i,.wipe img,.fold,.said,.book li>*){filter:drop-shadow(0 4px 0 rgb(20 10 5/.24))}.half.loose{filter:none}.sheet:not(.far) img:not(.mark):not(.h-bulb){filter:var(--shadow)}.tile .live img{filter:none!important}}
