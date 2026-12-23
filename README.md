@@ -12,10 +12,11 @@ Average is free now. Every brand has the same tools, the same prompts and the sa
 
 | | |
 |---|---|
-| ![](showcase/tear.gif) | **It tears.** Every scene is a sheet of paper, and the next one rips its way up over it. The rip starts somewhere else each time, curls as you scroll faster, and closes again when you scroll back. |
+| ![](showcase/tear.gif) | **It tears, by hand.** Every scene is a sheet of paper, and the next one rips its way up over it in stop motion: sixteen poses, twelve a second, each a little wobbly. Scroll back and it closes again. |
+| ![](showcase/grow.gif) | **It grows.** A shop with jetpacks rides an exponential curve while everybody working on it piles up underneath. They are the emoji already on your machine, so they weigh nothing. |
 | ![](showcase/toys.gif) | **You can hit things.** "We can ROAS it!" is a high striker. Each swing is another go at the same ad: scrolled past, stopped, clicked, in the basket, sold. |
 | ![](showcase/culture.gif) | **Contains live cultures.** The culture page is a petri dish. Feed the microbes a weird idea, a good brief or another meeting, and see who thrives. |
-| ![](showcase/stories.gif) | **Fourteen long, true stories.** Each one is over a thousand words, has a creature, and has a part you can steal on Monday. |
+| ![](showcase/stories.gif) | **Twenty-three long, true stories.** Each one is over a thousand words, has a creature, and has a part you can steal on Monday. |
 | ![](showcase/logo.gif) | **Point at the logo.** Go on. |
 
 ## Watch it
@@ -65,6 +66,7 @@ sh tools/build.sh
 | Looks | `tools/r9.css` (front page), `site/sub.css` (the rest) |
 | The rip | `site/tear.js` |
 | How letters arrive | `site/type.js` |
+| The growth curve | `site/graph.js` |
 
 ## The design system
 
@@ -76,6 +78,12 @@ The short version: one huge line in Wiggle Wiggle, one flat paper colour, one st
 
 Museum objects are from the Cleveland Museum of Art's open collection (CC0). The animals were made on [Sloosh](https://sloosh.ai).
 
-Tested in Chrome, at desktop and phone sizes, light and dark. Safari and real phones are still to do.
+Checked in Chrome at desktop and phone sizes, light and dark, and timed in Safari's engine on a Mac, where a laptop-sized window scrolls the front page at 60 frames a second. Real phones are still to do.
+
+To time it yourself on a Mac with the site running:
+
+```bash
+swiftc -O tools/webkit.swift -o webkit && ./webkit http://localhost:4627/index.html 1440 900
+```
 
 The booking form saves bookings inside a Claude artifact. Anywhere else it offers an email instead, until it is given somewhere to send them.

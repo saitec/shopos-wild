@@ -54,4 +54,4 @@ Use Sloosh. Follow Imagery and cutouts for the exact prompt and the scissors ste
 - Wiggle Wiggle and Brightons came from the team's Drive. Their web and commercial licences are not confirmed. Clear them before a public launch. Newsreader is open source (OFL).
 - The scanned torn edges come from a bought "Ripped Paper" pack. Its licence needs a look before public use.
 - There are no deck or social templates yet. Build from the rules.
-- Checked in Chrome at desktop and phone sizes. Not yet checked in Safari or on real phones.
+- Checked in Chrome at desktop and phone sizes. Timed and looked at in Safari's engine on a Mac. Not yet checked on real phones.

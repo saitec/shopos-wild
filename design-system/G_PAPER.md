@@ -16,6 +16,7 @@ Every sheet has a scanned torn edge on top, even with no script running: the whi
 `tear.js` draws the same edge as one small WebGL shader. One number, how far the sheet has come up, does all of it:
 
 - The rip starts at the left, right, middle or both ends, and runs across the page.
+- It moves in sixteen poses, held on the stop-motion beat, each with its own small wobble. See Motion and scroll.
 - The line it follows wanders, so no two rips match.
 - Where the paper is letting go, the page above lifts into a thin curl that is always attached to the edge. It rises with the speed of your scroll and settles when you stop.
 - The underside of the curl is tinted by the page above, and a soft shadow falls on the page beneath.

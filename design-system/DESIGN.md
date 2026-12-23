@@ -35,7 +35,7 @@ Black ink on every light paper passes 6 to 1 or better. Cream on red is 3 to 1, 
 | Role | Face | Size |
 |---|---|---|
 | Headline | Wiggle Wiggle Bold, capitals, line height .84 | Fits the width: 88 to 94% of the window, never taller than 20 to 45% of it |
-| Story headline | Wiggle Wiggle Bold | `clamp(3rem, 6.6vw, 9rem)` |
+| Story headline | Wiggle Wiggle Bold | `clamp(3rem, 7.5vw, 10.4rem)`, or `clamp(3rem, 6.3vw, 8.6rem)` over 44 characters |
 | Aside, slip, button, menu | Brightons | `clamp(1.18rem, .95rem + .72vw, 1.85rem)`, line height 1.16, tracking .012em |
 | Long reading | Newsreader 400 | `clamp(1.18rem, 1.42vw, 1.5rem)`, line height 1.52, 42rem wide |
 

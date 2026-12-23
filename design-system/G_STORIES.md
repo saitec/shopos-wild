@@ -26,3 +26,12 @@ Three to five per story. Real work first. One absurd scene made for it, marked a
 ## Before it is public
 
 Each story file carries a `check` line with what must be cleared: the client's yes, logo use, numbers, licences on anything printed on the product.
+
+## Two kinds with no number
+
+- **Agentic CRO.** What the letters mean, in one paragraph. Which questions a shopper asks and the page never answers. What agents do all day, and what a person still decides. No result unless the client gave one.
+- **AI transformation workshop.** What usually goes wrong, what happens in the room, one rule to take home. Never invent who came, when it was, or what changed.
+
+Both end by owning up: the page says there is no number and why.
+
+There are twenty-three stories. Each has its own creature, and no two share one.

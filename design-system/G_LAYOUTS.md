@@ -10,9 +10,10 @@
 | Strip headline | Second line on a torn paper strip | The word that matters |
 | Wall of slips | Logos on small tilted papers round one line | Proof by number |
 | Side to side | Three claims, animals changing sides as you scroll | A short list |
-| Growing number | A figure climbing while something grows | Compounding |
+| Growth curve | One cutout rides the tip of an exponential line, and system emoji pile up underneath. The headline sits in the empty top left. At the end the cutout lifts off the page | Growth and scale, without a number |
+| Wall of cards | A grid of quiet coloured cards, one cutout each, letters drifting behind them in a tone of the same colour | A world waking up |
 | Pinned pages | Full panels passing sideways, one per customer | Case studies |
-| Card wall | Flat-colour cards, a creature on each, two thirds and one third | An index |
+| Card wall | Flat-colour cards, a creature on each, two thirds and one third, with filter slips on top | An index |
 | Two halves | Two papers side by side | You and us |
 | Label | A printed label, black rules on white | Facts, house rules |
 
