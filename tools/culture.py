@@ -31,13 +31,7 @@ page('culture','Culture | ShopOS','Contains live cultures. What it is like in he
 </div></section>
 <section class="sheet duo"><div class="stage">
   <div class="side you"><h2>{F('You',k='swing')}</h2><ul><li>notice kerning on ambulances</li><li>have a folder called "weird"</li><li>can say why something is good, in one sentence</li><li>ask what happened after the ad ran</li><li>would rather fix it than forward it</li></ul>{I('cast/raccoon','A hopeful raccoon on one roller skate, hugging a folder of odd scraps','yf')}</div>
-  <div class="side us"><h2>{F('Us',k='swing')}</h2><ul><li>a stable of odd studios under one roof</li><li>real brands, real shelves, real numbers</li><li>machines for the boring half of your day</li><li>people who will argue about a comma, kindly</li><li>lunch, taken seriously</li></ul>{I('cast/trench','Four animals stacked inside one trench coat, pretending to be a person','uh')}</div>
-</div></section>
-<section class="sheet crease"><div class="stage">
-  <a class="flip" href="crease/" aria-label="Open the crease"><i class="lp"></i><i class="rp"><b class="in"></b><b class="out">{I('cast/lips','')}</b></i></a>
-  <div class="cr-say"><h2>{F('Mind','',k='drop')} {F('the crease.','two',k='swing')}</h2>
-  <p>Some things only open if you do. Bring a phone that folds.</p>
-  <a class="btn" href="crease/">Peek in the crease</a></div>
+  <div class="side us"><h2>{F('Us',k='swing')}</h2><ul><li>a stable of odd studios under one roof</li><li>real brands, real shelves, real numbers</li><li>machines for the boring half of your day</li><li>applied AI you build, then see tested in real businesses</li><li>people who will argue about a comma, kindly</li><li>lunch, taken seriously</li></ul>{I('cast/trench','Four animals stacked inside one trench coat, pretending to be a person','uh')}</div>
 </div></section>
 <section class="sheet postit"><div class="stage">
   <h2>{F('Keep the CV.',k='spread')} {F('Send an idea.','two',k='roll')}</h2>

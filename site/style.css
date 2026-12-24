@@ -325,3 +325,29 @@ h1,h2,h3{font:700 1em/.84 Wiggle,Impact,sans-serif;text-transform:uppercase;lett
 @media (prefers-reduced-motion:reduce){.cases.pin{height:auto}.cases.pin>.stage{position:relative;height:auto;min-height:100svh}.cases h2{visibility:visible!important}.pass{display:none}.cases :is(.march li,.because){transform:none!important;opacity:1!important}*,*::before,*::after{animation:none!important;transition:none!important}.poster{--in:1!important}.rise{opacity:1;transform:none}.end{transition:none!important}html{scroll-behavior:auto}}
 /* Safari redraws blurred shadows on the slow path, so there the paper gets one crisp cut shadow instead */
 @supports (font:-apple-system-body){:root:root:root{--shadow:drop-shadow(0 4px 0 rgb(20 17 15/.24))}:is(.ads .ad,.clip,.tale,.chip,.dub,.bin i,.beat h2 span,.fit i,.wipe img,.fold,.said,.book li>*){filter:drop-shadow(0 4px 0 rgb(20 10 5/.24))}.half.loose{filter:none}.sheet:not(.far) img:not(.mark):not(.h-bulb){filter:var(--shadow)}.tile .live img{filter:none!important}}
+/* round 15: Brand Memory link under the agents line */
+.crew .mem{display:block;width:fit-content;margin-top:.7em;font-size:.6em;line-height:1.15;text-decoration:none;background:var(--cotton),var(--card);color:var(--card-ink);padding:.45em .7em .35em;rotate:-1deg;max-width:24em}.crew .mem u{text-decoration:underline 2px}.crew .mem:hover{rotate:1deg}
+
+/* round 16 footer: four paper tabs. Three throw up a crooked stack of link slips, the fourth sends you somewhere random */
+.foot-sheet .links{display:none}
+.drawers{position:relative;z-index:6;display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-end;gap:clamp(10px,1.8vw,32px);margin:clamp(28px,4.5vh,50px) var(--edge) 6px}
+.drawer{position:relative;--c:#cbb5ff;--r0:-3deg}
+.d-work{--c:#fbf14f;--r0:2deg}.d-hi{--c:#ff9ec4;--r0:-1.5deg}.d-lost{--c:#8fdda3;--r0:3deg}
+.drawer.open{z-index:3}
+.tab{appearance:none;border:0;margin:0;cursor:pointer;display:block;font:700 clamp(1.45rem,.95rem + 1.9vw,2.8rem)/1 Wiggle,var(--sans);text-transform:uppercase;letter-spacing:.01em;color:#14110f;background:var(--c);padding:.46em .8em .38em;clip-path:polygon(0 0,100% 0,97.5% 25%,100% 50%,97.5% 75%,100% 100%,0 100%,2.5% 75%,0 50%,2.5% 25%);rotate:var(--r0);transition:rotate .3s cubic-bezier(.3,1.7,.5,1),translate .3s cubic-bezier(.3,1.7,.5,1)}
+.tab span{display:inline-block;pointer-events:none}
+.drawer:is(:hover,.open) .tab,.tab:focus-visible{rotate:0deg;translate:0 -3px}
+.drawer.open .tab{translate:0 3px}
+.tab:focus-visible{outline:3px solid var(--c);outline-offset:5px}
+.fan{position:absolute;left:50%;bottom:100%;width:0;height:0;margin:0;padding:0;list-style:none;pointer-events:none;--sx:2.6em;--sy:2.35em}
+.fan li{position:absolute;left:0;bottom:0;translate:-50% 30%;rotate:0deg;scale:.25;opacity:0;font:400 clamp(1.2rem,.95rem + .75vw,1.85rem)/1 var(--sans);transition:translate .42s cubic-bezier(.25,1.6,.45,1),rotate .42s cubic-bezier(.25,1.6,.45,1),scale .3s ease,opacity .18s;transition-delay:calc(var(--i)*38ms)}
+.drawer.open .fan{pointer-events:auto}
+.drawer.open .fan li{opacity:1;scale:1;translate:calc(-50% + var(--x)*var(--sx)) calc(-.75em - var(--i)*var(--sy));rotate:calc(var(--r)*1deg)}
+.fan a{display:block;white-space:nowrap;color:#14110f;background:var(--c);padding:.5em .85em;text-decoration:none;box-shadow:0 4px 0 rgb(0 0 0/.28);transition:transform .2s cubic-bezier(.3,1.7,.5,1),background .12s,color .12s}
+.fan a:is(:hover,:focus-visible){background:#14110f;color:var(--c);transform:rotate(calc(var(--r)*-1deg)) scale(1.1);outline:none}
+.d-lost .tab:hover span{animation:jig .32s steps(1) infinite}
+.tab.rolling span{animation:jig .16s steps(1) infinite}
+@keyframes jig{0%{rotate:-6deg;translate:0 -1px}50%{rotate:5deg;translate:0 1px}}
+@media (max-width:700px){.drawers{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-bottom:100px}.tab{width:100%;font-size:1.5rem}.fan{--sx:1.3em;--sy:2.35em}}
+@media (prefers-reduced-motion:reduce){.tab,.fan li,.fan a{transition:none!important}.tab span{animation:none!important}}
+.fan{visibility:hidden}.drawer.open .fan{visibility:visible}

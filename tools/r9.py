@@ -1,12 +1,11 @@
 # round 9: writes site/index.html. F() measures each headline so it fills the width. Then: r9.css is copied to site/style.css
 import re,shutil
+exec(open('tools/foot.py').read())
 from PIL import ImageFont,Image
 S=re.search(r'^S="(.*)"',open('tools/fonts.sh').read(),re.M)[1];f=ImageFont.truetype(S+'/wiggle/WiggleWiggle-Bold.otf',1000)
 w=lambda t:f.getlength(t.upper())/1000*1.02
 def F(t,c='',box=False,boil=False,k=''): # k: how it moves with the scroll, see type.js
-    L=t.split('|');pad=.44 if box else 0;one=w(' '.join(L))+pad;ph=max(map(w,L))+pad;
-    if boil: one*=1.025;ph*=1.025 # the three drawings differ in width: leave room so the boil never pushes past the page
-    b=' '.join(f'<b>{x}</b>' for x in L);b=f'<i>{b}</i>' if box else b
+    L=t.split('|');pad=.44 if box else 0;one=w(' '.join(L))+pad;ph=max(map(w,L))+pad;b=' '.join(f'<b>{x}</b>' for x in L);b=f'<i>{b}</i>' if box else b
     return f'<span class="fit {c}{" boil" if boil else ""}" style="--em:{one:.2f};--pem:{ph:.2f}"{f' data-k="{k}"' if k else ''}>{b}</span>'
 def I(n,alt='',c='',x='loading="lazy"'):
     W,H=Image.open(f'site/img/{n}.webp').size;return f'<img{f" class={chr(34)}{c}{chr(34)}" if c else ""} src="img/{n}.webp" width="{W}" height="{H}" alt="{alt}" {x}>'
@@ -27,7 +26,7 @@ WANTS='(function(){var W='+__import__('json').dumps([wish(s) for s in WISH],sepa
 def studio(c,pic,alt,url,mark,name,line):
     named=' class="named"' if c in('herd','crafeed') else '';tag=f'a href="{url}"' if url else 'div';end='a' if url else 'div'
     return f'<li class="s-{c}">{I(pic,alt,"beast")}<{tag} class="slab"><h3{named}>{I(mark,"" if named else name,"mark")}{f"<b>{name}</b>" if named else ""}</h3><p>{line}</p></{end}></li>'
-book='<ul class="book" id="book">'+''.join(studio(*s) for s in STUDIOS)+f'''<li class="s-new">{I("cast/goose","A goose in a hard hat in front of a half-built studio","beast")}<a class="slab" href="mailto:hi@shopos.ai?subject=I%27m%20building%20a%20creative%20studio"><h3>Building a creative studio?</h3><p>Say hi. If we're impressed, there's a term sheet in your hands within two weeks of us getting to know you.</p><span class="btn">Say hi</span></a></li></ul>'''
+book='<ul class="book" id="book">'+''.join(studio(*s) for s in STUDIOS)+f'''<li class="s-new">{I("cast/goose","A goose in a hard hat in front of a half-built studio","beast")}<a class="slab" href="build.html"><h3>Already building something?</h3><p>Let's accelerate it. You keep your P&amp;L and your name. If we're impressed, there's a term sheet in your hands within two weeks of us getting to know you.</p><span class="btn">Build with us</span></a></li></ul>'''
 maker=re.search(r'<aside class="maker".*?</aside>',r7,re.S)[0];hot=r7[r7.index('<script type="module">'):]
 motto='<span class="sr">Keeping the internet alive and tasty.</span><span aria-hidden="true">Keeping <span class="flick">the internet</span> alive and tasty.</span>'
 # the mix and match book: three strips of pages on one wire. mix.js turns them
@@ -64,7 +63,7 @@ html=f'''<!DOCTYPE html>
 <title>ShopOS: keeping the internet alive and tasty</title>
 <meta name="claude:search" content="The ShopOS website as a paper-cutout scroll story. Forty identical ads wake up, a giant mouth eats a century of famous ads, a grandmother rolls up a ball of creative studios, one paper shop with jetpacks rides an exponential curve filled with emoji, six case studies march past as creatures, scissors cut the page in half, and a waiter takes your email under a silver cloche.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Keeping the internet alive and tasty. ShopOS is an AI lab that rolls up creative studios. We strap jetpacks to your brand.">
+<meta name="description" content="Keeping the internet alive and tasty. ShopOS is an AI lab that acquires and accelerates creative studios. We strap jetpacks to your brand.">
 <link rel="icon" href="img/shopos-mark-black.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/wiggle-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/brightons.woff2" as="font" type="font/woff2" crossorigin>
@@ -77,7 +76,7 @@ html=f'''<!DOCTYPE html>
 <a class="skip" href="#dead">Skip to the story</a>
 <header class="top">
   <a class="logo" href="#hello" aria-label="ShopOS, back to the top"><span class="wordmark" role="img" aria-label="ShopOS"></span></a>
-  <nav aria-label="Main"><a href="theory.html">Why</a><a href="stories.html">Work</a><a href="#studios">Studios</a><a href="tasting.html">Book a tasting</a></nav>
+  <nav aria-label="Main"><a href="theory.html">Why</a><a href="lab.html">The lab</a><a href="stories.html">Work</a><a href="build.html">Build with us</a><a href="tasting.html">Book a tasting</a></nav>
 </header>
 <main>
 
@@ -88,7 +87,7 @@ html=f'''<!DOCTYPE html>
   <script>{WANTS}</script>
   {I('pearl-puffer-gloss','Girl with a Pearl Earring, cut out of paper, wearing a glossy black puffer jacket','pic','fetchpriority="high"')}
   <p class="motto">{motto}</p>
-  <div class="say"><p>An AI lab that rolls up creative studios. We strap jetpacks to your brand.</p><a class="btn" href="tasting.html">Come in for a tasting</a></div>
+  <div class="say"><p>An AI lab that acquires and accelerates creative studios. We strap jetpacks to your brand.</p><a class="btn" href="tasting.html">Come in for a tasting</a></div>
 </div></section>
 
 <!-- 2. where everything is going -->
@@ -133,18 +132,18 @@ html=f'''<!DOCTYPE html>
   <h2>{F('An AI lab|that','up',boil=True,k='slab')} {F('rolls up|studios.','lo',boil=True,k='tumble')}</h2>
   <canvas id="bigball" role="img" aria-label="A rolling ball picking up everything in its way: lamps, cameras, a knight's helmet, a piano accordion, a birthday cake, a whole shop"></canvas>
   {I('gran','A grandmother in a magenta sari and sneakers pushing the ball','gran')}
-  <p class="say">Small studios with great taste, one roof, the same jetpack for each. The bigger the ball gets, the more talent lands on your brand.</p>
+  <p class="say">The lab makes the studios better. The studios make the lab smarter. The bigger the ball gets, the more talent lands on your brand.</p>
 </div></section>
 
 <section class="sheet studios" id="studios"><div class="stage">
   <h2>{F("The studios own",k='swing')} {F("how you|get there.",k='tumble')}</h2>
-  <p class="say">One team on your brand. Brief it once.</p>
+  <p class="say">Independent minds. Connected intelligence. Brief it once.</p>
   {book}
 </div></section>
 
 <section class="sheet pin grow" id="grow" data-pin style="--len:4"><div class="stage">
   <h2>{F('A brand is an','up',k='wave')} {F('RL environment','lo',boil=True,k='sprout')}</h2>
-  <p class="crew"><span class="sr">With tens, hundreds, or thousands of agents working on it.</span><span aria-hidden="true">with <b id="crew">tens</b> of agents working on it.</span></p>
+  <p class="crew"><span class="sr">With tens, hundreds, or thousands of agents working on it.</span><span aria-hidden="true">with <b id="crew">tens</b> of agents working on it.</span><a class="mem" href="memory.html">Brand Memory&trade; keeps what they learn. <u>Next brief never starts from zero.</u></a></p>
   <div class="brand" id="brand">{I('jetpack','A little paper shop with jetpacks, riding a growth curve')}</div>
   <canvas id="pile" aria-hidden="true"></canvas>
   <svg id="curve" aria-hidden="true" preserveAspectRatio="none"><path/><polyline/></svg>
@@ -209,7 +208,7 @@ html=f'''<!DOCTYPE html>
   <div class="yard" id="yard" aria-hidden="true"></div>
   <p class="motto bye-line">{motto}</p>
   <span class="wordmark floor" id="floor" role="img" aria-label="ShopOS"></span>
-  <ul class="links"><li><a href="theory.html">Why</a></li><li><a href="https://www.instagram.com/shop.os.ai">Instagram</a></li><li><a href="https://x.com/shoposai">X</a></li><li><a href="https://www.linkedin.com/company/shopos-ai">LinkedIn</a></li><li><a href="more.html">Tell me more</a></li><li><a href="stories.html">Stories</a></li><li><a href="culture.html">Culture</a></li></ul>
+  {FOOT}
 </footer>
 
 {maker}
@@ -227,6 +226,7 @@ html=f'''<!DOCTYPE html>
 <script defer src="book.js"></script>
 <script defer src="mix.js"></script>
 <script defer src="ascii.js"></script>
+<script defer src="foot.js"></script>
 <script defer src="app.js"></script>
 {hot}'''
 open('site/index.html','w').write(html);shutil.copy('tools/r9.css','site/style.css') if __import__('os').path.exists('tools/r9.css') else 0;print(len(html),html.count('—'))

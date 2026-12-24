@@ -1,10 +1,11 @@
 # the parts every page but the front one shares: head, menu, the lamp hand, the footer, the scripts
 import re
 src=open('tools/r9.py').read();exec(src[:src.index("book='<ul")])
+exec(open('tools/foot.py').read())
 def page(name,title,desc,body,cls='',pre='',extra='',search='',book=False,js=()):
-    nav='<a href="theory.html">Why</a><a href="stories.html">Work</a><a href="index.html#studios">Studios</a><a href="tasting.html">Book a tasting</a>'
+    nav='<a href="theory.html">Why</a><a href="lab.html">The lab</a><a href="stories.html">Work</a><a href="build.html">Build with us</a><a href="tasting.html">Book a tasting</a>'
     here=f'<a href="{name}.html"';nav=nav.replace(here,here+' aria-current="page"')
-    S=''.join(f'<script defer src="{n}.js"></script>\n' for n in ['kit','type','tear']+(['book'] if book else [])+list(js)+['sub'])
+    S=''.join(f'<script defer src="{n}.js"></script>\n' for n in ['kit','type','tear']+(['book'] if book else [])+list(js)+['foot','sub'])
     H=f'''<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -29,7 +30,7 @@ def page(name,title,desc,body,cls='',pre='',extra='',search='',book=False,js=())
 <footer class="sheet foot-sheet">
   <p class="motto bye-line" data-k="wave">Keeping the internet alive and tasty.</p>
   <a href="index.html" aria-label="ShopOS, back to the front page"><span class="wordmark floor"></span></a>
-  <ul class="links"><li><a href="theory.html">Why</a></li><li><a href="more.html">Tell me more</a></li><li><a href="stories.html">Stories</a></li><li><a href="culture.html">Culture</a></li><li><a href="https://www.instagram.com/shop.os.ai">Instagram</a></li><li><a href="https://x.com/shoposai">X</a></li><li><a href="https://www.linkedin.com/company/shopos-ai">LinkedIn</a></li><li><a href="mailto:hi@shopos.ai">hi@shopos.ai</a></li></ul>
+  {FOOT}
 </footer>
 <aside class="maker" id="maker" data-s="off" data-mode="wave" aria-label="Lights"><span class="hand-tag" id="handTag" aria-hidden="true">hi.</span><button class="maker-hand" id="makerBtn" type="button" aria-label="Switch the lights"><img class="h-wave" src="img/hand-wave.webp" width="778" height="1141" alt=""><img class="h-bulb" loading="lazy" src="img/hand-bulb.webp" width="672" height="1192" alt=""></button></aside>
 {S}</body>
