@@ -26,7 +26,7 @@
   }, 3200);
 
   /* ---------- the wall: every ad the same, then every one different ---------- */
-  const wall = $('#wall'), LIVE = mix(['samosa', 'ducky', 'croissant', 'disco', 'cassette', 'toaster', 'hotdog', 'bananaphone', 'lava', 'glove', 'boot', 'pineapple', 'tiffin', 'egg', 'joystick', 'pug', 'cat', 'flamingo', 'frog', 'raccoon', 'llama', 'crab', 'telly', 'gnome', 'lobster', 'pancakes', 'cone', 'lips', 'spoon'].map(n => 'odd/' + n).concat(['burger', 'donut', 'melon', 'nigiri', 'pretzel', 'chilli', 'chai', 'cheese', 'lolly', 'cactus'].map(n => 'cast/' + n)));
+  const wall = $('#wall'), LIVE = mix(['samosa', 'ducky', 'croissant', 'disco', 'cassette', 'hotdog', 'bananaphone', 'boot', 'pineapple', 'egg', 'joystick', 'cat', 'flamingo', 'frog', 'raccoon', 'llama', 'crab', 'gnome', 'lobster', 'cone'].map(n => 'odd/' + n).concat(['burger', 'donut', 'melon', 'nigiri', 'pretzel', 'chilli', 'chai', 'cheese', 'lolly', 'cactus', 'teddy', 'trophy', 'kettle', 'lipstick', 'stapler', 'typewriter', 'watch', 'accordion', 'honey'].map(n => 'cast/' + n)));
   // card colours for the wall: [paper, characters] with the lights on, then off. Quieter than the sections, so the cutouts do the shouting
   const CARD = [['#dcb544', '#a67f12', '#6b4d10', '#d9a93a'], ['#d2705a', '#9c3d2a', '#702619', '#e0745c'], ['#a3bed6', '#6386a8', '#1d466e', '#79b0e0'], ['#dda3b3', '#ab6379', '#702c4a', '#e08aac'], ['#9fc3a4', '#5f8f69', '#1b5039', '#6fbd92'], ['#b9acd8', '#7c6ba8', '#443270', '#a68fe0'], ['#4a5da8', '#8fa0e0', '#0f1537', '#5a70d6'], ['#d79a5e', '#a2652a', '#6f3a14', '#e09350']];
   const ascii = new Ascii(wall, calm); let typed = 0;
@@ -73,7 +73,7 @@
   const im = (n, s = 1) => ({ src: src(n), s }), c = (n, s = 1) => im('cast/' + n, s);
   const STUFF = [c('knight', 1.2), c('moviecam', 1.15), im('role-pencil', .9), c('bday'), c('mandolin', 1.15), c('heel', .8), c('lampstand', 1.15), c('gumball'), c('spray', .75), im('role-clapper', .9), c('armchair', 1.2), c('swatch', .85), c('shopfront', 1.2), c('jockey', 1.1), c('mic', .8), im('role-megaphone'), c('teddy', .9), c('typewriter', 1.1), c('sneaker', .8), c('parrot', 1.1), c('roller', .9), c('director', 1.05), im('role-palette', .95), c('sunflower', .9), c('skate', .95), c('polaroid', .85), c('sarees', .85), c('lipstick', .6), c('horse', 1.25), c('mannequin'), im('role-computer'), c('kettle', .85), c('slipper', .8), c('scooter'), c('accordion', 1.1), c('fan', .9), c('perfume', .7), c('lamp'), c('raincoat', .95), im('role-bubble', .85), c('filmreel', .85), c('suitcase', .95), c('frog', .85), c('sewing', .95), c('strawhat', .75), c('jug', .9), c('woodhand', .85), c('brolly', 1.1), c('honey', .7), im('role-heart', .8), c('bucket', .8), c('lion', 1.15), c('surf', 1.1), c('phones', .9), c('turtle', .9), c('handbag', .85), im('role-book', .85), c('ewer', .9), c('fabric', .85), im('sig/tentacles', 1.05), c('tape', .75), c('lyre'), c('denim', .95), im('role-hand', .85), c('inkpot', .7), c('bottle', .8), c('watch', .65), c('stapler', .7)];
   const big = new Ball($('#bigball'), STUFF, 9), rollS = $('#rollup'); soon($('#rollup'), () => big.load()); big.turn(1, .3, 0, .6); big.vx = .005; big.vy = 0; let held = null, rolling = false, lastRoll = 0;
-  const spot = () => { const W = big.c.clientWidth, H = big.c.clientHeight; return small.matches ? { x: W / 2, y: H * .47, r: Math.min(W * .36, H * .2) } : { x: W / 2, y: H * .53, r: Math.min(W * .2, H * .31) }; };
+  const spot = () => { const W = big.c.clientWidth, H = big.c.clientHeight; return small.matches ? { x: W / 2, y: H * .47, r: Math.min(W * .36, H * .2) } : { x: W / 2, y: H * .52, r: Math.min(W * .185, H * .28) }; };
   big.c.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') { big.vx += .12; return; } held = [e.clientX, e.clientY]; big.c.setPointerCapture(e.pointerId); });
   big.c.addEventListener('pointermove', e => { if (!held) return; const k = 3.2 / 700; big.vx = (e.clientX - held[0]) * k; big.vy = (e.clientY - held[1]) * k; held = [e.clientX, e.clientY]; });
   ['pointerup', 'pointercancel'].forEach(t => big.c.addEventListener(t, () => held = null));
@@ -110,8 +110,8 @@
   soon($('#brands'), () => new Wall($('#brands .stage'), $('#tags'), $('#keep'), calm));
 
   /* ---------- survival of the tastiest: one word at a time, slow while you read it, then the whole line lands ---------- */
-  const cases = $('#cases'), words = calm.matches ? null : Type.words($$('.pass .fit')), lands = $$('h2 .fit', cases);
-  function survive(p, raw) { if (!words) return; words.play(c01((raw + .06) / .69), vh); cases.classList.toggle('on', p > .6); lands.forEach((l, i) => type.drive(l, c01((p - .62 - i * .06) / .2))); }
+  const cases = $('#cases'), lands = $$('h2 .fit', cases);
+  function survive(p, raw) { if (calm.matches) return; cases.classList.toggle('on', raw > -.3); lands.forEach((l, i) => type.drive(l, c01((raw + .3 - i * .22) / .5))); }
 
   /* ---------- case studies: sideways, one creature at a time ---------- */
   const show = $('#show'), track = $('#track'), panels = $$('.panel'), heads = panels.map(b => $('.fit', b));
@@ -119,12 +119,14 @@
   const HOLD = .3; // how much of the scroll each case stays put for, on either side of its resting point
   function parade(p) {
     const n = panels.length - 1, at = p * n, i = Math.min(n - 1, at | 0), x = i + ease(c01((at - i - HOLD) / (1 - HOLD * 2)));
-    track.style.transform = `translateX(${(-x * innerWidth).toFixed(1)}px)`; panels.forEach((b, k) => { b.style.setProperty('--d', Math.max(-1.2, Math.min(1.2, k - x)).toFixed(3)); b.inert = Math.abs(k - x) > .5; if (k) type.drive(heads[k], c01(1.1 - (k - x) * 1.3)); });
+    track.style.transform = `translateX(${(-x * innerWidth).toFixed(1)}px)`; panels.forEach((b, k) => { b.style.setProperty('--d', Math.max(-1.2, Math.min(1.2, k - x)).toFixed(3)); b.inert = !tabbing && Math.abs(k - x) > .5; if (k) type.drive(heads[k], c01(1.1 - (k - x) * 1.3)); });
   }
+  let tabbing = false; addEventListener('keydown', e => { if (e.key === 'Tab') { tabbing = true; panels.forEach(b => { b.inert = false; }); } }, true); addEventListener('pointerdown', () => { tabbing = false; }, true);
+  track.addEventListener('focusin', e => { const k = panels.findIndex(b => b.contains(e.target)); if (k > -1 && tabbing) requestAnimationFrame(() => { show.scrollLeft = 0; goCase(k, 'instant'); }); });
   // stop between two cases and the page finishes the turn for you
   const goCase = (k, how) => { scrollTo({ top: show.getBoundingClientRect().top + scrollY + (show.offsetHeight - vh) * k / (panels.length - 1), behavior: how || 'smooth' }); };
-  let fingers = false, rest = 0;
-  function settle() { clearTimeout(rest); if (calm.matches || fingers || !show._on || show._p <= 0 || show._p >= 1) return; rest = setTimeout(() => { const at = show._p * (panels.length - 1), k = Math.round(at); if (!fingers && show._p > 0 && show._p < 1 && Math.abs(at - k) > HOLD) goCase(k); }, 170); }
+  let fingers = false, rest = 0, lastY = scrollY, way = 1;
+  function settle() { if (scrollY !== lastY) { way = scrollY > lastY ? 1 : -1; lastY = scrollY; } clearTimeout(rest); if (calm.matches || fingers || !show._on || show._p <= 0 || show._p >= 1) return; rest = setTimeout(() => { const at = show._p * (panels.length - 1), near = Math.round(at), k = way > 0 ? Math.ceil(at) : Math.floor(at); if (!fingers && show._p > 0 && show._p < 1 && Math.abs(at - near) > HOLD) goCase(k); }, 260); }
   addEventListener('scroll', settle, { passive: true }); addEventListener('touchstart', () => { fingers = true; clearTimeout(rest); }, { passive: true }); ['touchend', 'touchcancel'].forEach(e => addEventListener(e, ev => { fingers = ev.touches.length > 0; settle(); }, { passive: true }));
   ['load', 'hashchange'].forEach(t => addEventListener(t, () => { const k = panels.findIndex(b => '#case-' + b.dataset.case === location.hash); if (k > -1) setTimeout(() => goCase(k, 'instant'), 60); }));
 
@@ -147,6 +149,7 @@
   let fetched = false; async function loadReel() { if (fetched) return; fetched = true; try { const b = await (await fetch('img/reel.mp4')).blob(); reel.src = URL.createObjectURL(b); } catch (e) { reel.load(); } }
   strip.onload = drawTl; ['play', 'seeked', 'loadeddata'].forEach(t => reel.addEventListener(t, startRoll)); addEventListener('resize', drawTl);
   function showReel(on) { if (on === reelSeen) return; reelSeen = on; if (on) loadReel().then(() => { if (reelSeen && !stopped) reel.play().catch(() => {}); startRoll(); }); else reel.pause(); }
+  [reelBtn, tl].forEach(n => n.addEventListener('focus', () => { if (!n.matches(':focus-visible')) return; const c = $('#cut'); requestAnimationFrame(() => { const top = c.getBoundingClientRect().top + scrollY + (c.offsetHeight - innerHeight) * .92; if (scrollY < top) scrollTo({ top, behavior: 'instant' }); }); })); // tabbing to the film opens the paper first
   reelBtn.addEventListener('click', () => { stopped = !stopped; stopped ? reel.pause() : loadReel().then(() => reel.play().catch(() => {})); sayReel(); }); sayReel();
   const seek = t => { reel.currentTime = ((t % LEN) + LEN) % LEN; tl.setAttribute('aria-valuenow', Math.round(reel.currentTime)); startRoll(); };
   tl.addEventListener('pointerdown', e => { grab = { x: e.clientX, t: reel.currentTime }; tl.setPointerCapture(e.pointerId); reel.pause(); });
@@ -174,23 +177,23 @@
   const type = new Type(() => ask());
   const pins = $$('[data-pin]'), posters = $$('.poster:not(.hero)'), story = $('#story'), wallStage = $('.stage', story), beats = $$('.beat').map(el => ({ el, s: +el.dataset.s, e: +el.dataset.e })), late = $('.late');
   let vh = innerHeight; const cut = cutS;
-  function measure() { vh = $('.stage', cutS).offsetHeight || innerHeight; layAds(); if (words) words.measure(); }
+  function measure() { vh = $('.stage', cutS).offsetHeight || innerHeight; layAds(); }
   function tick() {
     queued = false;
     pins.forEach(s => { const r = s.getBoundingClientRect(), span = r.height - vh; s._p = span > 0 ? c01(-r.top / span) : 0; s._raw = r.top > 0 ? -r.top / vh * .1 : s._p; s._on = r.top < vh && r.bottom > 0; });
-    ascii.run(story._on && story._p > .42);
+    ascii.run(story._on && story._p > .5);
     if (story._on) {
-      const p = story._p, f = p < .42 ? 0 : p < .47 ? .17 : .17 + .83 * c01((p - .47) / .13); wall.style.setProperty('--f', f.toFixed(3)); wallStage.classList.toggle('woke', f > .5);
+      const p = story._p, f = p < .5 ? 0 : p < .54 ? .17 : .17 + .83 * c01((p - .54) / .1); wall.style.setProperty('--f', f.toFixed(3)); wallStage.classList.toggle('woke', f > .5);
       beats.forEach(b => { const on = p >= b.s && p < b.e; b.el.style.visibility = on || Math.abs(p - b.e) < .06 ? 'visible' : 'hidden'; b.el.classList.toggle('on', on && story.getBoundingClientRect().top < vh * .45); b.el.classList.toggle('gone', p >= b.e); }); late.classList.toggle('on', p >= +late.dataset.s);
     }
     if (some._on) someone(some._p, some._raw); if (feast._on) eat(feast._raw); if (rollS._on) rollUp(rollS._p); if (grow._on) hire(grow._p); if (show._on) parade(show._p); if (cut._on) slice(cut._p);
     showReel(cut._on && cut._p > .3);
-    if (!calm.matches) posters.forEach(s => { const t = s.getBoundingClientRect().top; if (t < vh * 1.2) { const v = c01((vh - t) / (vh * .92)); s.style.setProperty('--in', v.toFixed(3)); s.classList.toggle('here', v > .9 || (v > .5 && s.classList.contains('here'))); } }); else posters.forEach(s => s.classList.add('here'));
+    if (!calm.matches) posters.forEach(s => { const t = s.getBoundingClientRect().top; if (t < vh * 1.2) { const v = Kit.arrive(s, c01((vh - t) / (vh * .92))); if (v < 1 && s._met) ask(); s.style.setProperty('--in', v.toFixed(3)); s.classList.toggle('here', v > .9 || (v > .5 && s.classList.contains('here'))); } }); else posters.forEach(s => s.classList.add('here'));
     if (cases._on) survive(cases._p, cases._raw); if (tears && tears.frame(vh)) ask(); if (type.frame(vh)) ask(); { const r = mani.getBoundingClientRect(); if (!calm.matches && r.top < vh && r.bottom > 0) twirl(r); }
     where();
   }
   const grow = $('#grow'); let queued = false; const ask = () => { if (!queued) { queued = true; requestAnimationFrame(tick); } };
-  addEventListener('scroll', ask, { passive: true }); let wide = innerWidth; addEventListener('resize', () => { measure(); if (tears && innerWidth !== wide) tears.reset(); wide = innerWidth; ask(); }); document.fonts.ready.then(() => { measure(); ask(); }); addEventListener('load', () => { measure(); ask(); });
+  Kit.onStill(ask); addEventListener('scroll', ask, { passive: true }); let wide = innerWidth; addEventListener('resize', () => { measure(); if (tears && innerWidth !== wide) tears.reset(); wide = innerWidth; ask(); }); document.fonts.ready.then(() => { measure(); ask(); }); addEventListener('load', () => { measure(); ask(); });
 
   /* ---------- things that only move while you look ---------- */
   new IntersectionObserver(es => $('#cases').classList.toggle('go', es.at(-1).isIntersecting)).observe($('#cases'));
@@ -254,5 +257,7 @@
   }
   faces(); measure(); tick();
   /* ---------- fetch what is coming, in the order you will meet it, so nothing turns up late ---------- */
-  Kit.ahead(() => [() => { book.warm(); }, ...HEAP.map(h => face(h[0])), 'img/logos.webp', 'img/reel-strip.webp', ...(innerWidth < 700 ? [] : [...WILD].filter(n => n !== 'sheep').map(n => isDark() ? src(n) : 'img/night/' + n + '.webp'))]);
+  Kit.ahead(() => [() => { book.warm(); }, ...HEAP.map(h => face(h[0])), 'img/logos.webp', 'img/reel-strip.webp']);
+  // the other light's animals: only once somebody reaches for the lamp
+  document.getElementById('makerBtn').addEventListener('pointerenter', () => [...WILD].forEach(n => { if (n !== 'sheep') new Image().src = isDark() ? src(n) : 'img/night/' + n + '.webp'; }), { once: true });
 })();

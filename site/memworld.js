@@ -16,114 +16,60 @@
     });
   });
 
-  /* 1. the story, round 22: one continuous film scrubbed by scroll. T runs 0 to 8, one unit a beat.
-     Everything on the stage is a pure function of T, so scrolling back plays it backwards exactly. */
+  /* 1. the story: one film scrubbed by scroll, T runs 0 to 4, one unit a beat. Everything is a pure function of T,
+     so scrolling back plays it backwards exactly. A mess tips into a cardboard cupboard; the cupboard sends work out;
+     the work comes home with a result on it. */
   const st = $('.bw-story');
   if (st) {
-    const { clamp, lerp, seg, ease, frac } = Film;
-    const N = 8, scene = $('.bw-scene', st), wh = $('.bw-wh', st);
-    const slips = $$('.bw-mess li', st), shelves = $$('.bw-shelves li', st), beats = $$('.bw-beats li', st);
-    const skills = $$('.bw-skills li', st), routines = $$('.bw-routines li', st), tools = $$('.bw-tools li', st);
-    const lines = $$('.bw-wires line', st), wires = $('.bw-wires', st), back = $('.bw-back', st);
-    const jobs = $$('.bw-jobs li', st), mini = $('.bw-mini', st), line = $('.bw-ours', st), foot = $('.bw-foot', st);
-    const SHELF_OF = [0, 1, 0, 0, 2, 1, 1, 2, 0, 3, 1, 2];   // which shelf each slip lands on
-    const ARRIVE = slips.map((_, i) => .42 + i * .075), FLY = .55;
-    // after the pour, the shelves keep filling: [T, counts]
-    const KEYS = [[2.4, [4, 4, 3, 1]], [3.5, [5, 5, 3, 2]], [5, [6, 7, 4, 4]], [6.05, [6, 7, 4, 4]], [7, [14, 19, 13, 10]]];
-    const pts = [];
-    for (let i = 0; i <= 48; i++) { const t = i / 48, v = (Math.pow(1.07, t * 52) - 1) / (Math.pow(1.07, 52) - 1); pts.push(`${(20 + t * 290).toFixed(1)} ${(166 - v * 152).toFixed(1)}`); }
-    line.setAttribute('d', 'M' + pts.join('L'));
-    const LEN = line.getTotalLength(); line.style.strokeDasharray = LEN;
-    const BACK = back.getTotalLength();
+    const { clamp, lerp, seg, ease } = Film;
+    const N = 4, scene = $('.bw-scene', st), cb = $('.cb', st), boots = $('.cb-boots', st), slips = $$('.bw-mess li', st), beats = $$('.bw-beats li', st);
+    const drawers = $$('.cb-drawers li', st), nums = drawers.map(d => $('em', d)), jobs = $$('.cb-jobs li', st), foot = $('.bw-foot', st);
+    const IN = slips.map((_, i) => .92 + i * .07), FLY = .3, OUT = jobs.map((_, i) => 2.02 + i * .075), HOME = jobs.map((_, i) => 3.3 + i * .055), D = i => i % 4;
     st.classList.add('bw-scrub');
-
-    let S = { w: 1, h: 1 }, home = [], door = [0, 0], whc = [0, 0], spot = [];
+    let S = { w: 1, h: 1 }, from = [], to = [], mouth = [];
+    const mid = (el, r) => { const b = el.getBoundingClientRect(); return [b.left + b.width / 2 - r.left, b.top + b.height / 2 - r.top]; };
     const measure = () => {
-      const keep = st.dataset.beat; st.dataset.beat = 0;
-      slips.forEach(li => { li.style.left = li.style.top = li.style.translate = li.style.scale = li.style.rotate = ''; });
-      tools.forEach(li => { li.style.translate = ''; });
+      cb.style.transform = ''; slips.concat(jobs).forEach(li => { li.style.transform = ''; });
       const r = scene.getBoundingClientRect(); S = { w: r.width, h: r.height };
-      home = slips.map(li => { const b = li.getBoundingClientRect(); return [b.left + b.width / 2 - r.left, b.top + b.height / 2 - r.top]; });
-      const w = wh.getBoundingClientRect();
-      door = [w.left + w.width / 2 - r.left, w.top + w.height * .14 - r.top];
-      whc = [w.left + w.width / 2 - r.left, w.top + w.height / 2 - r.top];
-      spot = tools.map(li => { const b = li.getBoundingClientRect(); return [b.left + b.width / 2 - r.left, b.top + b.height / 2 - r.top]; });
-      st.dataset.beat = keep;
+      from = slips.map(li => mid(li, r)); to = jobs.map(li => mid(li, r)); mouth = drawers.map(li => mid(li, r));
     };
     const bump = (x, w) => x > 0 && x < w ? Math.sin(Math.PI * x / w) : 0;
-    let shown = [-1, -1, -1, -1], was = -1;
-    const counts = T => {
-      if (T < KEYS[0][0]) { const c = [0, 0, 0, 0]; ARRIVE.forEach((a, i) => { if (T >= a + FLY) c[SHELF_OF[i]]++; }); return c; }
-      for (let k = 1; k < KEYS.length; k++) if (T < KEYS[k][0]) {
-        const [t0, a] = KEYS[k - 1], [t1, b] = KEYS[k], p = seg(T, t0, t1, ease.calm);
-        return a.map((v, i) => Math.round(lerp(v, b[i], p)));
-      }
-      return KEYS[KEYS.length - 1][1];
+    const arc = (li, [x0, y0], [x1, y1], u, r0, r1, s0, s1, lift) => {   // from a to b over the top, u 0..1
+      const cx = (x0 + x1) / 2, cy = Math.min(y0, y1) - lift, x = (1 - u) * (1 - u) * x0 + 2 * (1 - u) * u * cx + u * u * x1, y = (1 - u) * (1 - u) * y0 + 2 * (1 - u) * u * cy + u * u * y1;
+      return [x, y, lerp(r0, r1, u), lerp(s0, s1, u)];
     };
+    const put = (li, home, [x, y, r, s]) => { li.style.transform = `translate(-50%,-50%) translate(${(x - home[0]).toFixed(1)}px,${(y - home[1]).toFixed(1)}px) rotate(${r.toFixed(1)}deg) scale(${s.toFixed(3)})`; };
+    let was = -1;
     const render = T => {
       const b = Math.min(N - 1, Math.floor(T));
       if (b !== was) { was = b; st.dataset.beat = b; beats.forEach(li => li.classList.toggle('bw-on', +li.dataset.b === b)); }
-      const out = 1 - seg(T, 6.85, 7.2);   // the whole machine steps back for the curve
-      // the pour: each slip sways while you read, then takes its own arc into the roof
+      const open = [0, 0, 0, 0], got = [0, 0, 0, 0];
+      let gulp = 0;
       slips.forEach((li, i) => {
-        const [hx, hy] = home[i], u = seg(T, ARRIVE[i], ARRIVE[i] + FLY, ease.push), r = +li.style.getPropertyValue('--r').replace('deg', '') || 0;
-        const tx = door[0] - hx, ty = door[1] - hy, cx = tx * .15, cy = Math.min(0, ty) - S.h * .22;
-        const x = 2 * (1 - u) * u * cx + u * u * tx, y = 2 * (1 - u) * u * cy + u * u * ty;
-        const sway = Math.sin(T * 7 + i * 1.7) * 2.5 * (1 - u);
-        li.style.left = hx + 'px'; li.style.top = hy + 'px';
-        li.style.translate = `calc(-50% + ${x.toFixed(1)}px) calc(-50% + ${y.toFixed(1)}px)`;
-        li.style.rotate = (r + sway + (i % 2 ? 1 : -1) * 220 * u * u).toFixed(1) + 'deg';
-        li.style.scale = lerp(1, .16, Math.pow(u, 1.4)).toFixed(3);
-        li.style.opacity = u < .86 ? 1 : (1 - (u - .86) / .14).toFixed(3);
+        const k = +li.dataset.s, u = seg(T, IN[i], IN[i] + FLY, ease.push), r = parseFloat(li.style.getPropertyValue('--r')) || 0;
+        open[k] = Math.max(open[k], bump(T - IN[i] + .06, FLY + .2)); if (u >= 1) got[k]++; gulp += bump(T - IN[i] - FLY, .1);
+        put(li, from[i], arc(li, from[i], mouth[k], u, r + Math.sin(T * 7 + i * 1.7) * 2.5 * (1 - u), r + (i % 2 ? 200 : -200), 1, .2, S.h * .2));
+        li.style.opacity = u < .9 ? 1 : ((1 - u) / .1).toFixed(3);
       });
-      // the Warehouse wakes up, gulps each slip, bobs while jobs come home
-      let gulp = 0; ARRIVE.forEach(a => { gulp += bump(T - a - FLY, .16) * .05; });
-      const wake = seg(T, .3, 1.3);
-      wh.style.opacity = (lerp(.3, 1, wake) * out).toFixed(3);
-      wh.style.scale = (lerp(.9, 1, wake) + gulp).toFixed(3);
-      wh.style.translate = `0 ${(T > 6 && T < 7 ? -5 * Math.abs(Math.sin(Math.PI * (T - 6) * 5)) : 0).toFixed(1)}px`;
-      const c = counts(T);
-      shelves.forEach((li, i) => {
-        if (c[i] === shown[i]) return; shown[i] = c[i];
-        const d = $('.bw-dots', li), want = Math.min(c[i], 9);
-        $('em', li).textContent = c[i];
-        while (d.children.length < want) d.insertAdjacentHTML('beforeend', '<i></i>');
-        while (d.children.length > want) d.lastChild.remove();
+      let back = 0;
+      jobs.forEach((li, i) => {
+        const k = D(i), o = seg(T, OUT[i], OUT[i] + .3, ease.land), h = seg(T, HOME[i], HOME[i] + .26, ease.push), r = parseFloat(li.style.getPropertyValue('--r')) || 0;
+        open[k] = Math.max(open[k], bump(T - OUT[i] + .08, .34), bump(T - HOME[i] + .02, .4)); if (h >= 1) back++; gulp += bump(T - HOME[i] - .26, .1);
+        put(li, to[i], h > 0 ? arc(li, to[i], mouth[k], h, r, r + 160, 1, .1, S.h * .16) : arc(li, mouth[k], to[i], Math.min(1.06, o), r - 90, r, .1, 1, S.h * .1));
+        li.style.opacity = o <= 0 || h >= 1 ? 0 : h > .9 ? ((1 - h) / .1).toFixed(3) : 1;
+        const e = li.lastElementChild, m = seg(T, 2.92 + i * .035, 3.02 + i * .035, ease.land); e.style.opacity = clamp(m * 3).toFixed(2); e.style.scale = lerp(2, 1, m).toFixed(3);
       });
-      // skills slide out of the building, routines stamp on (and step back while jobs ride the loop)
-      const dim = out * lerp(1, .22, seg(T, 5.85, 6.15)) ;
-      skills.forEach((li, i) => { const u = seg(T, 2.5 + i * .2, 2.95 + i * .2, ease.land); li.style.opacity = (clamp(u * 3) * dim).toFixed(3); li.style.translate = `${lerp(115, 0, u).toFixed(1)}% 0`; });
-      routines.forEach((li, i) => { const u = seg(T, 3.5 + i * .2, 3.85 + i * .2, ease.land); li.style.opacity = (clamp(u * 4) * dim).toFixed(3); li.style.translate = '0 0'; li.style.scale = lerp(1.7, 1, u).toFixed(3); });
-      // tools fly out along their wires, and the wires grow with them
-      const wOn = seg(T, 4.4, 4.55);
-      wires.style.opacity = (wOn * out).toFixed(3);
-      tools.forEach((li, i) => {
-        const u = seg(T, 4.5 + i * .06, 4.9 + i * .06, ease.land), [sx, sy] = spot[i] || [0, 0];
-        li.style.opacity = (clamp(u * 3) * out).toFixed(3); li.style.scale = lerp(.4, 1, u).toFixed(3);
-        li.style.translate = `calc(-50% + ${((whc[0] - sx) * (1 - u)).toFixed(1)}px) calc(-50% + ${((whc[1] - sy) * (1 - u)).toFixed(1)}px)`;
-        const ln = lines[i]; if (ln) { const k = Math.min(1, u); ln.setAttribute('x2', lerp(50, sx / S.w * 100, k).toFixed(2)); ln.setAttribute('y2', lerp(50, sy / S.h * 100, k).toFixed(2)); }
+      const fed = seg(T, 3.35, 3.95, ease.calm), last = seg(T, 3.7, 3.98, ease.land);
+      drawers.forEach((d, k) => {
+        const o = Math.max(open[k], last * [.55, .85, .4, .7][k]); d.style.setProperty('--o', o.toFixed(3));
+        d.style.setProperty('--full', clamp(got[k] / 4 + fed * .5).toFixed(3)); const n = got[k] + Math.round(fed * [14, 19, 13, 10][k]); if (nums[k].textContent !== '' + n) nums[k].textContent = n;
       });
-      // every job comes back in, riding the red loop
-      const loopOn = seg(T, 5.9, 6.1) * out;
-      back.style.opacity = loopOn.toFixed(3);
-      jobs.forEach((li, k) => {
-        const q = frac((T - 6) * 1.4 + k / 3), p = back.getPointAtLength(q * BACK);
-        li.style.left = (p.x / 100 * S.w).toFixed(1) + 'px'; li.style.top = (p.y / 100 * S.h).toFixed(1) + 'px';
-        li.style.opacity = (loopOn * clamp(q / .12) * clamp((1 - q) / .15)).toFixed(3);
-        li.style.scale = lerp(.6, 1, clamp(q / .12) * clamp((1 - q) / .15)).toFixed(3);
-      });
-      // so it compounds: the card lands, the curve draws
-      const m = seg(T, 6.9, 7.25, ease.land);
-      mini.style.opacity = clamp(m * 2).toFixed(3); mini.style.scale = lerp(.9, 1, m).toFixed(3);
-      line.style.strokeDashoffset = (LEN * (1 - seg(T, 7.05, 7.85, ease.draw))).toFixed(1);
-      foot.style.opacity = (seg(T, 7.4, 7.7) * .85).toFixed(3);
+      const walk = T > 1 && T < 3.9 ? Math.abs(Math.sin(T * 15)) : 0, sway = Math.sin(T * 7.5) * (T > .9 ? 1.6 : .5);
+      cb.style.transform = `translateY(${(-walk * S.h * .012).toFixed(1)}px) rotate(${sway.toFixed(2)}deg) scale(${(1 + Math.min(1, gulp) * .035 + last * .07).toFixed(3)},${(1 - Math.min(1, gulp) * .02 + last * .05).toFixed(3)})`;
+      foot.style.opacity = (seg(T, 2.1, 2.4) * .85).toFixed(3);
     };
-    let q = 0, T = 0;
-    const tick = () => {
-      q = 0;
-      const r = st.getBoundingClientRect(), p = clamp(-r.top / (r.height - innerHeight), 0, .99999);
-      T = p * N; render(T);
-    };
+    let q = 0;
+    const tick = () => { q = 0; const r = st.getBoundingClientRect(); render(clamp(-r.top / (r.height - innerHeight), 0, .99999) * N); };
     addEventListener('scroll', () => { if (!q) q = requestAnimationFrame(tick); }, { passive: true });
     addEventListener('resize', () => { measure(); tick(); });
     measure(); tick();
@@ -161,8 +107,8 @@
         const u = Film.clamp((W - w) / 2.4), k = Film.ease.land(u);   // round 22: milestones stamp on as the line reaches them
         m.setAttribute('transform', `translate(${px.toFixed(1)} ${py.toFixed(1)}) scale(${Film.lerp(2.6, 1, k).toFixed(3)}) rotate(${((1 - k) * -14).toFixed(1)})`);
         m.style.opacity = Film.clamp(u * 4).toFixed(3);
-        const tx = $('text', m); tx.setAttribute('x', right ? -12 : 10); tx.setAttribute('y', i === ms.length - 1 ? 28 : i % 2 ? -30 : -12); tx.setAttribute('text-anchor', right ? 'end' : 'start');
-        m.classList.toggle('bw-on', W >= w);
+        const tx = $('text', m); tx.setAttribute('x', right ? -16 : 0); tx.setAttribute('y', -16); tx.setAttribute('text-anchor', right ? 'end' : 'start');
+        m.classList.toggle('bw-on', W >= w); m.classList.toggle('bw-old', !!ms[i + 1] && W >= +ms[i + 1].dataset.w);
         m.classList.toggle('bw-just', u > 0 && u < 1);
       });
       const wk = Math.round(W);
@@ -215,7 +161,7 @@
   if (fd) {
     const stage = $('.stage', fd), pot = $('.bw-pot', fd), potImg = $('.bw-pic', pot), nom = $('.bw-nom', fd);
     const sorted = $('.bw-sorted', fd), said = $('.bw-said', fd), again = $('.bw-again', fd), tallies = $$('.bw-tally3 li', fd), slips = $$('.bw-slip', fd);
-    const SH = ['Rules', 'Context', 'Receipts', 'Tests'], SKILL = { 3: 'answering the XL question', 6: 'a Diwali email that sounds like you' };
+    const SH = ['Rules', 'Context', 'Receipts', 'Tests'], SKILL = { 3: 'answering &ldquo;how hot?&rdquo;', 6: 'a Diwali email that sounds like you' };
     const FIRST = said.textContent;
     let fed = 0, cnt = [0, 0, 0, 0];
     const gulp = { name: 'pot', END: .5, REST: .5, renderAt: t => {
@@ -292,7 +238,7 @@
     const apps = $$('.bw-apps li', pl), tally = $('.bw-tally', pl), sw = $$('.bw-sw button', pl);
     const ink = c => c === '#ffb000' ? '#14110f' : '#fff';
     const POP = .45, NOW = .045, THEN = .38;
-    let from = '#ffb000', to = '#ffb000', mode = 'now', when = apps.map(() => 0), lastText = '';
+    let from = '#d62818', to = '#d62818', mode = 'now', when = apps.map(() => 0), lastText = '';
     const say = s => { if (s !== lastText) tally.textContent = lastText = s; };
     const change = { name: 'plug', END: 1, REST: 1, renderAt: t => {
       let n = 0;

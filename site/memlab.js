@@ -1,4 +1,4 @@
-/* Brand Memory, round 17: a made-up brand (Mango Sock Co.) you can push through rounds of
+/* Brand Memory, round 17: a made-up brand (Zubbo hot sauce) you can push through rounds of
    recursive self-improvement, and a small terminal that talks to its memory. Pretend data only. */
 (function () {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -8,9 +8,9 @@
   /* ---------- the rulebook: each round rewrites one rule ---------- */
   const RULES = {
     voice: ['Be fun.', 'Be fun. Short lines.', 'Short lines. One joke, never two.', 'Short lines. One joke. Never say "premium".'],
-    pics: ['Show the socks.', 'Show socks on feet.', 'Feet, mid-step, outdoors.', 'Feet mid-step, outdoors, morning light.'],
+    pics: ['Show the bottle.', 'Show it on food.', 'Mid-pour, on real food.', 'Mid-pour, on eggs, before 10am.'],
     offer: ['Discount on Fridays.', 'Bundles beat discounts.', 'Bundles of three beat discounts.', 'Bundles of three. No discount after week two.'],
-    who: ['Everyone likes socks.', 'Gift buyers, mostly.', 'Gift buyers, the week before a birthday.', 'Gift buyers, five days before a birthday.']
+    who: ['Everyone likes sauce.', 'People who cook badly.', 'People who cook badly, after 9pm.', 'People who cook badly, after 9pm, alone.']
   };
   const KEYS = Object.keys(RULES), NAMES = { voice: 'Voice', pics: 'Pictures', offer: 'Offers', who: 'Who buys' };
   const M = window.MEM = { round: 0, v: { voice: 0, pics: 0, offer: 0, who: 0 } };
@@ -78,8 +78,8 @@
 
   /* ---------- the jar ---------- */
   const DOORS = { consumer: '#ff9ec4', strategy: '#a6d2ff', creative: '#fbf14f', performance: '#8fdda3' };
-  const SEED = [['consumer', 'Buyers call them "the happy socks".'], ['performance', 'Feet-on-grass photos sold best in May.'], ['creative', 'The pun campaign flopped. Twice.'],
-    ['strategy', 'Gift boxes outsell singles in December.'], ['creative', 'Mango yellow, never lemon yellow.'], ['consumer', 'Nobody reads the size chart.']];
+  const SEED = [['consumer', 'Buyers call it "the good red".'], ['performance', 'Egg photos sold best. Every month.'], ['creative', 'The pun campaign flopped. Twice.'],
+    ['strategy', 'Gift packs outsell singles at Diwali.'], ['creative', 'Chilli red, never ketchup red.'], ['consumer', 'Nobody believes the word mild.']];
   const jar = $('.jar'), pile = jar && $('ul', jar), count = jar && $('h3 b', jar);
   M.slips = [];
   const door = t => /sold|sale|click|ran|flop|roas|ads?\b|convert|bought/i.test(t) ? 'performance' : /customer|buyer|people|they|fans|mum|kids|nobody|everyone/i.test(t) ? 'consumer' : /price|bundle|plan|market|gift|launch|season|stock/i.test(t) ? 'strategy' : 'creative';
@@ -103,17 +103,17 @@
   const words = s => (s.toLowerCase().match(/[a-z0-9]+/g) || []).map(w => w.length > 3 ? w.replace(/(es|s)$/, '') : w);
   const unq = s => s.trim().replace(/^["'“]|["'”]$/g, '').trim();
   const CMDS = {
-    help: () => ['ls                 what the memory holds', 'recall <word>      find what it knows about something', 'remember "<thing>"  teach it something', 'forget <word>      take something out. your call', 'brief "<thing>"    write a brief from what it knows', 'rsi [n]            run n rounds of the loop up the page', 'whoami             who you are, to the memory', 'clear              tidy up'],
+    help: () => ['ls                 what the memory holds', 'recall <word>      find what it knows about something', 'remember "<thing>"  teach it something', 'forget <word>      take something out. your call', 'brief "<thing>"    write a brief from what it knows', 'rsi [n]            let it practise n times', 'whoami             who you are, to the memory', 'clear              tidy up'],
     ls: () => M.slips.length ? M.slips.map(s => `[${s.d}] ${s.t}`) : ['The shelves are empty. remember something.'],
-    recall: a => { const w = words(a); if (!w.length) return ['recall what? try: recall feet']; const hit = M.slips.filter(s => w.some(x => s.t.toLowerCase().includes(x))); const r = KEYS.filter(k => w.some(x => rule(k).toLowerCase().includes(x) || NAMES[k].toLowerCase().includes(x))); return hit.length || r.length ? [...hit.map(s => `memory [${s.d}]: ${s.t}`), ...r.map(k => `rule ${NAMES[k]} (v${M.v[k] + 1}): ${rule(k)}`)] : [`Nothing on "${a.trim()}" yet. That's a gap worth a test.`]; },
-    remember: a => { const t = unq(a); if (!t) return ['remember what? try: remember "people hate lemon yellow"']; const s = addSlip(door(t), t); return [`Kept, filed under ${s.d}. ${M.slips.length} things on the shelves.`, 'Next brief reads it.']; },
+    recall: a => { const w = words(a); if (!w.length) return ['recall what? try: recall egg']; const hit = M.slips.filter(s => w.some(x => s.t.toLowerCase().includes(x))); const r = KEYS.filter(k => w.some(x => rule(k).toLowerCase().includes(x) || NAMES[k].toLowerCase().includes(x))); return hit.length || r.length ? [...hit.map(s => `memory [${s.d}]: ${s.t}`), ...r.map(k => `rule ${NAMES[k]} (v${M.v[k] + 1}): ${rule(k)}`)] : [`Nothing on "${a.trim()}" yet. That's a gap worth a test.`]; },
+    remember: a => { const t = unq(a); if (!t) return ['remember what? try: remember "people put it on mango"']; const s = addSlip(door(t), t); return [`Kept, filed under ${s.d}. ${M.slips.length} things on the shelves.`, 'Next brief reads it.']; },
     forget: a => { const w = words(a); if (!w.length) return ['forget what?']; const g = dropSlips(t => w.some(x => t.toLowerCase().includes(x))); return g.length ? [`Gone: ${g.length} ${g.length > 1 ? 'memories' : 'memory'}. Your brand, your call.`] : ['Nothing matched. Nothing gone.']; },
     brief: a => { const t = unq(a) || 'something new'; const w = words(t); const use = M.slips.filter(s => w.some(x => s.t.toLowerCase().includes(x))).concat(M.slips.slice(-2)).filter((s, i, l) => l.indexOf(s) === i).slice(0, 3);
-      return [`BRIEF: ${t}`, `Built from rulebook round ${M.round}:`, ...KEYS.map(k => `  ${NAMES[k]}: ${rule(k)}`), ...(use.length ? ['Pulled from the Warehouse:', ...use.map(s => '  ' + s.t)] : []),
+      return [`BRIEF: ${t}`, `What it knows, round ${M.round}:`, ...KEYS.map(k => `  ${NAMES[k]}: ${rule(k)}`), ...(use.length ? ['Pulled from the Warehouse:', ...use.map(s => '  ' + s.t)] : []),
         M.round ? `Briefs like this land about ${Math.round(land(M.round))}% of the time now (pretend).` : 'Round 0, so this brief is a guess. Type rsi, then ask again.']; },
-    rsi: async a => { const n = Math.min(20, Math.max(1, parseInt(a) || 1)); const lines = await M.run(n); return lines.length ? [...lines.slice(-5), `Rulebook is on round ${M.round}. Scroll up to watch it.`] : ['Busy spinning. One moment.']; },
+    rsi: async a => { const n = Math.min(20, Math.max(1, parseInt(a) || 1)); const lines = await M.run(n); return lines.length ? [...lines.slice(-5), `It is on round ${M.round}. Now try a brief.`] : ['Busy spinning. One moment.']; },
     improve: a => CMDS.rsi(a),
-    whoami: () => ['A visitor. You can see Mango Sock Co. because it is made up.', "Nobody can see another brand's memory from its own. Not even us without a yes."],
+    whoami: () => ['A visitor. You can see Zubbo because it is made up.', "Nobody can see another brand's Warehouse from its own. Not even us without a yes."],
     clear: () => { out.textContent = ''; return []; },
     sudo: () => ['Nice try.'],
     hi: () => ['Hi. Type help.'], hello: () => ['Hi. Type help.']
@@ -136,8 +136,8 @@
   let booted = false; // boots like a machine the first time you get there
   new IntersectionObserver(async es => {
     if (booted || !es.at(-1).isIntersecting) return; booted = true;
-    for (const p of [7, 38, 71, 100]) { print(`loading memory ${p}%`, 'dim'); await nap(140); }
-    print(`mango-sock-co: ${M.slips.length} memories, rulebook round ${M.round}.`);
+    for (const p of [7, 38, 71, 100]) { print(`waking the Warehouse ${p}%`, 'dim'); await nap(140); }
+    print(`zubbo: ${M.slips.length} things on the shelves. Round ${M.round}.`);
     print('Type help, or tap a command below.');
   }, { threshold: .4 }).observe($('#talk'));
 })();

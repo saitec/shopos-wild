@@ -6,11 +6,11 @@
   const type = new Type(ask), tears = calm.matches ? null : new Tears(slides, ask);
   function tick() {
     queued = false; const vh = innerHeight; if (calm.matches) return;
-    slides.forEach(s => { const t = s.getBoundingClientRect().top; if (t < vh * 1.3 && t > -vh) { const v = c01((vh - t) / (vh * .92)); if (s._v !== v) s.style.setProperty('--in', (s._v = v).toFixed(3)); } });
+    slides.forEach(s => { const t = s.getBoundingClientRect().top; if (t < vh * 1.3 && t > -vh) { const v = Kit.arrive(s, c01((vh - t) / (vh * .92))); if (v < 1 && s._met) ask(); if (s._v !== v) s.style.setProperty('--in', (s._v = v).toFixed(3)); } });
     if (tears.frame(vh)) ask(); if (type.frame(vh)) ask();
   }
   const fresh = () => { if (tears) tears.reset(); ask(); };
-  addEventListener('scroll', ask, { passive: true }); let wide = innerWidth; addEventListener('resize', () => { if (innerWidth !== wide) fresh(); else ask(); wide = innerWidth; }); addEventListener('load', () => { if (tears) tears.warm(); ask(); }); document.fonts.ready.then(ask);
+  Kit.onStill(ask); addEventListener('scroll', ask, { passive: true }); let wide = innerWidth; addEventListener('resize', () => { if (innerWidth !== wide) fresh(); else ask(); wide = innerWidth; }); addEventListener('load', () => { if (tears) tears.warm(); ask(); }); document.fonts.ready.then(ask);
 
   /* the big number counts itself up */
   $$('[data-count]').forEach(el => { const b = el.querySelector('b'), [, n, unit] = el.dataset.count.match(/^(\d+)(.*)$/) || []; if (!n || calm.matches) return; const t0 = performance.now() + 250, steps = Math.min(+n, 14); (function go(now) { const t = c01((now - t0) / 900); b.textContent = Math.max(1, Math.round(Math.round((1 - (1 - t) ** 2) * steps) / steps * n)) + unit; if (t < 1) requestAnimationFrame(go); })(t0); });
@@ -43,7 +43,7 @@
     $$('.take').forEach(b => b.addEventListener('click', () => navigator.clipboard.writeText([...b.previousElementSibling.querySelectorAll('li')].map(l => '- ' + l.innerText).join('\n')).then(() => b.textContent = 'In your pocket.', () => b.textContent = 'Select it by hand, sorry.')));
   }
   /* sort the stories */
-  const sift = $$('.sift button'), cards = $$('#cards .cd');
-  sift.forEach(b => b.addEventListener('click', () => { sift.forEach(x => x.setAttribute('aria-pressed', x === b)); const f = b.dataset.f, shown = cards.filter(c => { const on = !f || c.dataset.t.split(' ').includes(f); c.hidden = !on; c.classList.remove('big'); return on; }); const n = shown.length; shown.forEach((c, i) => { if ((!f && (i === 0 || i === 5 || i === 10 || i === 13)) || (f && ((n % 3 === 2 && i === 0) || (n % 3 === 1 && (i === 0 || i === n - 1 && n > 1))))) c.classList.add('big'); if (!calm.matches) c.animate([{ transform: 'translateY(60px) rotate(8deg)', opacity: 0 }, { opacity: 1, offset: .4 }, { transform: 'none' }], { duration: 420, delay: i * 45, easing: 'cubic-bezier(.25,1.4,.4,1)', fill: 'backwards' }); }); if (tears) tears.reset(); ask(); }));
+  const sift = $$('.sift button'), cards = $$('#cards .cd'), cook = document.querySelector('.cook'); cards.forEach(c => { c._big = c.classList.contains('big'); });
+  sift.forEach(b => b.addEventListener('click', () => { sift.forEach(x => x.setAttribute('aria-pressed', x === b)); const f = b.dataset.f; if (cook) cook.hidden = !!f; const shown = cards.filter(c => { const on = !f || c.dataset.t.split(' ').includes(f); c.hidden = !on; c.classList.remove('big'); return on; }); const n = shown.length; shown.forEach((c, i) => { if ((!f && c._big) || (f && ((n % 3 === 2 && i === 0) || (n % 3 === 1 && (i === 0 || i === n - 1 && n > 1))))) c.classList.add('big'); if (!calm.matches) c.animate([{ transform: 'translateY(60px) rotate(8deg)', opacity: 0 }, { opacity: 1, offset: .4 }, { transform: 'none' }], { duration: 420, delay: i * 45, easing: 'cubic-bezier(.25,1.4,.4,1)', fill: 'backwards' }); }); if (tears) tears.reset(); ask(); }));
   ask();
 })();

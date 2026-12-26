@@ -11,7 +11,7 @@
   const VERT = '#version 300 es\nin vec2 p;void main(){gl_Position=vec4(p,0,1);}';
   const FRAG = `#version 300 es
 precision highp float;
-uniform vec2 size; uniform float dpr, v, jig, lift, rise, ripH, ripW, seed, from, inward; uniform vec3 paper, under; uniform int layers;
+uniform vec2 size; uniform float dpr, v, jig, lift, rise, ripH, ripW, seed, from, inward; uniform vec3 paper, under, paper2; uniform float split; uniform int layers;
 uniform sampler2D rip, mask, t0, t1;
 out vec4 o;
 float rnd(float n) { return fract(sin(n * 91.17 + seed) * 43758.55); }
@@ -39,7 +39,7 @@ void main() {
   if (curl > 1.) { float s = clamp(e / curl, 0., 1.), n = s * 2. - 1., lit = .70 + .32 * sqrt(max(0., 1. - pow(n - .18, 2.) * .9)) - .14 * smoothstep(.72, 1., s) - .16 * smoothstep(.3, 0., s); lit *= .985 + .03 * wave(c.x / 2.3 + s * 7. + jig) + .05 * (rnd(jig * 9.7) - .5); vec4 g = tile(t0, c / 900.);
     vec3 w = mix(vec3(1., .992, .965), under, .1) * min(lit, .96); w = g.rgb * .6 + w * (1. - g.a * .6); float a = smoothstep(curl + .75 / dpr, curl - .75 / dpr, e) * smoothstep(1., 5., curl); col = over(vec4(w, 1) * a, col); }
   // the scanned torn edge, then the new sheet
-  if (q.y > 0.) { vec2 w = vec2(c.x, -up) / 900.; vec4 s = vec4(paper, 1), a = tile(t0, w); s = over(a, s); if (layers > 1) s = over(tile(t1, w), s);
+  if (q.y > 0.) { vec2 w = vec2(c.x, -up) / 900.; vec4 s = vec4(c.x > split + wave(up / 34. + 3.) * 7. * smoothstep(0., 40., up) ? paper2 : paper, 1), a = tile(t0, w); s = over(a, s); if (layers > 1) s = over(tile(t1, w), s);
     float full = smoothstep(.93, .985, q.y), top = smoothstep(0., .06, q.y), m = max(ripAt(mask, q).a, full) * top; vec4 r = ripAt(rip, q) * (1. - full) * top; col = over(s * m, over(r, col)); }
   o = col;
 }`;
@@ -51,7 +51,7 @@ void main() {
       const c = this.c = document.createElement('canvas'); c.className = 'tear'; c.setAttribute('aria-hidden', 'true'); const g = this.g = c.getContext('webgl2', { alpha: true, antialias: false, powerPreference: 'low-power' }); this.tex = {}; this.u = {}; if (!g) return;
       const P = g.createProgram(); [[g.VERTEX_SHADER, VERT], [g.FRAGMENT_SHADER, FRAG]].forEach(([k, s]) => { const h = g.createShader(k); g.shaderSource(h, s); g.compileShader(h); if (!g.getShaderParameter(h, g.COMPILE_STATUS)) console.error(g.getShaderInfoLog(h)); g.attachShader(P, h); }); g.linkProgram(P); if (!g.getProgramParameter(P, g.LINK_STATUS)) { this.g = null; return; } g.useProgram(P);
       g.bindBuffer(g.ARRAY_BUFFER, g.createBuffer()); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW); g.enableVertexAttribArray(0); g.bindAttribLocation(P, 0, 'p'); g.vertexAttribPointer(g.getAttribLocation(P, 'p'), 2, g.FLOAT, false, 0, 0);
-      'size dpr v jig lift rise ripH ripW seed from inward paper under layers rip mask t0 t1'.split(' ').forEach(n => this.u[n] = g.getUniformLocation(P, n)); ['rip', 'mask', 't0', 't1'].forEach((n, i) => g.uniform1i(this.u[n], i)); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
+      'size dpr v jig lift rise ripH ripW seed from inward paper under paper2 split layers rip mask t0 t1'.split(' ').forEach(n => this.u[n] = g.getUniformLocation(P, n)); ['rip', 'mask', 't0', 't1'].forEach((n, i) => g.uniform1i(this.u[n], i)); g.pixelStorei(g.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true);
       c.addEventListener('webglcontextlost', e => { e.preventDefault(); this.g = null; this.free(); }); c.addEventListener('webglcontextrestored', () => this.back && this.back()); // phones drop the graphics card in the background
     }
     load(n) { // true once the picture is on the graphics card
@@ -64,6 +64,7 @@ void main() {
       const W = s.clientWidth, d = Math.min(2, devicePixelRatio || 1), rw = Math.max(W, 1300), rh = rw * .0625, E = Math.min(vh * .24, W * .34), ph = Math.ceil((E + rh + 130) * d), H = ph / d, way = WAYS[(i + Tears.from) % WAYS.length], pw = Math.round(W * d);
       if (this.c.width !== pw || this.c.height !== ph) { this.c.width = pw; this.c.height = ph; } g.viewport(0, 0, pw, ph); this.c.style.cssText = `width:${pw / d}px;height:${H}px;top:${2 - H}px`;
       const rgbOf = c => c.match(/[\d.]+/g).slice(0, 3).map(n => n / 255), rgb = rgbOf(cs.backgroundColor), above = Tears.above(s), U = this.u; g.uniform2f(U.size, W, H); g.uniform1f(U.dpr, d); g.uniform1f(U.rise, E); g.uniform1f(U.ripH, rh); g.uniform1f(U.ripW, rw); g.uniform1f(U.seed, (Tears.seed + i * 7.3) % 50); g.uniform1f(U.from, way[0]); g.uniform1f(U.inward, way[1]); g.uniform3f(U.paper, ...rgb); g.uniform3f(U.under, ...rgbOf(above ? getComputedStyle(above).backgroundColor : 'rgb(255,253,248)')); g.uniform1i(U.layers, bg.length);
+      const half = s.querySelector('.half-r,.us'), hx = half ? half.getBoundingClientRect().left : 0; g.uniform1f(U.split, half && hx > W * .2 ? hx + (half.offsetWidth * .024) * half.matches('.half-r') : 1e5); g.uniform3f(U.paper2, ...(half ? rgbOf(getComputedStyle(half).backgroundColor) : rgb));
       [rip, rip + 'm', bg[0], bg[1] || bg[0]].forEach((n, k) => { g.activeTexture(g.TEXTURE0 + k); g.bindTexture(g.TEXTURE_2D, this.tex[n]); }); this.s = s; this.last = -1; return true;
     }
     draw(v, l) { const k = Math.round(v * POSES), h = Math.round(l * 4) / 4; if (k === this.last && h === this.ll) return; this.last = k; this.ll = h; l = h; const g = this.g; g.uniform1f(this.u.v, k / POSES); g.uniform1f(this.u.jig, k + h * 40.); g.uniform1f(this.u.lift, l); g.drawArrays(g.TRIANGLES, 0, 3); if (this.c.parentNode !== this.s) { this.s.prepend(this.c); this.s.classList.add('torn'); } }

@@ -59,3 +59,10 @@
   /* a weird idea becomes a letter, ready to send from their own email */
   const odd = $('odd'); if (odd) odd.addEventListener('submit', e => { e.preventDefault(); const t = $('ideaText'), v = t.value.trim(), err = odd.querySelector('.err'); if (!v) { err.textContent = 'The postbox is still hungry.'; t.setAttribute('aria-invalid', 'true'); t.focus(); return; } t.removeAttribute('aria-invalid'); const go = () => { const a = document.createElement('a'); a.href = 'mailto:hi@shopos.ai?subject=' + encodeURIComponent('A weird idea') + '&body=' + encodeURIComponent('My weird idea is ' + v); a.textContent = 'hi@shopos.ai'; err.textContent = 'Your email has it. If nothing opened: '; err.append(a); a.click(); }; if (calm.matches) return go(); wobble(document.querySelector('.pbox'), 9); setTimeout(go, 420); });
 })();
+/* the jar: one line at a time, and it grows when somebody feeds it. It shrinks the once, when somebody measures it */
+(function () {
+  const s = document.getElementById('jarup'); if (!s || Kit.calm.matches) return;
+  const li = [...s.querySelectorAll('li')], jar = s.querySelector('.jarup-jar'), SIZE = [.5, .66, .4, .82, 1]; let at = -1, wait = false;
+  const go = () => { wait = false; const r = s.getBoundingClientRect(), p = Math.min(.999, Math.max(0, -r.top / (r.height - innerHeight))), k = Math.floor(p * li.length); if (k === at) return; at = k; li.forEach((l, i) => l.classList.toggle('on', i === k)); jar.style.setProperty('--s', SIZE[k]); jar.style.rotate = [0, -4, 5, -3, 2, 0, 0][k] + 'deg'; };
+  addEventListener('scroll', () => { if (!wait) { wait = true; requestAnimationFrame(go); } }, { passive: true }); go();
+})();

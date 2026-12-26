@@ -40,8 +40,10 @@
   const goPage = i => { if (spread) turn(i % 2 ? (i + 1) / 2 : i / 2); else stripGo(i); };
   const go = id => { const i = P.findIndex(p => p.id === id); if (i < 0) return; sheet.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' }); goPage(i); };
 
+  let dragged = -1e3;
   /* ---------- controls ---------- */
   sheet.addEventListener('click', e => {
+    if (performance.now() - dragged < 80) return;
     const b = e.target.closest('[data-do],[data-go]'); if (!b) {
       // a click on the right page turns forward, on the left page back
       const pg = spread && e.target.closest('.leaf'); if (!pg || e.target.closest('a,button,input,textarea,label')) return;
@@ -53,7 +55,7 @@
     else if (d === 'next') step(1);
     else if (d === 'prev') step(-1);
     else if (d === 'close') spread ? turn(0) : stripGo(0);
-    else if (d === 'details') { const det = sheet.querySelector('.det'), open = det.hidden; det.hidden = !open; b.setAttribute('aria-expanded', open); b.textContent = open ? '[ Details - ]' : '[ Details + ]'; }
+    else if (d === 'details') { const det = sheet.querySelector('.det'), open = det.hidden; det.hidden = !open; b.setAttribute('aria-expanded', open); b.textContent = open ? 'Fewer details' : 'Details'; }
   });
   let seen = false;
   new IntersectionObserver(es => { seen = es.at(-1).isIntersecting; }, { threshold: .5 }).observe(sheet);
@@ -65,7 +67,7 @@
   // drag across the book to turn
   let x0 = null;
   book.addEventListener('pointerdown', e => { if (spread && !e.target.closest('input,textarea,button,a')) x0 = e.clientX; });
-  addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); });
+  addEventListener('pointerup', e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50) dragged = performance.now(), step(dx < 0 ? 1 : -1); });
 
   // the shut book leans toward the mouse, like a book on a table you're about to pick up
   sheet.querySelector('.pb-desk').addEventListener('pointermove', e => {

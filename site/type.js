@@ -27,7 +27,7 @@
     constructor(ask) {
       this.ask = ask; this.all = []; this.lean = 0; this.y = scrollY; this.t = 0; if (calm.matches) return;
       this.io = new IntersectionObserver(es => { es.forEach(e => { const o = this.all.find(o => o.el === e.target); if (o) o.near = e.isIntersecting; }); ask(); }, { rootMargin: '30% 0px' });
-      document.querySelectorAll('[data-k]').forEach(el => this.add(el)); this.swayers = [...document.querySelectorAll('.fit')]; this.pins(); addEventListener('resize', () => this.pins());
+      Kit.onStill(() => { this.beat = -1; ask(); }); document.querySelectorAll('[data-k]').forEach(el => this.add(el)); this.swayers = [...document.querySelectorAll('.fit')]; this.pins(); addEventListener('resize', () => this.pins());
     }
     add(el) {
       const k = KINDS[el.dataset.k], L = split(el), n = L.length, order = L.map((_, i) => k.queue === 'last' ? n - 1 - i : k.queue === 'middle' ? Math.abs(i - (n - 1) / 2) * 2 : k.queue === 'random' ? (i * 7 + 3) % n : i);
@@ -41,9 +41,9 @@
     put(o, v) { o.v = v; o.L.forEach(l => { const t = c01(v * 2.4 - l.q * 1.4), st = l.s.style; if (l.t === t) return; l.t = t; st.transform = t >= 1 ? '' : o.k.at(1 - o.k.ease(t), l); st.opacity = t >= 1 ? '' : Math.min(1, t * 5).toFixed(2); }); }
     frame(vh) { // true while something is still settling
       if (!this.io) return false; const b = Kit.beat(); if (b === this.beat) return this.busy; this.beat = b; // letters change pose with the paper
-      const now = performance.now(), dt = Math.min(90, now - this.t || 16), k = 1 - Math.exp(-dt / 85), y = scrollY, end = y + innerHeight > document.documentElement.scrollHeight - 4; let busy = false; this.t = now;
+      const now = performance.now(), dt = Math.min(220, now - this.t || 16), k = 1 - Math.exp(-dt / 85), y = scrollY, rest = Kit.still(), end = y + innerHeight > document.documentElement.scrollHeight - 4; let busy = false; this.t = now;
       this.all.forEach(o => {
-        if (!o.near && o.v !== -1) return; const goal = o.now ? 1 : o.goal ?? (end ? 1 : this.up(o, vh));
+        if (!o.near && o.v !== -1) return; let goal = o.now ? 1 : o.goal ?? (end ? 1 : this.up(o, vh)); if (goal < .04) o.met = false; else if (goal > .1 && rest) o.met = true; if (o.met) goal = 1;
         if (o.v === -1) return this.put(o, o.now ? 0 : goal), busy = busy || o.now; if (o.v === goal) return;
         const d = goal - o.v; this.put(o, Math.abs(d) < .002 ? goal : o.now ? Math.min(1, o.v + dt / 1300) : o.v + d * k); busy = true;
       });
@@ -53,11 +53,5 @@
       return this.busy = busy;
     }
   }
-  // one word at a time: up from below, slow while you read it, then away. Letters follow each other in a wave and grow out of the middle of the word
-  Type.words = els => {
-    const W = els.map(el => ({ el, L: split(el) }));
-    const measure = () => W.forEach(w => { w.L.forEach(l => l.style.transform = ''); const r = w.el.getBoundingClientRect(), mid = r.left + r.width / 2; w.h = r.height; w.x = w.L.map(l => { const q = l.getBoundingClientRect(); return mid - q.left - q.width / 2; }); });
-    return { measure, play(p, vh) { const n = W.length, len = 1 / (n * .72 + .28); W.forEach((w, k) => { const t = (p - k * len * .72) / len; w.el.style.visibility = t > 0 && t < 1 ? 'visible' : 'hidden'; if (t <= 0 || t >= 1) return; w.L.forEach((l, i) => { const q = c01(t * 1.3 - i / w.L.length * .3), u = q * 2 - 1, y = -(u ** 3 * .92 + u * .08) * (vh * .5 + w.h * .8), s = .3 + .7 * back(c01(q / .55)); l.style.transform = `translate(${((1 - s) * w.x[i]).toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(3)})`; }); }); } };
-  };
   window.Type = Type;
 })();

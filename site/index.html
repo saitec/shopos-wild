@@ -29,7 +29,7 @@
   <script>(function(){var W=[[["More sales."],6.13,6.13],[["More customers."],8.51,8.51],[["More eyeballs."],7.58,7.58],[["More dollar,","dollar, dollar."],13.8,7.45],[["More repeat","orders."],10.33,6.44],[["More full carts."],8.5,8.5],[["More five-star","reviews."],12.38,7.88],[["More word","of mouth."],10.16,5.48],[["More sold out","signs."],10.04,6.99],[["More fans."],5.63,5.63]],n;try{n=(+(localStorage.getItem("shopos-wish")||-1)+1)%W.length;localStorage.setItem("shopos-wish",n)}catch(e){n=Math.floor(Math.random()*W.length)}var s=document.querySelector("#hello .lo"),x=W[n];s.style.setProperty("--em",x[1]);s.style.setProperty("--pem",x[2]);s.classList.toggle("two",x[1]>9);s.firstChild.innerHTML=x[0].map(function(b){return"<b>"+b+"</b>"}).join(" ")})()</script>
   <img class="pic" src="img/pearl-puffer-gloss.webp" width="666" height="1150" alt="Girl with a Pearl Earring, cut out of paper, wearing a glossy black puffer jacket" fetchpriority="high">
   <p class="motto"><span class="sr">Keeping the internet alive and tasty.</span><span aria-hidden="true">Keeping <span class="flick">the internet</span> alive and tasty.</span></p>
-  <div class="say"><p>An AI lab that acquires and accelerates creative studios. We strap jetpacks to your brand.</p><a class="btn" href="tasting.html">Come in for a tasting</a></div>
+  <div class="say"><p>An AI lab that acquires and accelerates creative studios. <span>We strap jetpacks to your brand.</span></p><a class="btn" href="tasting.html">Come in for a tasting</a></div>
 </div></section>
 
 <!-- 2. where everything is going -->
@@ -40,11 +40,11 @@
 </div></section>
 
 <!-- 3. the wall: every ad the same, then every one alive -->
-<section class="sheet pin story" id="story" data-pin style="--len:6"><div class="stage">
+<section class="sheet pin story" id="story" data-pin style="--len:3.6"><div class="stage">
   <div class="wall" id="wall" aria-hidden="true"></div>
-  <div class="beat" data-s="-1" data-e=".25"><h2><span>Now every brand</span> <span>has the same tools.</span></h2><p class="chip">Same models. Same prompts. Same ad, forty times.</p></div>
-  <div class="beat" data-s=".25" data-e=".43"><h2 class="big"><span>The middle is where</span> <span>brands go to die.</span></h2></div>
-  <div class="beat lit" data-s=".6" data-e="2"><h2><span>But what if</span> <span>the internet was</span> <span class="huge">alive?</span> <span class="huge late" data-s=".78">And tasty?</span></h2><img class="dancer" src="img/alivepc.webp" width="822" height="1200" alt="The same computer, alive again, dancing in red clogs" loading="lazy"></div>
+  <div class="beat" data-s="-1" data-e=".24"><h2><span>Now every brand</span> <span>has the same tools.</span></h2><p class="chip">Same models. Same prompts. Same ad, forty times.</p></div>
+  <div class="beat" data-s=".24" data-e=".47"><h2 class="big"><span>The middle is where</span> <span>brands go to die.</span></h2></div>
+  <div class="beat lit" data-s=".62" data-e="2"><h2><span>But what if</span> <span>the internet was</span> <span class="huge">alive?</span> <span class="huge late" data-s=".8">And tasty?</span></h2><img class="dancer" src="img/alivepc.webp" width="822" height="1200" alt="The same computer, alive again, dancing in red clogs" loading="lazy"></div>
 </div></section>
 </div>
 
@@ -54,7 +54,7 @@
   <h2 class="m2"><span data-k="spread">It still takes</span> <span class="flip" id="flip"><img class="ha" src="img/hand-adam.webp" width="1100" height="359" alt="" loading="lazy"><b>good humans</b><img class="hg" src="img/hand-god.webp" width="1015" height="485" alt="" loading="lazy"></span> <span data-k="scatter">to make something magical.</span></h2>
   <figure class="clip k1"><img src="img/sig/unicorn.webp" width="313" height="413" alt="" loading="lazy"></figure><figure class="clip k2"><img src="img/sig/star.webp" width="275" height="275" alt="" loading="lazy"></figure><figure class="clip k3"><img src="img/sig/train.webp" width="512" height="342" alt="" loading="lazy"></figure><figure class="clip k4"><img src="img/sig/carpets.webp" width="264" height="338" alt="" loading="lazy"></figure><figure class="clip k5"><img src="img/sig/tv.webp" width="384" height="472" alt="" loading="lazy"></figure>
 </div></section>
-<section class="sheet pin some" id="some" data-pin style="--len:3.6"><div class="stage">
+<section class="sheet pin some" id="some" data-pin style="--len:3.2"><div class="stage">
   <h2 class="sr">Someone has to laugh at the joke first. Someone has to say "no, weirder." Someone has to bin the other 399.</h2>
   <div class="s-top" aria-hidden="true"><span class="fit " style="--em:7.02;--pem:3.97"><b>Someone</b> <b>has to</b></span></div>
   <div class="ends" aria-hidden="true"><figure class="clip grin"><img src="img/sig/dino.webp" width="483" height="384" alt="" loading="lazy"></figure><img class="weird" src="img/sig/hotdog.webp" width="910" height="485" alt="" loading="lazy"><div class="bin" id="bin"></div>
@@ -70,16 +70,17 @@
 </div></section>
 
 <!-- 6. the greats, eaten -->
-<section class="sheet pin feast" id="taste" data-pin style="--len:5"><div class="stage">
+<section class="sheet pin feast" id="taste" data-pin style="--len:3.8"><div class="stage">
   <h2><span class="fit  boil" data-k="wave" style="--em:8.48;--pem:4.87"><b>We own</b> <b>the taste.</b></span></h2>
   <div class="ads" id="ads" role="img" aria-label="Twenty-six famous ads, from Le Chat Noir to Think Small, all swallowed by one giant mouth"></div>
+  <p class="say raised">None of these are ours. We were raised on them.</p>
   <div class="gob" id="gob" aria-hidden="true"><img src="img/cast/mouth-open.webp" width="1050" height="840" alt="" loading="lazy"><img src="img/cast/mouth-half.webp" width="1050" height="840" alt="" loading="lazy"><img src="img/cast/mouth-shut.webp" width="1050" height="840" alt="" loading="lazy"></div>
 </div></section>
 </div>
 
 <!-- 7. how: the ball, the studios, the brand and its agents -->
-<section class="sheet pin ball" id="rollup" data-pin style="--len:3.4"><div class="stage">
-  <h2><span class="fit up boil" data-k="slab" style="--em:5.98;--pem:3.69"><b>An AI lab</b> <b>that</b></span> <span class="fit lo boil" data-k="tumble" style="--em:7.85;--pem:3.86"><b>rolls up</b> <b>studios.</b></span></h2>
+<section class="sheet pin ball" id="rollup" data-pin style="--len:3"><div class="stage">
+  <h2><span class="fit up boil" data-k="slab" style="--em:5.98;--pem:3.69"><b>An AI lab</b> <b>that</b></span> <span class="fit lo boil" data-k="tumble" style="--em:7.85;--pem:3.86"><i><b>rolls up</b> <b>studios.</b></i></span></h2>
   <canvas id="bigball" role="img" aria-label="A rolling ball picking up everything in its way: lamps, cameras, a knight's helmet, a piano accordion, a birthday cake, a whole shop"></canvas>
   <img class="gran" src="img/gran.webp" width="797" height="1150" alt="A grandmother in a magenta sari and sneakers pushing the ball" loading="lazy">
   <p class="say">The lab makes the studios better. The studios make the lab smarter. The bigger the ball gets, the more talent lands on your brand.</p>
@@ -87,13 +88,13 @@
 
 <section class="sheet studios" id="studios"><div class="stage">
   <h2><span class="fit " data-k="swing" style="--em:7.30;--pem:7.30"><b>The studios own</b></span> <span class="fit " data-k="tumble" style="--em:8.67;--pem:4.98"><b>how you</b> <b>get there.</b></span></h2>
-  <p class="say">Independent minds. Connected intelligence. Brief it once.</p>
-  <ul class="book" id="book"><li class="s-herd"><img class="beast" src="img/elephant.webp" width="953" height="1150" alt="An elephant in round glasses and a red turtleneck" loading="lazy"><a href="https://content-factory-liard.vercel.app/herdunherd" class="slab"><h3 class="named"><img class="mark" src="img/patch-herdunherd.webp" width="868" height="868" alt="" loading="lazy"><b>Herd Unherd</b></h3><p>Creatives who address the elephant in the room: why can't AI do this?</p></a></li><li class="s-cf"><img class="beast" src="img/octopus.webp" width="1127" height="1150" alt="An octopus with a pencil, a brush, a camera, scissors and a coffee" loading="lazy"><a href="https://content-factory-liard.vercel.app" class="slab"><h3><img class="mark" src="img/patch-content-factory.webp" width="900" height="590" alt="Content Factory" loading="lazy"></h3><p>Code that builds whole pages of short-form content, the kind people learn to trust.</p></a></li><li class="s-crafeed"><img class="beast" src="img/cheetah.webp" width="907" height="1150" alt="A cheetah straightening its tie" loading="lazy"><a href="https://content-factory-liard.vercel.app/crafeed" class="slab"><h3 class="named"><img class="mark" src="img/patch-crafeed.webp" width="838" height="854" alt="" loading="lazy"><b>Crafeed</b></h3><p>The bridge between creative strategy and performance. Better ads, and a lot more of them.</p></a></li><li class="s-ktlg"><img class="beast" src="img/peacock.webp" width="707" height="1150" alt="A peacock in glasses with a tape measure" loading="lazy"><a href="https://katalog-virid.vercel.app" class="slab"><h3><img class="mark" src="img/patch-ktlg.webp" width="900" height="385" alt="KTLG" loading="lazy"></h3><p>Recursive self-improvement for storefront visuals. Every picture learns from the last one.</p></a></li><li class="s-sloosh"><img class="beast" src="img/duck.webp" width="600" height="1150" alt="A duck in a raincoat and red boots" loading="lazy"><a href="https://sloosh.ai" class="slab"><h3><img class="mark" src="img/patch-sloosh.webp" width="900" height="376" alt="Sloosh" loading="lazy"></h3><p>A harness that makes your agents creative, and your brand with them.</p></a></li><li class="s-lunch"><img class="beast" src="img/hare.webp" width="583" height="1150" alt="A hare with huge ears holding a tiffin" loading="lazy"><div class="slab"><h3><img class="mark" src="img/patch-4lunches.webp" width="900" height="217" alt="4Lunches" loading="lazy"></h3><p>Listening exercises that tell you what customers really say about your brand.</p></div></li><li class="s-new"><img class="beast" src="img/cast/goose.webp" width="908" height="1050" alt="A goose in a hard hat in front of a half-built studio" loading="lazy"><a class="slab" href="build.html"><h3>Already building something?</h3><p>Let's accelerate it. You keep your P&amp;L and your name. If we're impressed, there's a term sheet in your hands within two weeks of us getting to know you.</p><span class="btn">Build with us</span></a></li></ul>
+  <p class="say">Each one keeps its name, its people and its odd habits. You brief it once.</p>
+  <ul class="book" id="book"><li class="s-herd"><img class="beast" src="img/elephant.webp" width="953" height="1150" alt="An elephant in round glasses and a red turtleneck" loading="lazy"><a href="https://content-factory-liard.vercel.app/herdunherd" class="slab"><h3 class="named"><img class="mark" src="img/patch-herdunherd.webp" width="520" height="520" alt="" loading="lazy"><b>Herd Unherd</b></h3><p>Creatives who address the elephant in the room: why can't AI do this?</p></a></li><li class="s-cf"><img class="beast" src="img/octopus.webp" width="1127" height="1150" alt="An octopus with a pencil, a brush, a camera, scissors and a coffee" loading="lazy"><a href="https://content-factory-liard.vercel.app" class="slab"><h3><img class="mark" src="img/patch-content-factory.webp" width="520" height="341" alt="Content Factory" loading="lazy"></h3><p>Code that builds whole pages of short-form content, the kind people learn to trust.</p></a></li><li class="s-crafeed"><img class="beast" src="img/cheetah.webp" width="907" height="1150" alt="A cheetah straightening its tie" loading="lazy"><a href="https://content-factory-liard.vercel.app/crafeed" class="slab"><h3 class="named"><img class="mark" src="img/patch-crafeed.webp" width="520" height="530" alt="" loading="lazy"><b>Crafeed</b></h3><p>Ads with a reason behind them and a number after them. Better ads, and a lot more of them.</p></a></li><li class="s-ktlg"><img class="beast" src="img/peacock.webp" width="707" height="1150" alt="A peacock in glasses with a tape measure" loading="lazy"><a href="https://katalog-virid.vercel.app" class="slab"><h3><img class="mark" src="img/patch-ktlg.webp" width="520" height="222" alt="KTLG" loading="lazy"></h3><p>Shop pictures that get better every week. Every picture learns from the last one.</p></a></li><li class="s-sloosh"><img class="beast" src="img/duck.webp" width="600" height="1150" alt="A duck in a raincoat and red boots" loading="lazy"><a href="https://sloosh.ai" class="slab"><h3><img class="mark" src="img/patch-sloosh.webp" width="520" height="217" alt="Sloosh" loading="lazy"></h3><p>It teaches your AI agents some taste. Yours, specifically.</p></a></li><li class="s-lunch"><img class="beast" src="img/hare.webp" width="583" height="1150" alt="A hare with huge ears holding a tiffin" loading="lazy"><div class="slab"><h3><img class="mark" src="img/patch-4lunches.webp" width="520" height="125" alt="4Lunches" loading="lazy"></h3><p>Listening exercises that tell you what customers really say about your brand.</p></div></li><li class="s-new"><img class="beast" src="img/cast/goose.webp" width="908" height="1050" alt="A goose in a hard hat in front of a half-built studio" loading="lazy"><a class="slab" href="build.html"><h3>Already building something?</h3><p>Let's accelerate it. You keep your P&amp;L and your name. If we're impressed, there's a term sheet in your hands within two weeks of us getting to know you.</p><span class="btn">Build with us</span></a></li></ul>
 </div></section>
 
-<section class="sheet pin grow" id="grow" data-pin style="--len:4"><div class="stage">
+<section class="sheet pin grow" id="grow" data-pin style="--len:3"><div class="stage">
   <h2><span class="fit up" data-k="wave" style="--em:5.59;--pem:5.59"><b>A brand is an</b></span> <span class="fit lo boil" data-k="sprout" style="--em:7.33;--pem:7.33"><b>RL environment</b></span></h2>
-  <p class="crew"><span class="sr">With tens, hundreds, or thousands of agents working on it.</span><span aria-hidden="true">with <b id="crew">tens</b> of agents working on it.</span><a class="mem" href="memory.html">Brand Memory&trade; keeps what they learn. <u>Next brief never starts from zero.</u></a></p>
+  <p class="crew"><span class="sr">With tens, hundreds, or thousands of agents working on it.</span><span aria-hidden="true">with <b id="crew">tens</b> of agents working on it. They try things, see what sells, and learn.</span><a class="mem" href="memory.html">Brand Memory&trade; keeps what they learn. <u>Next brief never starts from zero.</u></a></p>
   <div class="brand" id="brand"><img src="img/jetpack.webp" width="893" height="1250" alt="A little paper shop with jetpacks, riding a growth curve" loading="lazy"></div>
   <canvas id="pile" aria-hidden="true"></canvas>
   <svg id="curve" aria-hidden="true" preserveAspectRatio="none"><path/><polyline/></svg>
@@ -115,15 +116,14 @@
 </div>
 
 <!-- 10. case studies -->
-<section class="sheet pin cases" id="cases" data-pin style="--len:3.6"><div class="stage">
-  <div class="pass" aria-hidden="true"><span class="fit " style="--em:3.52;--pem:3.52"><b>Because</b></span><span class="fit " style="--em:1.61;--pem:1.61"><b>it's</b></span><span class="fit " style="--em:3.97;--pem:3.97"><b>survival</b></span><span class="fit " style="--em:2.97;--pem:2.97"><b>of the</b></span></div>
+<section class="sheet pin cases" id="cases" data-pin style="--len:1.5"><div class="stage">
   <p class="because">Because it's</p>
   <h2><span class="fit " data-k="drop" style="--em:5.35;--pem:5.35"><b>survival of</b></span> <span class="fit  boil" data-k="stretch" style="--em:6.31;--pem:6.31"><i><b>the tastiest.</b></i></span></h2>
   <ol class="march" role="img" aria-label="The march of progress: an ape with a parcel, an ape-man with a wheelbarrow of mangoes, a caveman with a tray, a shopkeeper, and the same shopkeeper flying with a jetpack">
     <li class="e1"><img src="img/m1.webp" width="569" height="728" alt="" loading="lazy"><span>v1</span></li><li class="e2"><img src="img/m2.webp" width="709" height="820" alt="" loading="lazy"><span>v2</span></li><li class="e3"><img src="img/m3.webp" width="430" height="820" alt="" loading="lazy"><span>v3</span></li><li class="e4"><img src="img/m4.webp" width="432" height="820" alt="" loading="lazy"><span>v4</span></li><li class="e5"><img src="img/m5.webp" width="963" height="1100" alt="" loading="lazy"><span>v5</span></li>
   </ol>
 </div></section>
-<section class="sheet pin show" id="show" data-pin style="--len:10" aria-label="Case studies"><div class="stage">
+<section class="sheet pin show" id="show" data-pin style="--len:6.2" aria-label="Case studies"><div class="stage">
   <ol class="track" id="track"><li class="panel l" data-case="cosmix" style="--g:var(--green)"><article>
       <p class="num"><span class="fit " data-k="drop" style="--em:1.09;--pem:1.09"><b>7x</b></span></p>
       <div class="tale"><h3><img class="client" src="img/logos/cosmix.svg" width="160" height="30" alt="Cosmix" style="--lk:1.00"></h3><p>growth in Shopify revenue</p><a class="btn read" href="case-cosmix.html" aria-label="Read the case study: Cosmix">Read the case study</a></div>
@@ -148,15 +148,15 @@
       <img class="star sloth" src="img/cast/sloth.webp" width="1050" height="892" alt="A sloth in satin pyjamas on a beanbag" loading="lazy">
       <figure class="clip proof"><img src="img/case-necesera.webp" width="640" height="818" alt="" loading="lazy"></figure>
     </article></li>
-    <li class="panel l" data-case="petsy" style="--g:var(--yellow)"><article>
-      <p class="num"><span class="fit " data-k="tumble" style="--em:2.19;--pem:2.19"><b>Less</b></span></p>
-      <div class="tale"><h3><img class="client" src="img/logos/petsy.webp" width="258" height="101" alt="Petsy" style="--lk:0.87"></h3><p>spent to win every new customer</p><a class="btn read" href="case-petsy.html" aria-label="Read the case study: Petsy">Read the case study</a></div>
-      <img class="star corgi" src="img/cast/corgi.webp" width="1050" height="753" alt="A corgi in a cape and sunglasses on a skateboard" loading="lazy">
-      <figure class="clip proof"><img src="img/case-petsy.webp" width="640" height="818" alt="" loading="lazy"></figure>
+    <li class="panel l" data-case="derby" style="--g:var(--yellow)"><article>
+      <p class="num"><span class="fit " data-k="tumble" style="--em:1.77;--pem:1.77"><b>114%</b></span></p>
+      <div class="tale"><h3><img class="client" src="img/logos/derby-jeans.webp" width="312" height="116" alt="Derby Jeans" style="--lk:0.89"></h3><p>higher return on ads</p><a class="btn read" href="case-derby.html" aria-label="Read the case study: Derby Jeans">Read the case study</a></div>
+      <img class="star denim" src="img/cast/denim.webp" width="1050" height="945" alt="A horse in a full denim suit with a clover behind its ear" loading="lazy">
+      <figure class="clip proof"><img src="img/case-derby.webp" width="640" height="818" alt="" loading="lazy"></figure>
     </article></li>
     <li class="panel r" data-case="myavni" style="--g:var(--red)"><article>
       <p class="num"><span class="fit " data-k="swing" style="--em:1.61;--pem:1.61"><b>40%</b></span></p>
-      <div class="tale"><h3><img class="client" src="img/logos/my-avni.webp" width="500" height="385" alt="My Avni" style="--lk:0.62"></h3><p>more customers coming back</p><a class="btn read" href="case-myavni.html" aria-label="Read the case study: My Avni">Read the case study</a></div>
+      <div class="tale"><h3><img class="client" src="img/logos/my-avni.webp" width="500" height="385" alt="My Avni" style="--lk:0.62"></h3><p>better retention</p><a class="btn read" href="case-myavni.html" aria-label="Read the case study: My Avni">Read the case study</a></div>
       <img class="star polar" src="img/cast/polar.webp" width="804" height="1050" alt="A polar bear hugging a hot water bottle" loading="lazy">
       <figure class="clip proof"><img src="img/case-myavni.webp" width="640" height="818" alt="" loading="lazy"></figure>
     </article></li>
@@ -168,7 +168,7 @@
 </div></section>
 
 <!-- 11. cut loose: one sheet of paper, one pair of scissors -->
-<section class="sheet pin cut" id="cut" data-pin style="--len:3.6"><div class="stage">
+<section class="sheet pin cut" id="cut" data-pin style="--len:2.8"><div class="stage">
   <h2 class="sr">Time to cut loose.</h2>
   <div class="film">
     <button class="hole" id="reelBtn" type="button" aria-label="Pause the film"><video id="reel" muted loop playsinline preload="none" poster="img/reel.webp"><source src="img/reel.mp4" type="video/mp4"></video></button>
