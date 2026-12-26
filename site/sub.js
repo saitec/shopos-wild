@@ -3,11 +3,11 @@
   const $$ = s => [...document.querySelectorAll(s)], { calm, isDark, lights, onLights } = Kit, c01 = t => Math.min(1, Math.max(0, t));
   const sheets = $$('main .sheet, .foot-sheet'), slides = sheets.slice(1); let queued = false;
   const ask = () => { if (!queued) { queued = true; requestAnimationFrame(tick); } };
-  const type = new Type(ask), tears = calm.matches ? null : new Tears(slides, ask);
+  let tears = null; const type = new Type(ask); if (!calm.matches) try { tears = new Tears(slides, ask); } catch (e) { /* no graphics to spare: the sheets still slide, they just do not curl */ }
   function tick() {
     queued = false; const vh = innerHeight; if (calm.matches) return;
     slides.forEach(s => { const t = s.getBoundingClientRect().top; if (t < vh * 1.3 && t > -vh) { const v = Kit.arrive(s, c01((vh - t) / (vh * .92))); if (v < 1 && s._met) ask(); if (s._v !== v) s.style.setProperty('--in', (s._v = v).toFixed(3)); } });
-    if (tears.frame(vh)) ask(); if (type.frame(vh)) ask();
+    if (tears && tears.frame(vh)) ask(); if (type.frame(vh)) ask();
   }
   const fresh = () => { if (tears) tears.reset(); ask(); };
   Kit.onStill(ask); addEventListener('scroll', ask, { passive: true }); let wide = innerWidth; addEventListener('resize', () => { if (innerWidth !== wide) fresh(); else ask(); wide = innerWidth; }); addEventListener('load', () => { if (tears) tears.warm(); ask(); }); document.fonts.ready.then(ask);

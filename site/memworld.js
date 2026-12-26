@@ -112,8 +112,8 @@
       });
       const wk = Math.round(W); iW.value = wk; oR.textContent = iR.value + '%'; oW.textContent = wk;
     };
-    const year = { name: 'curve', END: 4.2, REST: 4.2, renderAt: t => draw(52 * Film.seg(t, .3, 4.2, Film.ease.draw)) };
-    Film.run(cv, year, { auto: true, threshold: .55 });
+    const year = { name: 'curve', END: 4.2, REST: 4.2, renderAt: t => draw(6 + 46 * Film.seg(t, 0, 4.2, Film.ease.draw)) };
+    draw(6); Film.run(cv, year, { auto: true, threshold: .3 });
     const again = () => { S = null; if (!year.playing) draw(+iW.value); };
     addEventListener('resize', again); KS.forEach(k => rc[k].im.addEventListener('load', again));
     iR.addEventListener('input', () => { if (!year.playing) draw(+iW.value); });

@@ -1,17 +1,27 @@
-/* The roll-up. One big canvas: a paper planet turns in the middle, and things fly in from every side and stick to it as you scroll.
+/* The roll-up. One big canvas: a football stitched from torn paper turns in the middle, the studios' own marks on its patches,
+   and things fly in from every side and stick to it as you scroll.
    Each thing has a place on a unit sphere and two edge directions, so it turns, tips and hides like the real thing. */
 (function () {
   const norm = a => { const l = Math.hypot(a[0], a[1], a[2]) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
   const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
   const c01 = t => Math.min(1, Math.max(0, t));
   function spread(n) { const g = Math.PI * (3 - Math.sqrt(5)), out = []; for (let i = 0; i < n; i++) { const y = 1 - 2 * (i + .5) / n, r = Math.sqrt(1 - y * y), t = i * g; out.push([Math.cos(t) * r, y, Math.sin(t) * r]); } return out; }
-  const INKS = ['#ff5a3c', '#ffd21f', '#2f5bff', '#ff9ec4', '#8fdda3', '#cbb5ff', '#fffdf8', '#a6d2ff'];
-  // the planet's skin: scraps of coloured paper, each with its own ragged outline
-  const SKIN = spread(150).map((n, i) => ({ n, c: INKS[(i * 5 + (i / 7 | 0)) % 8], p: Array.from({ length: 7 }, (_, k) => { const a = k / 7 * 6.283 + Math.random() * .5, r = .75 + Math.random() * .45; return [Math.cos(a) * r, Math.sin(a) * r]; }) }));
+  // the ball itself: twelve white patches (a studio's mark on each) and twenty coloured ones, like a football cut from paper with torn seams
+  const INKS = ['#ff5a3c', '#ffd21f', '#2f5bff', '#ff9ec4', '#8fdda3'], G = (1 + Math.sqrt(5)) / 2;
+  const TIPS = []; [-1, 1].forEach(a => [-G, G].forEach(b => TIPS.push([0, a, b], [a, b, 0], [b, 0, a]))); const V = TIPS.map(norm), dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+  const FACES = []; for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) for (let k = j + 1; k < 12; k++) if (dot(V[i], V[j]) > .4 && dot(V[j], V[k]) > .4 && dot(V[i], V[k]) > .4) FACES.push([i, j, k]);
+  const third = (a, b) => [0, 1, 2].map(k => a[k] * 2 + b[k]);
+  function patch(n, pts, c, mark) { // corners go round the middle; every edge is walked in small steps on the sphere and torn a little
+    const ref = Math.abs(n[1]) > .9 ? [1, 0, 0] : [0, 1, 0], u = norm(cross(ref, n)), v = cross(n, u); pts.sort((a, b) => Math.atan2(dot(a, v), dot(a, u)) - Math.atan2(dot(b, v), dot(b, u)));
+    const ring = (inset, rough) => pts.flatMap((p, i) => { const q = pts[(i + 1) % pts.length]; return Array.from({ length: 7 }, (_, k) => { const t = k / 7, e = inset + (Math.random() - .5) * rough; return norm([0, 1, 2].map(j => (p[j] * (1 - t) + q[j] * t) * (1 - e) + n[j] * e * .8)); }); });
+    return { n, u, v, c, mark, p: ring(.115, .055) };
+  }
+  const PATCH = [...V.map((n, i) => patch(n, V.filter(o => o !== n && dot(o, n) > .4).map(o => norm(third(n, o))), '#fffdf8', i)),
+    ...FACES.map(([i, j, k], f) => { const t = [V[i], V[j], V[k]]; return patch(norm([0, 1, 2].map(q => t[0][q] + t[1][q] + t[2][q])), [[0, 1], [1, 0], [1, 2], [2, 1], [2, 0], [0, 2]].map(([a, b]) => norm(third(t[a], t[b]))), INKS[f * 3 % 5], -1); })];
 
   class Ball {
-    constructor(canvas, items, start) {
-      this.c = canvas; this.x = canvas.getContext('2d'); this.m = [1, 0, 0, 0, 1, 0, 0, 0, 1]; this.grown = 0; this.start = start;
+    constructor(canvas, items, start, marks = [], grain = '') {
+      this.c = canvas; this.x = canvas.getContext('2d'); this.m = [1, 0, 0, 0, 1, 0, 0, 0, 1]; this.grown = 0; this.start = start; this.marks = []; this.markSrc = marks; this.grainSrc = grain;
       const at = spread(items.length), N = items.length, step = 29, order = at.map((_, i) => i * step % N); // jump about, so early things are not all on one side
       this.items = items.map((s, i) => {
         const n = at[order[i]], ref = Math.abs(n[1]) > .9 ? [1, 0, 0] : [0, 1, 0], u = norm(cross(ref, n)), w = cross(n, u), a = (i * 2.4) % 6.28, ca = Math.cos(a), sa = Math.sin(a);
@@ -23,7 +33,8 @@
         it.go = () => im.src = s.src; return it;
       });
     }
-    load() { this.items.forEach(i => i.go()); }
+    load() { this.items.forEach(i => i.go()); this.marks = this.markSrc.map(m => { const q = document.createElement('canvas'), im = new Image(); q.width = 0; im.onload = () => { const k = Math.min(1, 300 / im.naturalWidth); q.width = im.naturalWidth * k; q.height = im.naturalHeight * k; q.getContext('2d').drawImage(im, 0, 0, q.width, q.height); this.dirty = true; }; im.src = m; return q; });
+      if (this.grainSrc) { const im = new Image(); im.onload = () => { const q = document.createElement('canvas'); q.width = q.height = 256; const y = q.getContext('2d'); y.drawImage(im, 0, 0, 256, 256); this.grain = q; }; im.src = this.grainSrc; } }
     size() { const d = Math.min(1.75, devicePixelRatio || 1), W = this.c.clientWidth, H = this.c.clientHeight; this.d = d; if (this.c.width !== Math.round(W * d) || this.c.height !== Math.round(H * d)) { this.c.width = Math.round(W * d); this.c.height = Math.round(H * d); } }
     turn(ax, ay, az, t) {
       const [x, y, z] = norm([ax, ay, az]), c = Math.cos(t), s = Math.sin(t), k = 1 - c, m = this.m, r = [c + x * x * k, x * y * k - z * s, x * z * k + y * s, y * x * k + z * s, c + y * y * k, y * z * k - x * s, z * x * k - y * s, z * y * k + x * s, c + z * z * k], o = new Array(9);
@@ -46,10 +57,13 @@
         x.setTransform(u[0] * k, u[1] * k, -v[0] * k, -v[1] * k, px, py); x.drawImage(it.pic, -iw / 2, -ih * .82);
       };
       back.forEach(put);
-      x.setTransform(1, 0, 0, 1, CX, CY); x.beginPath(); x.arc(0, 0, R, 0, 7); x.fillStyle = '#14110f'; x.fill(); x.save(); x.clip();
-      SKIN.forEach(s => {
-        const q = this.p(s.n); if (q[2] < -.05) return; const a = Math.atan2(q[1], q[0]), f = Math.max(.14, q[2]);
-        x.setTransform(1, 0, 0, 1, CX + q[0] * R, CY + q[1] * R); x.rotate(a); x.scale(R * .17 * f, R * .17); x.rotate(-a); x.beginPath(); s.p.forEach((o, k) => k ? x.lineTo(o[0], o[1]) : x.moveTo(o[0], o[1])); x.closePath(); x.fillStyle = s.c; x.fill();
+      x.setTransform(1, 0, 0, 1, CX, CY); x.beginPath(); x.arc(0, 0, R, 0, 7); x.fillStyle = '#e9e2d2'; x.fill(); x.save(); x.clip();
+      PATCH.forEach(s => {
+        const q = this.p(s.n); if (q[2] < -.42) return; x.setTransform(1, 0, 0, 1, CX, CY); x.beginPath();
+        s.p.forEach((o, k) => { const w = this.p(o), l = w[2] < 0 ? 1 / Math.hypot(w[0], w[1]) : 1; k ? x.lineTo(w[0] * R * l, w[1] * R * l) : x.moveTo(w[0] * R * l, w[1] * R * l); }); x.closePath(); x.fillStyle = s.c; x.fill();
+        if (q[2] < .05) return; const u = this.p(s.u), v = this.p(s.v), pic = s.mark < 0 ? null : this.marks[s.mark % this.marks.length], k = pic && pic.width ? .62 / Math.max(pic.width, pic.height * 1.1) : 0;
+        if (k) { x.setTransform(u[0] * R * k, u[1] * R * k, v[0] * R * k, v[1] * R * k, CX + q[0] * R, CY + q[1] * R); x.drawImage(pic, -pic.width / 2, -pic.height / 2); }
+        else if (this.grain && s.mark < 0) { const g = this.grain, m = 1.05 / g.width; x.save(); x.clip(); x.globalCompositeOperation = 'multiply'; x.setTransform(u[0] * R * m, u[1] * R * m, -v[0] * R * m, -v[1] * R * m, CX + q[0] * R, CY + q[1] * R); x.drawImage(g, -g.width / 2, -g.height / 2); x.restore(); }
       });
       x.setTransform(1, 0, 0, 1, CX, CY); x.beginPath(); x.arc(-R * .25, -R * .28, R * 1.12, 0, 7); x.rect(R * 1.5, -R * 1.5, -R * 3, R * 3); x.fillStyle = 'rgba(20,17,15,.25)'; x.fill('evenodd'); x.restore();
       front.forEach(put); fly.forEach(put); this.dirty = false;

@@ -29,41 +29,10 @@
   const POOL = mix(['samosa', 'ducky', 'croissant', 'disco', 'cassette', 'hotdog', 'bananaphone', 'pineapple', 'egg', 'joystick', 'cat', 'flamingo', 'frog', 'raccoon', 'llama', 'crab', 'gnome', 'lobster', 'cone'].map(n => 'odd/' + n).concat(['burger', 'melon', 'nigiri', 'pretzel', 'chilli', 'chai', 'cactus', 'teddy', 'kettle', 'lipstick', 'accordion', 'honey'].map(n => 'cast/' + n)));
   const toast = new Toast($('#story'), { calm, small, pool: POOL, src });
 
-  /* ---------- the greats: scattered, then swallowed ---------- */
-  const adsBox = $('#ads'), gob = $('#gob'), FRAMES = $$('.gob img'), feast = $('#taste');
-  const ads = mix(ADS).map(([f, r], i) => { const el = document.createElement('div'); el.className = 'ad'; const cut = snip(6); el.style.setProperty('--cut', cut); el.innerHTML = `<span><img src="img/ads/${f}.webp" alt="" loading="lazy"></span>`; adsBox.append(el); return { el, r, i, cut, way: Math.random() < .5 ? -1 : 1, t: R(-13, 13), jx: R(-.5, .5), jy: R(-.5, .5), z: R(0, 1), go: i / 26 }; });
-  let throat = [0, 0];
-  function layAds() {
-    const W = adsBox.clientWidth, H = adsBox.clientHeight, cols = small.matches ? 4 : 9, rows = Math.ceil(27 / cols), top = small.matches ? .4 : .42, a = Math.sqrt(W * H * (1 - top) / 27) * (small.matches ? 1.22 : 1.18);
-    ads.forEach((o, i) => { const k = i + (i >= 13 ? 1 : 0), x = k % cols, y = k / cols | 0; o.w = a * Math.sqrt(o.r); o.h = o.w / o.r; o.x = (x + .5 + o.jx * .4) / cols * W; o.y = (top + (y + .5 + o.jy * .35) / rows * (1 - top)) * H; o.el.style.setProperty('--w', o.w.toFixed(0) + 'px'); });
-    const gw = gob.offsetWidth, gh = gob.offsetHeight; throat = [W / 2, gob.offsetTop + gh * .5]; gob._h = gh;
-  }
-  const crumbs = ads.flatMap(o => [0, 1, 2].map(k => { const el = document.createElement('i'); el.className = 'crumb'; el.style.cssText = `--s:${R(9, 26).toFixed(0)}px;--c:${FILL[(o.i + k * 3) % 8]};clip-path:${snip(22)}`; adsBox.append(el); return { el, at: 0, o, a: R(-2.7, -.45), v: R(.5, 1.15), t: R(-500, 500) }; }));
-  const chewBox = document.createElement('canvas'); chewBox.id = 'chew'; adsBox.append(chewBox); const chew = new Crumple(chewBox); let wet = false;
-  // print every ad for the chewing before the mouth gets there, one per beat, so nothing has to stop and wait
-  soon(adsBox.closest('.sheet'), () => { FRAMES.forEach(f => { f.loading = 'eager'; f.decode().catch(() => {}); }); let i = 0; const next = () => { const o = ads[i]; if (!o || calm.matches) return; const img = o.img || (o.img = $('img', o.el)); chew.size(adsBox.clientWidth, adsBox.clientHeight); if (img.naturalWidth && !o.paper) { o.paper = chew.sheet(o, img, o.cut); if (!wet) { chew.draw(o.paper, -999, -999, 0, .1, .5); } i++; setTimeout(next, 60); } else if (o.paper) { i++; next(); } else setTimeout(next, 250); }; next(); });
-  // the mouth is three photographs, never a stretched one: open, chewing, shut
-  function eat(p) {
-    const IN = .13, A = .22, B = .84, H = adsBox.clientHeight, STEP = (B - A) * .76, BITE = (B - A) * .24; chew.size(adsBox.clientWidth, H); if (wet) chew.clear(); wet = false;
-    ads.forEach(o => {
-      const q = c01((p + .1 - o.go * IN) / .1), e = 1 - (1 - q) ** 3, g = c01((p - A - o.go * STEP) / BITE), eaten = g > 0; // slap on, wait, get scrunched, get swallowed
-      o.el.style.visibility = q <= 0 || eaten ? 'hidden' : 'visible'; if (g >= 1 || q <= 0) return;
-      if (eaten) {
-        const img = o.img || (o.img = $('img', o.el)); if (!img.naturalWidth) return; if (!o.paper || o.paper.w !== Math.round(o.w * chew.d)) o.paper = chew.sheet(o, img, o.cut);
-        const t = c01(g / .58), s = ease(c01((g - .34) / .66)), dx = o.x - throat[0], dy = o.y - throat[1], a = Math.atan2(dy, dx) + s * 1.5, d = Math.hypot(dx, dy) * (1 - s), hop = Math.sin(s * Math.PI) * H * .16; wet = true;
-        chew.draw(o.paper, throat[0] + Math.cos(a) * d, throat[1] + Math.sin(a) * d - hop, (o.t + (s * 1.4 + t * .4) * o.way * 160) * Math.PI / 180, 1 + Math.sin(t * Math.PI) * .1 - ease(c01((g - .72) / .28)) * .72, t); return;
-      }
-      const y = o.y + (1 - e) * innerHeight; o.el.style.zIndex = 1 + (o.z * 20 | 0); o.el.style.transform = `translate(${(o.x - o.w / 2).toFixed(1)}px,${(y - o.h / 2).toFixed(1)}px) rotate(${(o.t + (1 - e) * 30).toFixed(1)}deg) scale(${(1.25 - .25 * e).toFixed(3)})`;
-    });
-    crumbs.forEach(c => { const t = (p - (A + c.o.go * STEP + BITE)) / .07, on = t > 0 && t < 1; c.el.style.visibility = on ? 'visible' : 'hidden'; if (on) c.el.style.transform = `translate(${(throat[0] + Math.cos(c.a) * c.v * H * .62 * t).toFixed(1)}px,${(throat[1] + Math.sin(c.a) * c.v * H * .7 * t + H * .75 * t * t).toFixed(1)}px) rotate(${(c.t * t).toFixed(0)}deg)`; });
-    const first = A + BITE * .8, bites = (p - first) / (STEP / 13), chewing = p > first && p < .86, f = p >= .86 ? 2 : chewing && bites % 1 > .55 ? 1 : 0, up = c01((p + .05) / .2), full = ease(c01((p - .86) / .05));
-    gob.dataset.f = f; gob.style.transform = `translateY(${((1 - ease(up)) * 70 - full * 3 + (f === 1 ? 1.5 : 0)).toFixed(1)}%) scale(${(1 + full * .12 + (p > .86 && p < .9 ? Math.sin((p - .86) * 157) * .05 : 0)).toFixed(3)})`;
-  }
-
   /* ---------- the ball of studios ---------- */
   const im = (n, s = 1) => ({ src: src(n), s }), c = (n, s = 1) => im('cast/' + n, s);
-  const STUFF = [c('knight', 1.2), c('moviecam', 1.15), im('role-pencil', .9), c('bday'), c('mandolin', 1.15), c('heel', .8), c('lampstand', 1.15), c('gumball'), c('spray', .75), im('role-clapper', .9), c('armchair', 1.2), c('swatch', .85), c('shopfront', 1.2), c('jockey', 1.1), c('mic', .8), im('role-megaphone'), c('teddy', .9), c('typewriter', 1.1), c('sneaker', .8), c('parrot', 1.1), c('roller', .9), c('director', 1.05), im('role-palette', .95), c('sunflower', .9), c('skate', .95), c('polaroid', .85), c('sarees', .85), c('lipstick', .6), c('horse', 1.25), c('mannequin'), im('role-computer'), c('kettle', .85), c('slipper', .8), c('scooter'), c('accordion', 1.1), c('fan', .9), c('perfume', .7), c('lamp'), c('raincoat', .95), im('role-bubble', .85), c('filmreel', .85), c('suitcase', .95), c('frog', .85), c('sewing', .95), c('strawhat', .75), c('jug', .9), c('woodhand', .85), c('brolly', 1.1), c('honey', .7), im('role-heart', .8), c('bucket', .8), c('lion', 1.15), c('surf', 1.1), c('phones', .9), c('turtle', .9), c('handbag', .85), im('role-book', .85), c('ewer', .9), c('fabric', .85), im('sig/tentacles', 1.05), c('tape', .75), c('lyre'), c('denim', .95), im('role-hand', .85), c('inkpot', .7), c('bottle', .8), c('watch', .65), c('stapler', .7)];
-  const big = new Ball($('#bigball'), STUFF, 9), rollS = $('#rollup'); soon($('#rollup'), () => big.load()); big.turn(1, .3, 0, .6); big.vx = .005; big.vy = 0; let held = null, rolling = false, lastRoll = 0;
+  const STUFF = [c('knight', 1.2), c('moviecam', 1.15), im('role-pencil', .9), c('bday'), c('mandolin', 1.15), c('lampstand', 1.15), c('gumball'), c('spray', .75), im('role-clapper', .9), c('armchair', 1.2), c('shopfront', 1.2), c('jockey', 1.1), c('mic', .8), im('role-megaphone'), c('teddy', .9), c('typewriter', 1.1), c('sneaker', .8), c('parrot', 1.1), c('roller', .9), c('director', 1.05), im('role-palette', .95), c('sunflower', .9), c('skate', .95), c('horse', 1.25), c('mannequin'), im('role-computer'), c('kettle', .85), c('scooter'), c('accordion', 1.1), c('fan', .9), c('lamp'), c('raincoat', .95), c('filmreel', .85), c('suitcase', .95), c('frog', .85), c('sewing', .95), c('brolly', 1.1), c('honey', .7), c('lion', 1.15), c('surf', 1.1), c('phones', .9), c('turtle', .9), c('handbag', .85), c('ewer', .9), im('sig/tentacles', 1.05), c('lyre')];
+  const big = new Ball($('#bigball'), STUFF, 5, ['patch-sloosh', 'patch-herdunherd', 'patch-ktlg', 'patch-crafeed', 'patch-4lunches', 'patch-content-factory'].map(src), 'img/tex/cotton.webp'), rollS = $('#rollup'); soon($('#rollup'), () => big.load()); big.turn(1, .3, 0, .6); big.vx = .005; big.vy = 0; let held = null, rolling = false, lastRoll = 0;
   const spot = () => { const W = big.c.clientWidth, H = big.c.clientHeight; return small.matches ? { x: W / 2, y: H * .47, r: Math.min(W * .36, H * .2) } : { x: W / 2, y: H * .52, r: Math.min(W * .185, H * .28) }; };
   big.c.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') { big.vx += .12; return; } held = [e.clientX, e.clientY]; big.c.setPointerCapture(e.pointerId); });
   big.c.addEventListener('pointermove', e => { if (!held) return; const k = 3.2 / 700; big.vx = (e.clientX - held[0]) * k; big.vy = (e.clientY - held[1]) * k; held = [e.clientX, e.clientY]; });
@@ -102,7 +71,7 @@
 
   /* ---------- survival of the tastiest: one word at a time, slow while you read it, then the whole line lands ---------- */
   const cases = $('#cases'), lands = $$('h2 .fit', cases);
-  function survive(p, raw) { if (calm.matches) return; cases.classList.toggle('on', raw > -.3); lands.forEach((l, i) => type.drive(l, c01((raw + .3 - i * .22) / .5))); }
+  function survive(p, raw) { if (calm.matches) return; cases.classList.toggle('on', raw > -.62); lands.forEach((l, i) => type.drive(l, c01((raw + .7 - i * .16) / .4))); }
 
   /* ---------- case studies: sideways, one creature at a time ---------- */
   const show = $('#show'), track = $('#track'), panels = $$('.panel'), heads = panels.map(b => $('.fit', b));
@@ -116,6 +85,7 @@
   track.addEventListener('focusin', e => { const k = panels.findIndex(b => b.contains(e.target)); if (k > -1 && tabbing) requestAnimationFrame(() => { show.scrollLeft = 0; goCase(k, 'instant'); }); });
   // stop between two cases and the page finishes the turn for you
   const goCase = (k, how) => { scrollTo({ top: show.getBoundingClientRect().top + scrollY + (show.offsetHeight - vh) * k / (panels.length - 1), behavior: how || 'smooth' }); };
+  $$('.menu-slips button').forEach((b, i) => b.addEventListener('click', () => goCase(i + 1)));
   let fingers = false, rest = 0, lastY = scrollY, way = 1;
   function settle() { if (scrollY !== lastY) { way = scrollY > lastY ? 1 : -1; lastY = scrollY; } clearTimeout(rest); if (calm.matches || fingers || !show._on || show._p <= 0 || show._p >= 1) return; rest = setTimeout(() => { const at = show._p * (panels.length - 1), near = Math.round(at), k = way > 0 ? Math.ceil(at) : Math.floor(at); if (!fingers && show._p > 0 && show._p < 1 && Math.abs(at - near) > HOLD) goCase(k); }, 260); }
   addEventListener('scroll', settle, { passive: true }); addEventListener('touchstart', () => { fingers = true; clearTimeout(rest); }, { passive: true }); ['touchend', 'touchcancel'].forEach(e => addEventListener(e, ev => { fingers = ev.touches.length > 0; settle(); }, { passive: true }));
@@ -164,11 +134,11 @@
   }
 
   /* ---------- the scroll engine: pinned scenes get a 0 to 1 progress; posters get --in as they arrive ---------- */
-  const tears = calm.matches ? null : new Tears($$('.sheet:not(.hero)'), () => ask()); if (tears) addEventListener('load', () => tears.warm());
+  let tears = null; if (!calm.matches) try { tears = new Tears($$('.sheet:not(.hero)'), () => ask()); } catch (e) { /* no graphics to spare */ } if (tears) addEventListener('load', () => tears.warm());
   const type = new Type(() => ask());
   const pins = $$('[data-pin]'), posters = $$('.poster:not(.hero)'), story = $('#story'), loafStage = $('.stage', story), beats = $$('.tl', story).map(el => ({ el, s: +el.dataset.s, e: +el.dataset.e }));
   let vh = innerHeight; const cut = cutS;
-  function measure() { vh = $('.stage', cutS).offsetHeight || innerHeight; layAds(); toast.lay(); }
+  function measure() { vh = $('.stage', cutS).offsetHeight || innerHeight; toast.lay(); }
   function tick() {
     queued = false;
     pins.forEach(s => { const r = s.getBoundingClientRect(), span = r.height - vh; s._p = span > 0 ? c01(-r.top / span) : 0; s._raw = r.top > 0 ? -r.top / vh * .1 : s._p; s._on = r.top < vh && r.bottom > 0; });
@@ -177,7 +147,7 @@
       const p = story._p; toast.draw(p); loafStage.classList.toggle('woke', p >= .7);
       const near = story.getBoundingClientRect().top < vh * .45; beats.forEach(b => { b.el.classList.toggle('on', p >= b.s && p < b.e && near); b.el.classList.toggle('gone', p >= b.e); });
     }
-    if (some._on) someone(some._p, some._raw); if (feast._on) eat(feast._raw); if (rollS._on) rollUp(rollS._p); if (grow._on) hire(grow._p); if (show._on) parade(show._p); if (cut._on) slice(cut._p);
+    if (some._on) someone(some._p, some._raw); if (rollS._on) rollUp(rollS._p); if (grow._on) hire(grow._p); if (show._on) parade(show._p); if (cut._on) slice(cut._p);
     showReel(cut._on && cut._p > .3);
     if (!calm.matches) posters.forEach(s => { const t = s.getBoundingClientRect().top; if (t < vh * 1.2) { const v = Kit.arrive(s, c01((vh - t) / (vh * .92))); if (v < 1 && s._met) ask(); s.style.setProperty('--in', v.toFixed(3)); s.classList.toggle('here', v > .9 || (v > .5 && s.classList.contains('here'))); } }); else posters.forEach(s => s.classList.add('here'));
     if (cases._on) survive(cases._p, cases._raw); if (tears && tears.frame(vh)) ask(); if (type.frame(vh)) ask(); { const r = mani.getBoundingClientRect(); if (!calm.matches && r.top < vh && r.bottom > 0) twirl(r); }

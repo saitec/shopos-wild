@@ -975,7 +975,7 @@ html:has(body.p-shelf),body.p-shelf{overflow:hidden;height:100svh}
 :is(.bw-curve,.bw-feed) h2 .fit{--cap:13svh}}
 @media (min-width:901px) and (min-aspect-ratio:1/1){.side ul{font-size:min(1.55em,2.85svh)}
 .postit h2 .fit{--cap:19svh!important}.postit>.stage{padding-top:clamp(56px,8vh,90px)!important}.letter{font-size:min(1em,2.1svh)}.letter textarea{height:17svh;min-height:0}.postit .open{margin:.7em 0 0;font-size:min(1em,2svh)}}
-@media (min-width:901px) and (min-aspect-ratio:1/1) and (max-height:790px){.door .stage{font-size:.86rem;padding-top:64px!important}.door .desk{gap:8px}.door input{padding-block:.35em!important}}
+@media (min-width:901px) and (min-aspect-ratio:1/1) and (max-height:790px){.door .stage{font-size:.86rem;padding-top:88px!important}.door .desk{gap:8px}.door input{padding-block:.35em!important}}
 
 /* round 23b, after a cold review */
 .press-sheet,.p-build .top{color:#fffdf8}
@@ -1493,3 +1493,17 @@ body:has(.star.goatshoes) .top{--logo:url(img/shopos-wordmark-white.svg);--scrib
 @media (max-width:900px),(max-aspect-ratio:1/1){.odds-pic{display:block;width:64vw;height:auto;margin:-10px auto 0}}
 @media (min-width:901px) and (min-aspect-ratio:1/1){.odds ul{font-size:1rem!important}.odds li{font-size:min(1.32vw,2.35svh)!important;padding:.55em .9em .45em}.odds li b{font-size:1.38em}.odds .half-l ul{margin-right:7.5vw}.odds .half-r ul{margin-left:9.5vw}}
 @media (max-width:900px),(max-aspect-ratio:1/1){.odds .stage{background:var(--cotton),#14110f}.odds .half-l{background:var(--cotton),var(--cobalt)}.odds .half-r{padding-bottom:20px}.odds .stage{padding-bottom:calc(var(--rh)*.6)}}
+
+/* round 28: the nested Warehouse keeps its full height on phones */
+@media (max-width:900px),(max-aspect-ratio:1/1){.sub main>.sheet.bw-deep>.stage{height:100svh!important;min-height:100svh!important}}
+
+/* round 28: a sheet stays put for a moment before the next one tears in */
+@media (min-width:901px) and (min-aspect-ratio:1/1) and (min-height:640px) and (prefers-reduced-motion:no-preference){.sub main>.sheet:not(.st-num,.long,.st-list,.st-more,.story,.bw-story,.lb-lab,.jarup,.bw-real,.stealing,.lx,:last-child)+.sheet{margin-top:42svh}}
+
+/* round 28: the cover clears the menu and the buttons, Day one arrives sooner, the dark half reaches the rip */
+@media (min-width:901px) and (min-aspect-ratio:1/1){.press-sheet .stage{padding-top:86px!important}.press-sheet .pb-book{--ph:min(calc(100svh - 230px),41vw,740px)!important}.dayo .stage{padding-top:clamp(20px,4vh,44px)!important}.odds .half-r{margin-top:calc(var(--rh)*-1);padding-top:calc(var(--rh) + clamp(56px,8vh,96px))}}
+
+/* words first, number last (26 Dec) */
+.cd .nl{margin:auto 0 .15em;max-width:12em}.cd .n,.cd.big.hasn .n{margin-top:0;margin-bottom:.1em}.cd.big.hasn .nl{margin-top:0}
+.nums li span{display:block;margin-bottom:.55em}
+@media (max-width:900px),(max-aspect-ratio:1/1){.cd .n,.cd.big.hasn .n{margin-top:0}.cd .nl,.cd.big.hasn .nl{margin-top:auto}}
