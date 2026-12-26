@@ -79,80 +79,64 @@
 
   /* 2. the curve: three lines over a year, yours to push. "Play a year" is a film (see film.js) */
   const cv = $('.bw-curve');
-  if (cv) {
-    const X0 = 50, X1 = 620, Y0 = 330, Y1 = 24;
-    const iR = $('.i-r', cv), iW = $('.i-w', cv), oR = $('.o-r', cv), oW = $('.o-w', cv), go = $('.bw-dials .btn', cv), grid = $('.bw-grid', cv);
+  if (cv) {   // round 24: a race across the whole sheet. Same maths, no chart
+    const iR = $('.i-r', cv), iW = $('.i-w', cv), oR = $('.o-r', cv), oW = $('.o-w', cv), go = $('.bw-dials .btn', cv);
+    const st = $('.stage', cv), sky = $('.rc-sky', cv), KS = ['pdf', 'kit', 'wh'], ms = $$('.bw-ms', cv), rc = {};
     const F = { pdf: w => Math.pow(.995, w), kit: w => 1 + .01 * w, wh: (w, r) => Math.pow(1 + r, w) };
-    const ms = $$('.bw-ms', cv);
-    const fmt = v => '\u00d7' + (v >= 10 ? Math.round(v) : v.toFixed(1));
-    let gridKey = '';
+    KS.forEach(k => { const e = $('.rc-' + k, cv); rc[k] = { e, im: $('img', e), n: $('b', e), l: $('p', e), p: $('.p-' + k, cv) }; });
+    let S = null;
+    const measure = () => {
+      const w = st.clientWidth, h = st.clientHeight, ph = w < 901 || w < h;
+      S = { w, h, ph, x0: w * (ph ? .12 : .07), x1: w * (ph ? .5 : .7), y1: h * (ph ? .68 : h < 760 ? .64 : .6), yT: h * (ph ? .41 : .21) };
+      sky.setAttribute('viewBox', `0 0 ${w} ${h}`);
+      KS.forEach(k => { rc[k].iw = rc[k].im.offsetWidth; rc[k].ih = rc[k].im.offsetHeight; });
+    };
     const draw = W => {   // W: weeks, fractional while the film plays
-      const r = +iR.value / 100, top = Math.max(2, F.wh(52, r)) * 1.06;
-      const x = w => X0 + (X1 - X0) * w / 52, y = v => Y0 - (Y0 - Y1) * v / top;
-      if (gridKey !== iR.value) {   // the grid only changes with the rate
-        gridKey = iR.value;
-        const step = top < 4 ? 1 : top < 9 ? 2 : 5;
-        let g = '';
-        for (let v = step; v < top; v += step) g += `<line x1="${X0}" x2="${X1}" y1="${y(v)}" y2="${y(v)}"/><text x="${X0 - 8}" y="${y(v) + 4}">\u00d7${v}</text>`;
-        grid.innerHTML = g + `<text x="${X0 - 8}" y="${Y0 + 4}">0</text>`;
-      }
-      for (const k of ['pdf', 'kit', 'wh']) {
-        const d = []; for (let w = 0; w < W; w += .5) d.push(`${x(w).toFixed(1)} ${y(F[k](w, r)).toFixed(1)}`);
-        d.push(`${x(W).toFixed(1)} ${y(F[k](W, r)).toFixed(1)}`);
-        $('.p-' + k, cv).setAttribute('d', 'M' + d.join('L'));
-        const t = $('.t-' + k, cv); t.setAttribute('cx', x(W).toFixed(1)); t.setAttribute('cy', y(F[k](W, r)).toFixed(1));
+      if (!S) measure();
+      const r = +iR.value / 100, top = F.wh(52, r), x = w => S.x0 + (S.x1 - S.x0) * w / 52, y = v => S.y1 - (S.y1 - S.yT) * (v - 1) / (top - 1), b = Math.floor(W * 1.3) % 2;
+      for (const k of KS) {
+        const f = F[k], d = [], o = rc[k], X = x(W), Y = y(f(W, r));
+        for (let w = 0; w < W; w += .5) d.push(`${x(w).toFixed(1)} ${y(f(w, r)).toFixed(1)}`);
+        d.push(`${X.toFixed(1)} ${Y.toFixed(1)}`); o.p.setAttribute('d', 'M' + d.join('L'));
+        const lean = k === 'wh' ? 16 + 14 * W / 52 : k === 'kit' ? -4 : 6 + W * .25;
+        o.e.style.transform = `translate(${(X - o.iw / 2).toFixed(1)}px,${(Y - o.ih * (k === 'wh' ? .62 : .55)).toFixed(1)}px)`;
+        o.im.style.rotate = (lean + (W < 52 ? (b ? 2 : -2) : 0)).toFixed(1) + 'deg';
+        o.l.style.opacity = Film.clamp((W - 24) / 4).toFixed(2); o.n.textContent = '\u00d7' + f(W, r).toFixed(1);
       }
       ms.forEach((m, i) => {
-        const w = +m.dataset.w, px = x(w), py = y(F.wh(w, r)), right = px > 470;
-        const u = Film.clamp((W - w) / 2.4), k = Film.ease.land(u);   // round 22: milestones stamp on as the line reaches them
+        const w = +m.dataset.w, px = x(w), py = y(F.wh(w, r)), u = Film.clamp((W - w) / 2.4), k = Film.ease.land(u), left = !S.ph && px > S.w * .3, t = $('text', m);
         m.setAttribute('transform', `translate(${px.toFixed(1)} ${py.toFixed(1)}) scale(${Film.lerp(2.6, 1, k).toFixed(3)}) rotate(${((1 - k) * -14).toFixed(1)})`);
         m.style.opacity = Film.clamp(u * 4).toFixed(3);
-        const tx = $('text', m); tx.setAttribute('x', right ? -16 : 0); tx.setAttribute('y', -16); tx.setAttribute('text-anchor', right ? 'end' : 'start');
-        m.classList.toggle('bw-on', W >= w); m.classList.toggle('bw-old', !!ms[i + 1] && W >= +ms[i + 1].dataset.w);
-        m.classList.toggle('bw-just', u > 0 && u < 1);
+        t.setAttribute('x', left ? -20 : S.ph ? 18 : 0); t.setAttribute('y', left ? -14 : S.ph ? 10 : -30); t.setAttribute('text-anchor', left ? 'end' : 'start');
+        m.classList.toggle('bw-old', !!ms[i + 1] && W >= +ms[i + 1].dataset.w);
       });
-      const wk = Math.round(W);
-      iW.value = wk; oR.textContent = iR.value + '%'; oW.textContent = wk;
-      $('.bw-rwh b', cv).textContent = fmt(F.wh(W, r));
-      $('.bw-rkit b', cv).textContent = fmt(F.kit(W));
-      $('.bw-rpdf b', cv).textContent = fmt(F.pdf(W));
+      const wk = Math.round(W); iW.value = wk; oR.textContent = iR.value + '%'; oW.textContent = wk;
     };
-    // the year: a beat at week 0, then the weeks draw on
     const year = { name: 'curve', END: 4.2, REST: 4.2, renderAt: t => draw(52 * Film.seg(t, .3, 4.2, Film.ease.draw)) };
     Film.run(cv, year, { auto: true, threshold: .55 });
+    const again = () => { S = null; if (!year.playing) draw(+iW.value); };
+    addEventListener('resize', again); KS.forEach(k => rc[k].im.addEventListener('load', again));
     iR.addEventListener('input', () => { if (!year.playing) draw(+iW.value); });
     iW.addEventListener('input', () => { Film.stop(year); draw(+iW.value); });
     go.addEventListener('click', () => Film.play(year));
   }
 
-  /* 2b. round 22: Warehouses all the way down. Levels nest by percentages: each sits tilted in the door of the one
-     around it. The camera zooms into the one point that "the next level in" leaves where it is, so after three
-     levels (the paper colours repeat every three) the frame is exactly the first frame again. */
+  /* 2b. round 25: Warehouses all the way down, in cardboard. Each stands, a bit crooked, inside the open doors of the
+     one around it. The camera falls toward the one point the next level leaves where it is, so after one level the
+     frame is exactly the first frame again. Units: the picture is A wide and 1 tall. */
   const dp = $('.bw-deep');
   if (dp) {
-    const cam = $('.bw-cam', dp), K = .3, TH = 12 * Math.PI / 180, DX = .54, DY = .5, LEVELS = 9, CYCLE = 3;
-    const PAPER = ['#fbf14f', '#ff9ec4', '#a6d2ff'];
-    // every level is laid out full size and carries its own zoom (nesting tiny layouts then blowing them up blurs
-    // the lines); level n sits at zoom (K·R)^(n - 3s) about the fixed point, so s = 1 lands exactly on s = 0
-    let h = '';
-    for (let n = 0; n < LEVELS; n++) h += `<div class="bw-lvl" style="--p:${PAPER[n % 3]};z-index:${n}"><p class="bw-hroof">The Warehouse</p><div class="bw-hbody"><ol>${'<li><i></i><i></i><i></i></li>'.repeat(4)}</ol></div><div class="bw-door"></div></div>`;
-    cam.innerHTML = h;
-    const lv = $$('.bw-lvl', cam);
-    $$('.bw-door', cam).forEach(d => { d.style.cssText = `left:${DX * 100}%;top:${DY * 100}%;width:${K * 100}%;height:${K * 100}%;transform:rotate(${TH}rad)`; });
-    const co = Math.cos(TH), si = Math.sin(TH);
-    const A = [DX + K * (.5 - (.5 * co - .5 * si)), DY + K * (.5 - (.5 * si + .5 * co))];
-    const D = [1 - K * co, -K * si], dd = D[0] * D[0] + D[1] * D[1];
-    const f = [(A[0] * D[0] + A[1] * D[1]) / dd, (A[1] * D[0] - A[0] * D[1]) / dd];   // the point that never moves
-    lv.forEach(l => { l.style.transformOrigin = `${(f[0] * 100).toFixed(3)}% ${(f[1] * 100).toFixed(3)}%`; });
-    const fall = { name: 'deep', loop: true, END: 21, REST: 0, renderAt: t => {
-      const s3 = CYCLE * t / 21;
-      lv.forEach((l, n) => {
-        const e = n - s3;
-        if (e < -1 || e > 6) { l.style.visibility = 'hidden'; return; }
-        l.style.visibility = '';
-        l.style.transform = `rotate(${(TH * e).toFixed(5)}rad) scale(${Math.pow(K, e).toFixed(6)})`;
-      });
-    } };
+    const cam = $('.bw-cam', dp), A = +cam.dataset.a, K = .5, TH = -5 * Math.PI / 180, LEVELS = 10, FROM = 2;
+    cam.innerHTML = '<img src="img/big/door.webp" alt="" decoding="async">'.repeat(LEVELS);
+    const lv = $$('img', cam), co = K * Math.cos(TH), si = K * Math.sin(TH), m = [A / 2, .5], c = [A * .5, .76 - K / 2];
+    const q = [c[0] - (co * m[0] - si * m[1]), c[1] - (si * m[0] + co * m[1])], D = 1 - co, dd = D * D + si * si;
+    const f = [(q[0] * D - q[1] * si) / dd, (q[1] * D + q[0] * si) / dd];   // the point that never moves
+    lv.forEach((l, n) => { l.style.transformOrigin = `${(f[0] / A * 100).toFixed(3)}% ${(f[1] * 100).toFixed(3)}%`; l.style.zIndex = n; });
+    const fall = { name: 'deep', loop: true, END: 6, REST: 2.4, renderAt: t => lv.forEach((l, n) => {
+      const e = n - t / 6 - FROM;
+      if (e < -2.6 || e > 6.4) { l.style.visibility = 'hidden'; return; }
+      l.style.visibility = ''; l.style.transform = `rotate(${(TH * e).toFixed(5)}rad) scale(${Math.pow(K, e).toFixed(5)})`;
+    }) };
     Film.run(dp, fall);
   }
 
@@ -232,41 +216,40 @@
     });
   }
 
-  /* 5. connect once: one colour, nine tools. each colour change is a short film */
+  /* 5. connect once. The plug flies in, the wire follows, and nine faces wake up one after another */
   const pl = $('.bw-plug');
   if (pl) {
-    const apps = $$('.bw-apps li', pl), tally = $('.bw-tally', pl), sw = $$('.bw-sw button', pl);
-    const ink = c => c === '#ffb000' ? '#14110f' : '#fff';
-    const POP = .45, NOW = .045, THEN = .38;
-    let from = '#d62818', to = '#d62818', mode = 'now', when = apps.map(() => 0), lastText = '';
-    const say = s => { if (s !== lastText) tally.textContent = lastText = s; };
-    const change = { name: 'plug', END: 1, REST: 1, renderAt: t => {
-      let n = 0;
-      apps.forEach((li, i) => {
-        const u = (t - when[i]) / POP, on = u >= 0, c = on ? to : from;
-        if (on) n++;
-        li.style.setProperty('--bc', c); li.style.setProperty('--bt', ink(c));
-        li.style.scale = on && u < 1 ? Film.lerp(.82, 1, Film.ease.land(u)).toFixed(3) : '';
-      });
-      if (from === to) return;
-      if (mode === 'now') say('One change. Nine tools. Zero uploads.');
-      else say(n < 8 ? `Uploading. ${n} of 9 done.` : '8 uploads later, Canva still has the old one.');
-    } };
-    const plan = () => {   // when each tile changes. then: one upload at a time, and Canva gets forgotten. it always does
-      let j = 0;
-      when = apps.map((_, i) => mode === 'now' ? NOW * i : i === 4 ? Infinity : THEN * ++j);
-      change.END = change.REST = Math.max(...when.filter(isFinite)) + POP;
+    const box = $('.plugg', pl), plug = $('.pg-plug', pl), inn = $('.pg-in', pl), house = $('.pg-house', pl), wire = $('.pg-wire', pl), path = $('path', wire), apps = $$('.pg-set li:not(.pg-in)', pl), tally = $('.bw-tally', pl), sw = $$('.bw-sw button', pl);
+    const ink = c => c === '#ffb000' ? '#14110f' : '#fffdf8', ON = .42, GAP = .085;
+    let S = null, col = '#d62818', was = col, touched = false;
+    const measure = () => {
+      const r = box.getBoundingClientRect(), a = house.getBoundingClientRect(), b = inn.getBoundingClientRect(), pw = plug.offsetWidth, ph = plug.offsetHeight, tall = r.width < r.height * 1.1;
+      S = { a: [a.left - r.left + a.width * .86, a.top - r.top + a.height * .5], hit: [b.left - r.left + b.width / 2 - pw / 2, b.top - r.top + b.height / 2 - ph / 2] };
+      S.off = tall ? [S.hit[0] + r.width * .06, S.hit[1] - ph * 1.35] : [S.hit[0] - pw * .8, S.hit[1] + ph * 1.2]; S.pw = pw; S.ph = ph;
+      wire.setAttribute('viewBox', `0 0 ${r.width} ${r.height}`);
     };
-    plan(); Film.run(pl, change);
-    sw.forEach(b => b.addEventListener('click', () => {
-      sw.forEach(x => x.setAttribute('aria-pressed', x === b));
-      from = to; to = b.dataset.c; plan(); Film.play(change);
-    }));
-    pl.addEventListener('bw:pick', e => {
-      mode = e.detail === 'then' ? 'then' : 'now';
-      from = to; plan(); Film.stop(change); change.renderAt(change.END);
-      say(mode === 'then' ? 'Now pick a colour. Watch the uploads.' : 'Pick a colour. Watch nine tools change.');
-    });
+    const pose = u => {
+      if (!S) measure();
+      const x = Film.lerp(S.off[0], S.hit[0], u), y = Film.lerp(S.off[1], S.hit[1], u), r = Film.lerp(-14, 0, u), ex = x + S.pw * .08, ey = y + S.ph * .5, sag = Film.lerp(.34, .16, u) * S.ph + 40;
+      plug.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${r.toFixed(1)}deg)`;
+      path.setAttribute('d', `M${S.a[0].toFixed(1)} ${S.a[1].toFixed(1)}C${(S.a[0] + 60).toFixed(1)} ${(S.a[1] + sag * 2).toFixed(1)} ${(ex - 70).toFixed(1)} ${(ey + sag).toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`);
+    };
+    const paint = (li, c, u) => { li.style.setProperty('--bc', c); li.style.setProperty('--bt', ink(c)); $('.fc', li).style.scale = u > 0 && u < 1 ? Film.lerp(.7, 1, Film.ease.land(u)).toFixed(3) : ''; };
+    const say = s => { if (tally.textContent !== s) tally.textContent = s; };
+    const plugIn = { name: 'plug', END: ON + GAP * 9 + .4, REST: ON + GAP * 9 + .4, renderAt: t => {
+      pose(Film.ease.push(Film.clamp(t / ON))); const kick = t > ON && t < ON + .12 ? 6 : 0; box.style.translate = kick ? `${kick}px 0` : '';
+      apps.forEach((li, i) => { const u = (t - ON - GAP * i) / .4; li.classList.toggle('on', u >= 0); paint(li, col, u); });
+      say(t < ON + GAP * 8 ? 'Nine tools. None of them have met you.' : 'One plug. Now they all know you.');
+      const on = t >= ON; if ((plug.getAttribute('aria-pressed') === 'true') !== on) { plug.setAttribute('aria-pressed', on); $('b', plug).textContent = on ? 'Pull it out' : 'Plug it in'; }
+    } };
+    const recol = { name: 'colour', END: GAP * 9 + .4, REST: GAP * 9 + .4, renderAt: t => { if (was === col) return; apps.forEach((li, i) => { const u = (t - GAP * i) / .4; paint(li, u >= 0 ? col : was, u); }); say('One change. Nine tools. Zero uploads.'); } };
+    Film.run(pl, plugIn); Film.run(pl, recol);
+    const go = () => { Film.play(plugIn); }, out = () => { Film.stop(plugIn); plugIn.t = 0; plugIn.renderAt(0); };
+    plug.addEventListener('click', () => { touched = true; plug.getAttribute('aria-pressed') === 'true' ? out() : go(); });
+    sw.forEach(b => b.addEventListener('click', () => { touched = true; sw.forEach(x => x.setAttribute('aria-pressed', x === b)); was = col; col = b.dataset.c; if (plug.getAttribute('aria-pressed') !== 'true') { was = col; go(); } else Film.play(recol); }));
+    new IntersectionObserver((es, io) => { if (es.at(-1).isIntersecting) { io.disconnect(); setTimeout(() => { if (!touched && !Film.still) go(); }, 1300); } }, { threshold: .6 }).observe(box);
+    const again = () => { S = null; pose(plug.getAttribute('aria-pressed') === 'true' ? 1 : 0); };
+    addEventListener('resize', again); house.addEventListener('load', again); document.fonts && document.fonts.ready.then(again);
   }
 
   /* 9. receipts flip over */

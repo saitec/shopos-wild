@@ -50,8 +50,8 @@
       if (f === 'idea' && bugs.length < 14 && !at) bugs.slice().sort(() => Math.random() - .5).slice(0, 3).forEach(b => { const c = b.el.cloneNode(); c.classList.add('kid'); box.append(c); add(c, b.x + 30, b.y).s = .1; });
       if (calm.matches) { if (f === 'brief') bugs.forEach((b, i) => { b.x = W * (.5 + (i - (bugs.length - 1) / 2) * Math.min(.1, .86 / bugs.length)); b.y = H * .42; }); if (f === 'meet') bugs.forEach((b, i) => b.r = i % 2 ? 88 : -88); draw(0); }
     };
-    $$('.menu button').forEach(b => b.addEventListener('click', () => feed(b.dataset.f)));
-    box.addEventListener('click', e => { const r = box.getBoundingClientRect(); feed('idea', { x: e.clientX - r.left, y: e.clientY - r.top }); });
+    const dishes = $$('.menu button'), lit = f => dishes.forEach(x => { x.classList.toggle('pale', x.dataset.f !== f); x.setAttribute('aria-pressed', x.dataset.f === f); }); dishes.forEach(b => b.addEventListener('click', () => { lit(b.dataset.f); feed(b.dataset.f); }));
+    box.addEventListener('click', e => { const r = box.getBoundingClientRect(); lit('idea'); feed('idea', { x: e.clientX - r.left, y: e.clientY - r.top }); });
     addEventListener('resize', () => { const w = W, h = H; size(); bugs.forEach(b => { b.x *= W / w || 1; b.y *= H / h || 1; }); draw(0); });
     place(); seen(lab, () => { if (!going && !calm.matches) { going = true; last = performance.now(); requestAnimationFrame(step); } }, () => going = false);
   }

@@ -88,4 +88,6 @@
       location.href = 'mailto:hi@shopos.ai?subject=' + encodeURIComponent('Chapter 6: ' + T) + '&body=' + encodeURIComponent((B ? B + '\n\n' : '') + 'Sent from the ShopOS playbook.');
     });
   }
+  /* day one: five stamps, one at a time */
+  const d1 = document.querySelector('.dayo'); if (d1 && !calm.matches) { d1.classList.add('wait'); new IntersectionObserver((es, io) => { if (es.at(-1).isIntersecting) { d1.classList.remove('wait'); io.disconnect(); } }, { threshold: .1 }).observe(d1.querySelector('.dayo-list')); }
 })();

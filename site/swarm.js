@@ -10,6 +10,7 @@
     rand = 4242 + n; d = Math.min(2, devicePixelRatio || 1); W = sheet.clientWidth; H = c.offsetHeight; c.width = W * d; c.height = H * d;
     const ar = Math.min(1.6, Math.max(.55, img.naturalWidth / img.naturalHeight)), cell = Math.sqrt(W * H / n * ar), cols = Math.max(1, Math.round(W / cell)), rows = Math.ceil(n / cols), cw = W / cols, ch = H / rows; size = Math.min(Math.max(cw, ch) * (n > 900 ? 1.75 : n > 60 ? 1.9 : n > 12 ? 1.15 : .95), H * .62, 460); spr = stamp(size * d, 1); dim = stamp(size * d, .2);
     S = [];
+    if (n <= 5) { const big = W > 900, bx = big ? [W * .05, H * .3, W * .53, H * .58] : [W * .02, H * .2, W * .96, H * .27], r = img.naturalWidth / img.naturalHeight, cw1 = bx[2] / n; size = Math.min(cw1 * 1.12, r > 1 ? bx[3] * r : bx[3]); spr = stamp(size * d, 1); for (let i = 0; i < n; i++) S.push({ x: bx[0] + cw1 * (i + .5), y: bx[1] + bx[3] / 2 + (i % 2 ? 1 : -1) * H * .03, r: (i % 2 ? .08 : -.08), dim: false, odd: false }); return; }
     for (let i = 0; i < n; i++) S.push({ x: (i % cols + .5 + ((i / cols | 0) % 2 ? .25 : -.25) + (rnd() - .5) * .7) * cw, y: ((i / cols | 0) + .5 + (rnd() - .5) * .7) * ch, r: (rnd() - .5) * .4, dim: false, odd: false });
     if (keep) S.forEach((s, i) => { s.dim = i % keep !== 0; });
     S.sort((a, b) => (b.dim - a.dim) || a.y - b.y);
@@ -33,10 +34,10 @@
 /* HomeTown: measure the door */
 (() => {
   const r = document.getElementById('ftR'); if (!r) return; const w = document.getElementById('ftW'), out = document.getElementById('ftOut'), crab = document.querySelector('.ft-crab'), door = document.querySelector('.ft-door'), b = document.getElementById('ftPush'), D = Kit.calm.matches ? 1 : 900; let busy = false, tries = 0;
-  const set = () => { w.textContent = r.value; crab.style.setProperty('--w', r.value / 90); }; r.addEventListener('input', () => { out.textContent = ''; set(); }); set();
+  const set = () => { w.textContent = r.value; crab.style.setProperty('--w', r.value / 90); }; r.addEventListener('input', () => { crab.style.visibility = ''; door.classList.remove('full'); out.textContent = ''; set(); }); set();
   const NO = ['Stuck. There is a cousin behind it.', 'Still stuck. The cousin would like some water.', 'It is the same door. Measure it.'];
-  b.addEventListener('click', async () => { if (busy) return; busy = true; const c = crab.getBoundingClientRect(), o = door.getBoundingClientRect(), fit = +r.value <= 90, gap = o.left - c.right;
-    if (fit) { await crab.animate({ translate: ['0 0', `${o.left - c.left + o.width * .5}px 0`], scale: ['1', '.86'], opacity: [1, 1, 0], offset: [0, .86, 1] }, { duration: D * 1.3, easing: 'ease-in-out' }).finished; out.textContent = 'In it goes. All you had to do was measure.'; }
+  b.addEventListener('click', async () => { if (busy || door.classList.contains('full')) return; busy = true; const c = crab.getBoundingClientRect(), o = door.getBoundingClientRect(), fit = +r.value <= 90, gap = o.left - c.right;
+    if (fit) { await crab.animate({ translate: ['0 0', `${o.left - c.left + o.width * .5}px 0`], scale: ['1', '.86'], opacity: [1, 1, 0], offset: [0, .86, 1] }, { duration: D * 1.3, easing: 'ease-in-out' }).finished; crab.style.visibility = 'hidden'; door.classList.add('full'); out.textContent = 'In it goes. All you had to do was measure.'; }
     else { await crab.animate({ translate: ['0 0', `${gap + 26}px 0`, `${gap}px 0`, `${gap + 22}px 0`, `${gap}px 0`, `${gap + 18}px 0`, '0 0'], rotate: ['0deg', '6deg', '-5deg', '9deg', '-4deg', '5deg', '0deg'], offset: [0, .35, .45, .55, .65, .75, 1] }, { duration: D * 1.6, easing: 'ease-in-out' }).finished; out.textContent = NO[Math.min(tries++, 2)]; } busy = false; });
 })();
 /* Celio: one picture, seven frames */

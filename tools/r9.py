@@ -94,11 +94,19 @@ html=f'''<!DOCTYPE html>
 {poster('d1',F('Dead|Internet','up'),I('deadpc','An old beige computer lying in a small coffin with lilies','pic'),F('Theory.','lo',True),'<p class="say">In 2021, a forum post said the web was mostly bots talking to bots. Everyone laughed. Scrolled lately?</p>'+clip('lowquality','c1','A wall of video thumbnails with the words: enter low quality title here for maximum engagement')+clip('hopescroll','c2','A person at a desk under the word hopescrolling'),'dead')}
 
 <!-- 3. the wall: every ad the same, then every one alive -->
-<section class="sheet pin story" id="story" data-pin style="--len:3.6"><div class="stage">
-  <div class="wall" id="wall" aria-hidden="true"></div>
-  <div class="beat" data-s="-1" data-e=".24"><h2><span>Now every brand</span> <span>has the same tools.</span></h2><p class="chip">Same models. Same prompts. Same ad, forty times.</p></div>
-  <div class="beat" data-s=".24" data-e=".47"><h2 class="big"><span>The middle is where</span> <span>brands go to die.</span></h2></div>
-  <div class="beat lit" data-s=".62" data-e="2"><h2><span>But what if</span> <span>the internet was</span> <span class="huge">alive?</span> <span class="huge late" data-s=".8">And tasty?</span></h2>{I('alivepc','The same computer, alive again, dancing in red clogs','dancer')}</div>
+<section class="sheet pin story" id="story" data-pin style="--len:4.8"><div class="stage">
+  <h2 class="tl bk" data-s="-1" data-e=".27">{F('Now every|brand')}</h2>
+  <p class="tl fr" data-s="-1" data-e=".25">{F('has the|same tools.','',True)}</p>
+  <h2 class="tl bk" data-s=".3" data-e=".475">{F('The middle|is where')}</h2>
+  <p class="tl fr" data-s=".33" data-e=".475">{F('brands|go to die.','',True)}</p>
+  <p class="tl note tag" data-s=".4" data-e=".475">Cause of death: beige.</p>
+  <h2 class="tl bk ask" data-s=".555" data-e=".7">{F('But what if|the internet was')}</h2>
+  <h2 class="tl bk big" data-s=".7" data-e="2">{F('alive?')}</h2>
+  <p class="tl fr tasty" data-s=".82" data-e="2">{F('And tasty?','',True)}</p>
+  <p class="tl note tst-say" data-s=".86" data-e="2" role="status">Go on. Press the lever.</p>
+  <div class="tst"><img class="tst-a" src="img/toast/toaster.webp" width="1400" height="817" alt="A chrome toaster. Its dial goes from bland to weird" loading="lazy"><img class="tst-hot" src="img/toast/hot.webp" width="760" height="61" alt="" loading="lazy">
+    <div class="tst-in"><img class="tst-pal" src="img/alivepc.webp" width="822" height="1200" alt="The dead computer, alive again, dancing in red clogs on top of the toaster" loading="lazy"></div>
+    <img class="tst-f" src="img/toast/front.webp" width="1400" height="714" alt="" loading="lazy"><img class="tst-knob" src="img/toast/knob.webp" width="190" height="190" alt="" loading="lazy"><button class="tst-lever" type="button" aria-label="Press the toaster lever"><img src="img/toast/lever.webp" width="190" height="80" alt="" loading="lazy"></button></div>
 </div></section>
 </div>
 
@@ -108,7 +116,7 @@ html=f'''<!DOCTYPE html>
   <h2 class="m2"><span data-k="spread">It still takes</span> <span class="flip" id="flip">{I('hand-adam','','ha')}<b>good humans</b>{I('hand-god','','hg')}</span> <span data-k="scatter">to make something magical.</span></h2>
   {clip('unicorn','k1')}{clip('star','k2')}{clip('train','k3')}{clip('carpets','k4')}{clip('tv','k5')}
 </div></section>
-<section class="sheet pin some" id="some" data-pin style="--len:3.2"><div class="stage">
+<section class="sheet pin some" id="some" data-pin style="--len:2.6"><div class="stage">
   <h2 class="sr">Someone has to laugh at the joke first. Someone has to say "no, weirder." Someone has to bin the other 399.</h2>
   <div class="s-top" aria-hidden="true">{F('Someone|has to')}</div>
   <div class="ends" aria-hidden="true">{clip('dino','grin')}{I('sig/hotdog','','weird')}<div class="bin" id="bin"></div>
@@ -129,7 +137,7 @@ html=f'''<!DOCTYPE html>
 </div>
 
 <!-- 7. how: the ball, the studios, the brand and its agents -->
-<section class="sheet pin ball" id="rollup" data-pin style="--len:3"><div class="stage">
+<section class="sheet pin ball" id="rollup" data-pin style="--len:2.3"><div class="stage">
   <h2>{F('An AI lab|that','up',boil=True,k='slab')} {F('rolls up|studios.','lo',True,boil=True,k='tumble')}</h2>
   <canvas id="bigball" role="img" aria-label="A rolling ball picking up everything in its way: lamps, cameras, a knight's helmet, a piano accordion, a birthday cake, a whole shop"></canvas>
   {I('gran','A grandmother in a magenta sari and sneakers pushing the ball','gran')}
@@ -142,7 +150,7 @@ html=f'''<!DOCTYPE html>
   {book}
 </div></section>
 
-<section class="sheet pin grow" id="grow" data-pin style="--len:3"><div class="stage">
+<section class="sheet pin grow" id="grow" data-pin style="--len:2.4"><div class="stage">
   <h2>{F('A brand is an','up',k='wave')} {F('RL environment','lo',boil=True,k='sprout')}</h2>
   <p class="crew"><span class="sr">With tens, hundreds, or thousands of agents working on it.</span><span aria-hidden="true">with <b id="crew">tens</b> of agents working on it. They try things, see what sells, and learn.</span><a class="mem" href="memory.html">Brand Memory&trade; keeps what they learn. <u>Next brief never starts from zero.</u></a></p>
   <div class="brand" id="brand">{I('jetpack','A little paper shop with jetpacks, riding a growth curve')}</div>
@@ -167,7 +175,7 @@ html=f'''<!DOCTYPE html>
   <h2>{F('survival of',k='drop')} {F('the tastiest.','',True,True,k='stretch')}</h2>
   {march}
 </div></section>
-<section class="sheet pin show" id="show" data-pin style="--len:6.2" aria-label="Case studies"><div class="stage">
+<section class="sheet pin show" id="show" data-pin style="--len:5" aria-label="Case studies"><div class="stage">
   <ol class="track" id="track">{panels}<li class="panel turn" style="--g:var(--orange)"><article>
       <h3>{F("Who's",k='swing')} {F("next?",boil=True)}</h3>
       <div class="pitch"><p>We work with select brands whose ambition is as crazy as ours. <a href="stories.html">Read all the stories.</a></p><p class="btns"><a class="btn" href="tasting.html">Do this for my brand</a></p></div>
@@ -176,7 +184,7 @@ html=f'''<!DOCTYPE html>
 </div></section>
 
 <!-- 11. cut loose: one sheet of paper, one pair of scissors -->
-<section class="sheet pin cut" id="cut" data-pin style="--len:2.8"><div class="stage">
+<section class="sheet pin cut" id="cut" data-pin style="--len:2.2"><div class="stage">
   <h2 class="sr">Time to cut loose.</h2>
   <div class="film">
     <button class="hole" id="reelBtn" type="button" aria-label="Pause the film"><video id="reel" muted loop playsinline preload="none" poster="img/reel.webp"><source src="img/reel.mp4" type="video/mp4"></video></button>
@@ -225,7 +233,7 @@ html=f'''<!DOCTYPE html>
 <script defer src="ball.js"></script>
 <script defer src="book.js"></script>
 <script defer src="mix.js"></script>
-<script defer src="ascii.js"></script>
+<script defer src="toast.js"></script>
 <script defer src="foot.js"></script>
 <script defer src="app.js"></script>
 {hot}'''

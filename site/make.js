@@ -19,3 +19,12 @@
   const W = ['Week 1. A ripple.', 'Week 2. A bit better.', 'Week 5. Somebody noticed.', 'Week 12. Hold my bag.', 'Week 26. Bigger boat, please.', 'Week 52. Surf\'s up.']; let k = 0;
   btn.addEventListener('click', () => { k = (k + 1) % W.length; say.textContent = W[k]; pic.style.setProperty('--wk', (1 + .085 * k * (k + 1) / 2).toFixed(3)); btn.textContent = k === W.length - 1 ? 'Back to week 1' : 'Next week'; });
 })();
+
+/* Why: a timesheet you can rip in half. The results were underneath the whole time. */
+(() => {
+  const ts = document.getElementById('ts'), btn = document.getElementById('tsBtn'); if (!ts) return; const sh = ts.closest('.sheet');
+  const pts = [], N = 16; for (let i = 0; i <= N; i++) pts.push([50 + (i % 2 ? 3 : -3) + Math.sin(i * 1.7) * 2.5, i / N * 100].map(v => v.toFixed(1) + '%').join(' '));
+  ts.style.setProperty('--ca', `polygon(0 0,${pts.join(',')},0 100%)`); ts.style.setProperty('--cb', `polygon(100% 0,${pts.join(',')},100% 100%)`);
+  const rip = () => { const r = sh.classList.toggle('ripped'); btn.textContent = r ? 'Tape it back' : 'Rip it up'; };
+  btn.addEventListener('click', rip); ts.addEventListener('click', rip);
+})();

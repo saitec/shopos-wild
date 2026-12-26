@@ -12,11 +12,11 @@
   const snip = (d = 7) => { const p = []; [[0, 0, 1, 0], [1, 0, 0, 1], [1, 1, -1, 0], [0, 1, 0, -1]].forEach(([x, y, dx, dy]) => [0, R(.3, .7)].forEach(t => { const k = R(0, d); p.push(dx ? [(x + dx * t) * 100 + (t ? 0 : (x ? -1 : 1) * k), y ? 100 - k : k] : [x ? 100 - k : k, (y + dy * t) * 100 + (t ? 0 : (y ? -1 : 1) * k)]); })); return 'polygon(' + p.map(q => q.map(v => v.toFixed(1) + '%').join(' ')).join(',') + ')'; };
 
   /* ---------- lights: off makes every face go weird ---------- */
-  const WILD = new Set(['pearl-puffer-gloss', 'gogh-bomber', 'mona-hood-puffer', 'nefertiti-trench', 'david-pants', 'venusmilo-maxi-dress', 'rosie', 'sam', 'ducreux', 'nefertiti', 'napalps', 'elephant', 'cheetah', 'duck', 'gran', 'sheep']);
+  const WILD = new Set(['pearl-puffer-gloss', 'gogh-bomber', 'mona-hood-puffer', 'nefertiti-trench', 'david-pants', 'venusmilo-maxi-dress', 'rosie', 'sam', 'ducreux', 'nefertiti', 'elephant', 'cheetah', 'duck', 'gran', 'sheep']);
   const { isDark, lights, near: soon } = Kit;
   const face = n => isDark() && WILD.has(n) && n !== 'sheep' ? 'img/night/' + n + '.webp' : src(n);
   function faces() { $$('img').forEach(i => { const n = (i.getAttribute('src') || '').match(/^img\/(?:night\/)?([\w-]+)\.webp$/)?.[1]; if (n && WILD.has(n) && i.getAttribute('src') !== face(n)) i.src = face(n); }); }
-  Kit.onLights(() => { faces(); paint(); sayHand(); if (tears) tears.reset(); ask(); });
+  Kit.onLights(() => { faces(); sayHand(); if (tears) tears.reset(); ask(); });
 
   /* ---------- keeping (the internet, your brand, good ideas) alive and tasty ---------- */
   const KEEP = ['the internet', 'your brand', 'good ideas'], flicks = $$('.flick'); let kept = 0;
@@ -25,18 +25,9 @@
     flicks.forEach(f => f.animate([{ transform: 'none' }, { transform: 'translateY(-.5em) rotate(-16deg) scaleY(.1)' }], { duration: 130, easing: 'ease-in' }).finished.then(() => { f.textContent = KEEP[kept]; f.animate([{ transform: 'translateY(.5em) rotate(12deg) scaleY(.1)' }, { transform: 'translateY(-.06em) rotate(-3deg) scaleY(1.08)', offset: .6 }, { transform: 'none' }], { duration: 260, easing: 'ease-out' }); }));
   }, 3200);
 
-  /* ---------- the wall: every ad the same, then every one different ---------- */
-  const wall = $('#wall'), LIVE = mix(['samosa', 'ducky', 'croissant', 'disco', 'cassette', 'hotdog', 'bananaphone', 'boot', 'pineapple', 'egg', 'joystick', 'cat', 'flamingo', 'frog', 'raccoon', 'llama', 'crab', 'gnome', 'lobster', 'cone'].map(n => 'odd/' + n).concat(['burger', 'donut', 'melon', 'nigiri', 'pretzel', 'chilli', 'chai', 'cheese', 'lolly', 'cactus', 'teddy', 'trophy', 'kettle', 'lipstick', 'stapler', 'typewriter', 'watch', 'accordion', 'honey'].map(n => 'cast/' + n)));
-  // card colours for the wall: [paper, characters] with the lights on, then off. Quieter than the sections, so the cutouts do the shouting
-  const CARD = [['#dcb544', '#a67f12', '#6b4d10', '#d9a93a'], ['#d2705a', '#9c3d2a', '#702619', '#e0745c'], ['#a3bed6', '#6386a8', '#1d466e', '#79b0e0'], ['#dda3b3', '#ab6379', '#702c4a', '#e08aac'], ['#9fc3a4', '#5f8f69', '#1b5039', '#6fbd92'], ['#b9acd8', '#7c6ba8', '#443270', '#a68fe0'], ['#4a5da8', '#8fa0e0', '#0f1537', '#5a70d6'], ['#d79a5e', '#a2652a', '#6f3a14', '#e09350']];
-  const ascii = new Ascii(wall, calm); let typed = 0;
-  function paint() { ascii.lay($$('.tile:not(.me)', wall).map(el => { const c = CARD[el.dataset.c], n = isDark() ? 2 : 0; el.style.setProperty('--c', c[n]); return { el, ink: c[n + 1] }; })); $('.tile.me', wall).style.setProperty('--c', CARD[0][isDark() ? 2 : 0]); typed = innerWidth; }
-  function buildWall() {
-    const cols = small.matches ? 4 : 8, rows = small.matches ? 7 : 5; if (wall.dataset.n == cols) return; wall.dataset.n = cols; wall.style.setProperty('--cols', cols); let k = 0;
-    const bx = small.matches ? 3 : 6, by = small.matches ? 1 : 0, far = Math.hypot(cols, rows); // the black sheep: the wall wakes up outward from here
-    wall.innerHTML = Array.from({ length: cols * rows }, (_, i) => { const x = i % cols, y = i / cols | 0, me = x === bx && y === by, at = me ? 0 : c01(.21 + Math.hypot(x - bx, y - by) / far * .85 + Math.random() * .06); return `<div class="tile${me ? ' me' : ''}" data-c="${(x * 3 + y * 5) % 8}" style="--i:${at.toFixed(3)}"><div class="same">Elevate your everyday.</div><div class="live">${me ? '' : '<canvas aria-hidden="true"></canvas>'}<img src="${me ? 'img/tile-black.webp' : src(LIVE[k++])}" alt="" loading="lazy"></div></div>`; }).join(''); paint();
-  }
-  buildWall(); addEventListener('resize', () => { if (innerWidth !== typed) paint(); }); small.addEventListener('change', buildWall);
+  /* ---------- sliced bread, then the toaster ---------- */
+  const POOL = mix(['samosa', 'ducky', 'croissant', 'disco', 'cassette', 'hotdog', 'bananaphone', 'pineapple', 'egg', 'joystick', 'cat', 'flamingo', 'frog', 'raccoon', 'llama', 'crab', 'gnome', 'lobster', 'cone'].map(n => 'odd/' + n).concat(['burger', 'melon', 'nigiri', 'pretzel', 'chilli', 'chai', 'cactus', 'teddy', 'kettle', 'lipstick', 'accordion', 'honey'].map(n => 'cast/' + n)));
+  const toast = new Toast($('#story'), { calm, small, pool: POOL, src });
 
   /* ---------- the greats: scattered, then swallowed ---------- */
   const adsBox = $('#ads'), gob = $('#gob'), FRAMES = $$('.gob img'), feast = $('#taste');
@@ -175,16 +166,16 @@
   /* ---------- the scroll engine: pinned scenes get a 0 to 1 progress; posters get --in as they arrive ---------- */
   const tears = calm.matches ? null : new Tears($$('.sheet:not(.hero)'), () => ask()); if (tears) addEventListener('load', () => tears.warm());
   const type = new Type(() => ask());
-  const pins = $$('[data-pin]'), posters = $$('.poster:not(.hero)'), story = $('#story'), wallStage = $('.stage', story), beats = $$('.beat').map(el => ({ el, s: +el.dataset.s, e: +el.dataset.e })), late = $('.late');
+  const pins = $$('[data-pin]'), posters = $$('.poster:not(.hero)'), story = $('#story'), loafStage = $('.stage', story), beats = $$('.tl', story).map(el => ({ el, s: +el.dataset.s, e: +el.dataset.e }));
   let vh = innerHeight; const cut = cutS;
-  function measure() { vh = $('.stage', cutS).offsetHeight || innerHeight; layAds(); }
+  function measure() { vh = $('.stage', cutS).offsetHeight || innerHeight; layAds(); toast.lay(); }
   function tick() {
     queued = false;
     pins.forEach(s => { const r = s.getBoundingClientRect(), span = r.height - vh; s._p = span > 0 ? c01(-r.top / span) : 0; s._raw = r.top > 0 ? -r.top / vh * .1 : s._p; s._on = r.top < vh && r.bottom > 0; });
-    ascii.run(story._on && story._p > .5);
+    toast.run(story._on);
     if (story._on) {
-      const p = story._p, f = p < .5 ? 0 : p < .54 ? .17 : .17 + .83 * c01((p - .54) / .1); wall.style.setProperty('--f', f.toFixed(3)); wallStage.classList.toggle('woke', f > .5);
-      beats.forEach(b => { const on = p >= b.s && p < b.e; b.el.style.visibility = on || Math.abs(p - b.e) < .06 ? 'visible' : 'hidden'; b.el.classList.toggle('on', on && story.getBoundingClientRect().top < vh * .45); b.el.classList.toggle('gone', p >= b.e); }); late.classList.toggle('on', p >= +late.dataset.s);
+      const p = story._p; toast.draw(p); loafStage.classList.toggle('woke', p >= .7);
+      const near = story.getBoundingClientRect().top < vh * .45; beats.forEach(b => { b.el.classList.toggle('on', p >= b.s && p < b.e && near); b.el.classList.toggle('gone', p >= b.e); });
     }
     if (some._on) someone(some._p, some._raw); if (feast._on) eat(feast._raw); if (rollS._on) rollUp(rollS._p); if (grow._on) hire(grow._p); if (show._on) parade(show._p); if (cut._on) slice(cut._p);
     showReel(cut._on && cut._p > .3);

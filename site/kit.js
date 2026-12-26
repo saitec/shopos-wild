@@ -67,7 +67,7 @@ window.Kit = (function () {
   const hits = (r, b) => Math.max(0, Math.min(r.right, b.r) - Math.max(r.left, b.l)) * Math.max(0, Math.min(r.bottom, b.b) - Math.max(r.top, b.t));
   function duck() {
     if (!maker || !paw) return; const s = maker.dataset.s; if (s === 'open' || s === 'loud') { delete maker.dataset.duck; return; }
-    const W = paw.offsetWidth, H = paw.offsetHeight, R = document.documentElement.clientWidth - parseFloat(getComputedStyle(maker).right || 0), up = s === 'up', b = { l: R - W * (up ? 1.1 : 1), r: R, b: innerHeight, t: innerHeight - H * (up ? .74 : .58) - (up ? 34 : 0) }, area = (b.r - b.l) * (b.b - b.t);
+    const W = paw.offsetWidth, H = paw.offsetHeight, R = document.documentElement.clientWidth - parseFloat(getComputedStyle(maker).right || 0), up = s === 'up', b = { l: R - W * (up ? 1.35 : 1), r: R, b: innerHeight, t: innerHeight - H * (up ? .9 : .82) - (up ? 74 : 0) }, area = (b.r - b.l) * (b.b - b.t);
     const top = (x, y) => document.elementsFromPoint(x, y).find(e => !maker.contains(e))?.closest('.sheet');
     let bad = false; for (const e of document.querySelectorAll(WORDS)) {
       if (bad) break; if (maker.contains(e)) continue; const q = e.getBoundingClientRect(); if (!q.width || q.bottom < b.t || q.top > b.b || q.right < b.l || q.left > b.r) continue;
