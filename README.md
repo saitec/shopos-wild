@@ -89,3 +89,5 @@ swiftc -O tools/webkit.swift -o webkit && ./webkit http://localhost:4627/index.h
 ```
 
 The booking form saves bookings inside a Claude artifact. Anywhere else it offers an email instead, until it is given somewhere to send them.
+
+**Guides:** [How to change something](CONTRIBUTING.md) · [notes for agents](AGENTS.md) · [whose work we use](THIRD-PARTY.md)
