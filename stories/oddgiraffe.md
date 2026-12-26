@@ -5,7 +5,7 @@ headline: Nobody needs another notebook, and that is the good news
 card: Odd Giraffe kept its jokes, made its ads just as playful and grew revenue 120%.
 dek: Odd Giraffe makes bold, quirky stationery. The ads had to sell it without putting it in a suit.
 facts: Sells | bold, quirky stationery ;; Studio | Crafeed ;; We made | unboxing videos, flatlays, funny ads
-stats: 120% | growth in revenue
+stats: 120% | Revenue grew
 sources: https://crafeed.com/case-study-odd/
 ---
 ## The tenth notebook

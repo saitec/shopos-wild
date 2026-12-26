@@ -20,7 +20,7 @@ We ran an AI transformation workshop with their team. Most of what we say about 
 ## The trouble with a big beak
 A pelican can hold a great deal in its beak. This is a gift, up to the point at which everything in there starts to smell of fish.
 
-That is the danger for anybody who looks after more than one brand. You begin with a crisp one from here and a dreamy one from there. Two years on, both of them have the same kind of model, on the same kind of wall, saying "effortless". Nobody decided that. It is just that the same six people made it all, on the same Tuesdays, in the same mood.
+That is the danger for anybody who looks after more than one brand. You begin with a crisp one from here and a dreamy one from there. A couple of years on, both of them have the same kind of model, on the same kind of wall, saying "effortless". Nobody decided that. It is just that the same six people made it all, on the same Tuesdays, in the same mood.
 
 AI will do this to you much faster. By nature, it goes for the middle. Give it two brands and a tired brief, and it will hand you back one brand twice.
 
@@ -55,7 +55,7 @@ When you look after a thing for someone else, sooner or later they ask how it is
 
 This is where it pays that AI can keep a diary. If every picture carries a small note that says what it was asked for, which rules it used, and who said yes, then the call with head office changes. You are no longer defending your taste. You can point to the rule. If they dislike the result, you change the rule together, and that is one argument which you will never need to have again.
 
-One person still has to say yes. A machine should never be the last to see something with another company's name on it. We think that is simply good manners.
+A person still has to say yes. A machine should never be the last to see something with another company's name on it. We think that is simply good manners.
 
 ## Steal this: the swapped label test
 If you have more than one brand, or one brand and several markets, try this on a wall.

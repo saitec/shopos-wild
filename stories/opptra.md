@@ -13,7 +13,7 @@ There is a certain look that you get when you offer swimming lessons to a fish.
 
 Opptra calls itself an AI-operated ecommerce distributor. It takes on the whole online side for a brand: the marketplaces, the prices, the adverts, the content, the parcels, and the customers who would like a word about the parcels. Its site says it sells more than thirty brands across Asia, in kitchens, toys, electronics, beauty, fashion and more.
 
-We ran an AI transformation workshop with their team. You may wonder what for. It is a fair question, and the answer is that there are two sorts of work in a company like that. One of them AI took to at once. The other is still being done by a tired person with nine tabs open.
+We ran an AI transformation workshop with their team. You may wonder what for. It is a fair question, and the answer is that there are two sorts of work in a company like that. AI took to the first at once. The other is still being done by a tired person with nine tabs open.
 
 [image: wide | an octopus running a parcel belt while drinking tea]
 
@@ -28,10 +28,10 @@ So companies that run on numbers often have a gap here. The arms are brilliant. 
 
 [pull: The arms are brilliant. The head is a folder called "final_final_2".]
 
-## One product, sixteen front doors
+## A product with sixteen front doors
 Look at what a single saucepan has to go through, when it is sold in lots of places at once.
 
-One marketplace wants it on pure white, filling most of the frame. The next wants a square. Another allows words on the picture and the one after will take your listing down for it. One shows three lines of text, and one shows thirty. There is a language or two to think of, and a festival coming.
+A marketplace wants it on pure white, filling most of the frame. The next wants a square. Another allows words on the picture and the one after will take your listing down for it. Some show three lines of text, and some show thirty. There is a language or two to think of, and a festival coming.
 
 It is the same saucepan. It needs a dozen sets of clothes. Now do that for kitchens, toys, headphones and shampoo, for brands that each have their own idea of what blue is.
 

@@ -5,7 +5,7 @@ headline: How to photograph a black watch without losing it
 card: Watches, perfume and appliances in one look, then 1,730 products redone in two days.
 dek: The CRED store sells things that have no business standing next to each other. We made them look like they had been introduced.
 facts: Sells | watches, perfume, appliances, electronics ;; Where | the CRED store ;; Studio | KTLG ;; We made | product pictures, highlight cards, videos, deal banners
-stats: 1,730 | products redone in two days ;; 124 | batches it took ;; 2,800 | pictures in the run-up to 3 November 2026
+stats: 1,730 | Products redone in two days ;; 124 | Batches it took ;; 2,800 | Pictures in the run-up to 3 November 2026
 sources:
 ---
 ## Grey is a hungry colour
@@ -56,14 +56,14 @@ The notes have to obey the same house rules too. If the orange is lit like a fru
 
 [video: one perfume's note pictures coming up one at a time, ending on the bottle, all on the same pale background with the same shadow]
 
-## 1,730 products, once more with padding
+## Again, but with more padding
 Then the padding was wrong.
 
-Padding is the gap between the product and the edge of the picture. On one picture, a bit too much or too little is nothing. You would never see it. Across a shop, it is the difference between a shelf and a scrum. One bottle looms, the next one shrinks, and your eye bounces along the row like a shopping trolley with a bad wheel.
+Padding is the gap between the product and the edge of the picture. On one picture, a bit too much or too little is nothing. You would never see it. Across a shop, it is the difference between a shelf and a scrum. The first bottle looms, the next one shrinks, and your eye bounces along the row like a shopping trolley with a bad wheel.
 
 It was wrong across a big set. So we redid it: 1,730 products, in 124 batches, in two days.
 
-The batches matter more than the speed. That works out at about fourteen products each, which is a number a person can look at on one screen. Fourteen things side by side, you can see the odd one out in a second. Show somebody all 1,730 and they will see wallpaper.
+The batches matter more than the speed. That works out at about fourteen products each, which is a number a person can look at on one screen. Put fourteen things side by side and you can see the odd one out in a second. Show somebody all 1,730 and they will see wallpaper.
 
 There is a lesson in there which we now hold dear. A rule like "leave some room" will be read in a different way by everyone who reads it. Padding has to be a measurement. Once it is a measurement, a computer can check it, and a mistake can be put right everywhere at once instead of being argued about one bottle at a time.
 

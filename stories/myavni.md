@@ -5,7 +5,7 @@ headline: How to get a second order without begging for it
 card: My Avni explained first and sold second. Retention went up 40%.
 dek: First orders were coming in. The harder job was giving people a reason to return.
 facts: Sells | women's health and wellness ;; Known for | menstrual wellness ;; Studio | Crafeed ;; We made | teaching ads, email flows, remarketing
-stats: 40% | better retention
+stats: 40% | Retention rose
 sources: https://crafeed.com/case-study-myavni/
 ---
 ## The blind date problem
@@ -29,17 +29,17 @@ So the usual loud ad does a strange thing in this category. It can win the click
 ## Teach first, sell second
 Crafeed rebuilt the ads around explaining. The new work started from real pain points, showed how products are used without the fog, and gave My Avni something solid to say about menstrual wellness. The sale was still there. It just had to wait its turn, like everyone else.
 
-The craft of a teaching ad is mostly restraint. One ad, one question. If you answer three, you have made a leaflet, and leaflets live under windscreen wipers.
+The craft of a teaching ad is mostly restraint. Give each ad a single question. If you answer three, you have made a leaflet, and leaflets live under windscreen wipers.
 
 The order matters too. Start with the question in the words a customer would use, which are rarely the words on the box. Then answer it in the first few seconds, before the thumb moves. Then show the product doing the thing you just described. The name comes last, when it has earned the introduction.
 
 What can go wrong is easy to spot once you know it. The ad turns into a lecture. The voice goes all hospital corridor. Or somebody on the team gets shy and swaps the plain word for a soft one, and the only person who needed the answer can no longer tell what you are talking about. Say the word. She already knows it.
 
-One more rule for anything near health: explain, and stop there. If a claim needs a doctor, get a doctor or drop the claim.
+There is a stricter rule for anything near health: explain, and stop there. If a claim needs a doctor, get a doctor or drop the claim.
 
 [video: a finished My Avni teaching ad, sound on, the first question on screen inside two seconds]
 
-## Three people in one inbox
+## Everybody is in the same inbox
 Now the quiet part. Crafeed set up email flows and remarketing that changed with where the customer was: people who had just bought once, people who bought often and spent well, and people who had wandered off.
 
 Most brands have these three standing in one queue, being handed the same newsletter. Picture a polar bear with a hot water bottle, hugging every single guest at the party for exactly the same length of time. The new guest is alarmed. The old friend is bored. The one asleep on the sofa does not notice at all.
@@ -73,7 +73,7 @@ Then write these four:
 - The day it arrives: "Here is how to use it the first time." One picture, three steps, a person's name at the bottom to reply to.
 - About a week later: "The question everybody asks around now." Take it from the big pile. Do not sell anything in this one. It will hurt. Carry on.
 - A little before a refill would make sense: "You may be running low." Work the timing out from how long your product really lasts. If you do not know, ask ten customers.
-- Long silence: "Did something go wrong?" One line, sent as plain text. Read every reply yourself, including the rude ones. The rude ones are the free consultants.
+- Long silence: "Did something go wrong?" Send a line of plain text. Read every reply yourself, including the rude ones. The rude ones are the free consultants.
 
 Now the bit people skip. Set a rule that an order stops the sequence. Few things say "nobody is home" like being asked to come back an hour after you came back.
 

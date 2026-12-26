@@ -20,7 +20,7 @@ HomeTown has been selling furniture, decor and modular kitchens in India since 2
 ## What usually comes up the stairs
 Here is how it tends to go, in general, at companies of every size.
 
-Somebody sees a demonstration. A sentence goes in and a living room comes out, with a lamp and everything. There is a gasp. A tool is bought. Six people get logins. By the end of the month one of them is making pictures of cats, and the others have gone back to the old way, because the living room had a lovely sofa in it that the company does not sell.
+Somebody sees a demonstration. A sentence goes in and a living room comes out, with a lamp and everything. There is a gasp. A tool is bought. Everybody gets a login. By the end of the month one of them is making pictures of cats, and the others have gone back to the old way, because the living room had a lovely sofa in it that the company does not sell.
 
 The tool did nothing wrong. It had never been told what the company sells. It did not know the range, or the names, or which green is the green. It was asked to furnish a house that it had never seen.
 

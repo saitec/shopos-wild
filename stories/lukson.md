@@ -24,7 +24,7 @@ Imagine that you walk into a jeweller, point at a ring, and the man behind the c
 
 Now imagine you ask if it is real, and he says "oh yes, absolutely" and changes the subject. You leave faster.
 
-Between those two is a page that works. The answer has to be short, it has to be near the ring, and it has to be there at the moment of doubt. One sentence by the price: "A real diamond, grown in a lab." One tap for those who want to know more, and a proper explanation behind it for the ones who want to know everything.
+Between those two is a page that works. The answer has to be short, it has to be near the ring, and it has to be there at the moment of doubt. Put a short sentence by the price: "A real diamond, grown in a lab." One tap for those who want to know more, and a proper explanation behind it for the ones who want to know everything.
 
 Most brands with something new to explain get this wrong in the same way. They put the whole lesson on a page called "Our Technology" and are puzzled that no one goes there. People will not leave the ring to go to school.
 
@@ -40,7 +40,7 @@ It suits jewellery well. The pieces look alike in a list, the differences are sm
 ## How big is a small thing?
 With jewellery in general, the most common disappointment is size. The photograph fills the screen. The parcel arrives, and inside it is something for a doll.
 
-Nobody lied. The number was there: 6 mm. But "six millimetres" is homework.
+Nobody lied. The number was there: Say 6 mm. But "six millimetres" is homework.
 
 So put it on an ear. Then put it on a second ear, a different sort, belonging to somebody of a different age. Show a ring on a hand holding a cup, since we all know how big a cup is. Say how it compares to something in the house. A pea. A shirt button. A grain of rice.
 

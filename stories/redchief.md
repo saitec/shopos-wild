@@ -22,7 +22,7 @@ KTLG did agentic CRO work with Red Chief. This page explains what those words me
 ## What the three letters are
 CRO is conversion rate optimisation. It is a dreadful name for a simple idea. People have already come to your shop. More of them should leave with shoes.
 
-Say a hundred people open the page for a brown lace-up. Two buy it. The usual cure is to go and fetch a hundred more people. CRO looks at the ninety-eight who were already standing there, and asks what sent them home.
+Say a hundred people open the page for a brown lace-up. Hardly any of them buy it. The usual cure is to go and fetch a hundred more people. CRO looks at the ninety-eight who were already standing there, and asks what sent them home.
 
 It is slow work when people do it by hand. Somebody picks a page, has a hunch, asks for a new picture, waits, changes the page, waits again, and by then it is monsoon and nobody is looking at suede.
 
@@ -30,7 +30,7 @@ Agentic means the plodding part goes to AI agents. They go through every product
 
 [pull: You can press your thumb into the screen as hard as you like. You will only zoom in.]
 
-## Five questions a boot must answer
+## What a boot must answer
 With a leather shoe, the same worries turn up every time. A good page answers them before anybody has to ask.
 
 Is it real leather? People have been fooled before. A close picture of the grain, with light coming in from the side, does more than the word "genuine" in capitals.
@@ -45,7 +45,7 @@ What will it look like in a year? This is the one leather is best at, and the on
 
 An agent can check a whole shop for those five in the time it takes to lace one boot. It cannot tell you which picture of the grain makes you want to stroke the screen. That is why there is a person.
 
-## One change, then keep your hands still
+## Change something, then keep your hands still
 Here is where most shops go wrong. They get excited, and change the photo, the price tag, the button and the headline on the same afternoon. Sales go up. Lovely. Nobody will ever know why.
 
 So the rule is one thing at a time. Say the change is to put the sole second in the row of pictures, where it used to be sixth. Half the visitors see the old order and half see the new one. Leave it alone until enough people have walked past to mean something. Then keep the winner, write down what it taught you, and try the next thing.

@@ -16,7 +16,7 @@ def job_cosmix():
 def job_vanheusen():
     return _sh('shutr','orange',f'''  <h2>{F('Say his|name properly.',k='swing')}</h2>
   <div class="sh-shop"><p class="sh-sign" id="shSign" aria-live="polite">Your uncle&rsquo;s shop</p><div class="sh-door"><div class="sh-in"><p>Happy Onam<br>from all of us at</p><b id="shName">Your uncle&rsquo;s shop</b></div><i class="sh-roll" aria-hidden="true"></i></div></div>
-  <form class="tell" id="shForm"><label for="shIn">Type a shop you know</label><input id="shIn" maxlength="26" autocomplete="off" placeholder="Raju Garments"><button class="btn" type="submit">Open up</button><p id="shSay" role="status">One day of filming each for Onam, Durga Puja and Diwali. Then a film, a call and a poster for every shop, in its own script.</p></form>''')
+  <form class="tell" id="shForm"><label for="shIn">Type a shop you know</label><input id="shIn" maxlength="26" autocomplete="off" placeholder="Raju Garments"><button class="btn" type="submit">Open up</button><p id="shSay" role="status">A day of filming each for Onam, Durga Puja and Diwali. Then a film, a call and a poster for every shop, in its own script.</p></form>''')
 def job_cred():
     return _sh('relit','green',f'''  <h2>{F('The magpie&rsquo;s|house rules.',k='swing')}</h2>
   <div class="rl-box" id="rlBox" data-n="0" aria-hidden="true"><span class="rl-junk">NEW!</span><span class="rl-junk j2">50% off</span>{I('cast/watch','','rl-w')}</div>
@@ -27,7 +27,7 @@ def job_dressfolk():
   <div class="tell"><p id="sw3Say" role="status">Stop on the border.</p><p class="mk" id="sw3Btns"><button type="button" class="btn" aria-pressed="true">The border</button><button type="button" class="btn pale" aria-pressed="false">The pallu</button><button type="button" class="btn pale" aria-pressed="false">All of it</button></p></div>''')
 def job_holydrip():
     D=[('Make','It looks fine. They all look fine.'),('A machine looks','It does not get bored.'),('A person looks','That sleeve is a bit odd.'),('Photoshop','For anything a new try would only make worse.'),('Look again','Because of last time.'),('The client looks','They know the shoe better than we do.')]
-    return _sh('doors','black',f'''  <h2>{F('Six doors|before the shop.',k='swing')}</h2>
+    return _sh('doors','black',f'''  <h2>{F('So many doors|before the shop.',k='swing')}</h2>
   <ol>{''.join(f'<li><button type="button" aria-expanded="false"><span class="dr-in">{E(b)}</span><span class="dorr"><i>{i+1}</i><b>{E(a)}</b></span></button></li>' for i,(a,b) in enumerate(D))}</ol>''')
 def job_celio():
     return _sh('boss','yellow',f'''  <h2>{F('The boss|wrote in.',k='drop')}</h2>

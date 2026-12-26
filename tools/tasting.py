@@ -22,7 +22,7 @@ page('tasting','Come in for a tasting | ShopOS','A tasting is free: we go throug
   </div>
 </div></section>
 {big('pink','Drop your email.','cast/postbox','A red postbox with big lips, eating an envelope','A person writes back.','<p class="lead">Not a bot. A person with opinions.</p><p>They\'ll have looked at your site first.</p>','',('tumble','slab'))}
-{big('green','We say','cast/hen','A hen in a racing helmet riding a shopping trolley with rockets strapped to it','what\'s bland.','<p class="lead">Kindly. With examples.</p><p>And what we\'d do about it on Monday. You keep the notes either way.</p>','l',('drop','sprout'),'sun')}
-{big('sky','Like us? Then','cast/bulldog','A bulldog electrician plugging a huge yellow plug into an old computer in a party hat','we plug you in.','<p class="lead">One workshop, your team in the room.</p><p>We set up AI systems that know your products, your voice and your numbers. Then it all gets going.</p>','',('slab','stretch'),'ink')}
+{big('green','We say','cast/hen','A hen in a racing helmet riding a shopping trolley with rockets strapped to it','what\'s bland.','<p class="lead">Kindly. With examples.</p><p>And what we\'d do about it. You keep the notes either way.</p>','l',('drop','sprout'),'sun')}
+{big('sky','Like us? Then','cast/bulldog','A bulldog electrician plugging a huge yellow plug into an old computer in a party hat','we plug you in.','<p class="lead">It is a workshop with your team in the room.</p><p>We learn your products, your voice and your numbers. Then we start making the photos, films and ads.</p>','',('slab','stretch'),'ink')}
 {fin('yellow','Hungry?','',[('Book my tasting','#door',' id="again"')],'big/pancakes','A stack of pancakes with one big blue eye','','<p class="or">or write to <a href="mailto:hi@shopos.ai">hi@shopos.ai</a></p>')}
 ''',book=True)

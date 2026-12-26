@@ -8,10 +8,10 @@ facts: Worked with | Point Taken ;; Studio | KTLG ;; We did | pages that sell ;;
 stats:
 sources:
 ---
-## Thirty thousand points and no plan
+## So many points, and no plan
 A porcupine has around thirty thousand quills. If you have ever met one in a meeting you will know the effect. Every single point is sharp, and all you want to do is get away.
 
-A lot of product pages are like that. Free shipping. Hand finished. New. Five star rated. Breathable. Ten per cent off with a code. Made with love. Each one is fair enough, and somebody in the building fought for each one. Together they are a wall of spikes.
+A lot of product pages are like that. Free shipping. Hand finished. New. Highly rated. Breathable. Cheaper with a code. Made with love. Each one is fair enough, and somebody in the building fought for each one. Together they are a wall of spikes.
 
 KTLG did agentic CRO work with Point Taken, and a name like that is hard to waste. So this page is about points: how to choose one, where to stick it, and how to know that it went in.
 
@@ -37,7 +37,7 @@ Then they go through the pages and mark which ones answer the pile that belongs 
 
 That is the whole of agentic CRO. Listening, on a scale that would drive you mad, followed by small honest repairs.
 
-## One quill at a time
+## Take it a quill at a time
 There is an order to it, and the order matters.
 
 First, one page gets one main point. Pick the loudest worry and answer that one properly. The others can wait lower down, like people who came without an appointment.

@@ -1,5 +1,6 @@
 # round 15: the pages that came out of Sid's brand book (V3, Dec 2026).
-# writes site/lab.html, memory.html, build.html and experiments.html
+# writes site/lab.html, warehouse.html (memory.html just points there), build.html, experiments.html and changelog.html, plus CHANGELOG-sid-brandbook.md
+# the changelog is markdown only (CHANGELOG-sid-brandbook.md), sent by email; no page on the site
 exec(open('tools/shell.py').read())
 import html as _h
 E=_h.escape
@@ -46,7 +47,7 @@ def last(g,h1,h2,btns):
 P=lambda a,b='':f'<p class="lead">{a}</p>'+(f'<p>{b}</p>' if b else '')
 # the tiffin: one photo cut across its three seams. y and height in the picture's own pixels (632 x 828)
 TIERS=[(0,257,'Marketing tools','What the studios use every day. The ads, the films, the catalog, the pages.',''),
- (257,117,'Brand Memory&trade;','What every brand teaches us, kept and put to use.','ours'),
+ (257,117,'The Warehouse','What every brand teaches us, kept and put to use.','ours'),
  (374,148,'The lab','People who find what&rsquo;s new, build what&rsquo;s missing and plug in the rest.',''),
  (522,306,'Frontier models','The rockets. We use the best ones anyone makes, swap them when better ones land, and marry none.','')]
 FOOD=[('samosa','Ads, films, samosas. Eaten daily.'),('egg','Never goes off.'),('pineapple','Nobody ordered this. It is very good.'),('../cast/pretzel','Fresh ones every few weeks.')]
@@ -56,23 +57,23 @@ lab+=big('pink','An AI lab.','big/telly','An old television wearing a big brown 
 lab+=f'''<section class="sheet tiffin" style="--g:var(--yellow)" id="stack"><div class="stage">
   <h2>{F('What&rsquo;s in|the tiffin?',k='tumble')}</h2>
   <ol class="tiers">{''.join(tier(n,*t) for n,t in enumerate(TIERS))}</ol>
-  <p class="tell"><b>Four tiers, one lunch.</b> The models get better every month. So does everything stacked on top of them. Lift one.</p>
+  <p class="tell"><b>It is layers all the way up.</b> The models get better every month. So does everything stacked on top of them. Lift one.</p>
 </div></section>
 '''
 lab+=f'''<section class="sheet pp spin" style="--g:var(--green)" id="loop"><div class="stage">
   <h2>{F('The lab makes the|studios better.','up',k='roll')} {F('The studios make|the lab smarter.','lo',True,k='swing')}</h2>
   <div class="wheel" id="wheel" tabindex="0" role="slider" aria-label="Turn the snake. One turn is one round" aria-valuemin="1" aria-valuemax="99" aria-valuenow="1" aria-valuetext="Round 1">{I('big/snake','A snake made of film, paint tubes and measuring tape, biting its own tail','pp-pic','loading="lazy" draggable="false"')}</div>
   <div class="hub" aria-live="polite"><b>Round 1</b><p>Find something new.</p></div>
-  <p class="tell">Go on, give it a spin. One turn, one round.</p>
+  <p class="tell">Go on, give it a spin. Every turn is another round.</p>
 </div></section>
 '''
 lab+=big('orange','Draw the rhino.','big/rhino','D&uuml;rer&rsquo;s armoured rhinoceros from 1515','Skip the safari.',P('D&uuml;rer drew this in 1515. He had never seen a rhino.','That&rsquo;s what AI is good for. The film you couldn&rsquo;t afford, the shoot you couldn&rsquo;t fly to. Big ideas used to die on the budget sheet. Now you can just draw the rhino.')+'<p class="dr"><button type="button" class="btn" id="drBtn">Your turn</button> <span id="drSay" role="status"></span></p>','wide',('drop','stretch'),'','why')
 lab+=big('lilac','Machines make it.','big/redpen','A hand in a checked shirt holding a fat red crayon','People mark it.',P('A machine can make four hundred. A person has to sign one.','We use whatever mix of taste, engineering and models does the job best. Then somebody with a red crayon has a look.'),'pen l',('scatter','slab'),'','people')
 lab+=fin('pink','Hits hard.','Brings flowers.',[('Book a tasting','tasting.html'),('Building a studio?','build.html')],'big/glove','A red boxing glove holding out a tulip')
-page('lab','The lab | ShopOS','How ShopOS accelerates studios: the AI stack, Brand Memory, the loop between lab and studios, and how we will know it works.',lab,'p-lab',js=['lab','rhino','fetch'],
- search='The ShopOS lab page: an AI lab that owns marketing studios, a tiffin that comes apart into four layers from frontier models to marketing tools with Brand Memory as the part ShopOS owns, a snake you spin to see how the lab and the studios make each other better, and why AI makes big ideas affordable.')
+page('lab','The lab | ShopOS','How ShopOS accelerates studios: the AI stack, the Warehouse, the loop between lab and studios, and how we will know it works.',lab,'p-lab',js=['lab','rhino','fetch'],
+ search='The ShopOS lab page: an AI lab that owns marketing studios, a tiffin that comes apart into four layers from frontier models to marketing tools with the Warehouse as the part ShopOS owns, a snake you spin to see how the lab and the studios make each other better, and why AI makes big ideas affordable.')
 
-# ---------- Brand Memory ----------
+# ---------- the Warehouse ----------
 # round 20 (23 Dec 2026). Sai: fix the small CSS bugs, make exponential curves the core picture, show the Warehouse
 # taking in a brand's mess, sorting it, writing skills and routines and plugging into every tool, and cover every idea
 # of a "brand world model" (ref brandworld.littleplains.com) in our own words. site/memworld.js drives the new bits;
@@ -85,7 +86,7 @@ def panes(items,cls=''):
     return ''.join(f'<div class="bw-pane {cls}" data-for="{k}"{"" if i==0 else " hidden"}>{body}</div>' for i,(k,body) in enumerate(items))
 
 mem=opening('lilac','Your brand|keeps notes','now.','odd/cassette','A cassette tape spilling its tape like spaghetti',
- 'Most agencies forget you the day the job ends. Brand Memory&trade; doesn&rsquo;t. It lives in a Warehouse, and every job makes it smarter.')
+ 'Most agencies forget you the day the job ends. The Warehouse doesn&rsquo;t. Every job makes it smarter.')
 
 # 1. the Warehouse story: one cardboard cupboard in wellies, four beats, scrubbed by scroll (memworld.js).
 # Zubbo is a pretend hot sauce. Its ads were made by us for the first version of this site
@@ -120,7 +121,7 @@ mem+=f'''<section class="sheet bw-story" style="--g:var(--green)" id="how" data-
 
 # 1b. the sauce is pretend, these are real: guess which ad did the job (facts: stories/dressfolk, cosmix, myavni)
 GPIC={'dressfolk':('cast/sarees','Folded silk sarees'),'cosmix':('cast/bottle','A clay monkey in a hat, a stranger'),'myavni':('cast/suitcase','An orange suitcase, back again')}
-GUESS=[('dressfolk','dressfolk.webp','Dressfolk','Sarees. Diwali is coming.',('Sell &ldquo;festive&rdquo;.',0),('Sell one night. Karwa Chauth.',1),'3x','back on festive ads. Nobody shops for &ldquo;festive&rdquo;. They shop for Friday.'),
+GUESS=[('dressfolk','dressfolk.webp','Dressfolk','Sarees. Diwali is coming.',('Sell &ldquo;festive&rdquo;.',0),('Sell one night. Karwa Chauth.',1),'3x','Festive ads brought back. Nobody shops for &ldquo;festive&rdquo;. They shop for Friday.'),
  ('cosmix','cosmix.svg','Cosmix','Protein powder, from a stranger.',('Teach something first.',1),('Shout about the discount.',0),'7x','Shopify revenue, within months. The ads taught first and sold second.'),
  ('myavni','my-avni.webp','My Avni','First order done. Now the second.',('A big red SALE sticker.',0),('Answer her question.',1),'40%','better retention. She came with a question. Answer it.')]
 guess=''.join(f'''<li class="gs" style="--i:{i}">{I(GPIC[k][0],GPIC[k][1],"gs-pic")}<img class="gs-logo" src="img/logos/{lg}" alt="{n}" width="{W}" height="{H_}" loading="lazy" decoding="async"><h3>{q}</h3>
@@ -129,7 +130,7 @@ guess=''.join(f'''<li class="gs" style="--i:{i}">{I(GPIC[k][0],GPIC[k][1],"gs-pi
     for W,H_ in [(300,80) if lg.endswith('svg') else Image.open(f'site/img/logos/{lg}').size])
 mem+=f'''<section class="sheet bw-real" style="--g:var(--orange)" id="real"><div class="stage">
   <h2>{H('The sauce is pretend.|These are real.','drop')}</h2>
-  <p class="bw-lead">Three brands we worked with. Which idea did the job?</p>
+  <p class="bw-lead">We worked with these brands. Which idea did the job?</p>
   <ol class="gs-row">{guess}</ol>
   <p class="gs-end" id="gsEnd" role="status">Guess wrong once and you learn it. Write it down and the next person starts there.</p>
 </div></section>
@@ -173,7 +174,7 @@ mem+=f'''<section class="sheet bw-plug" style="--g:var(--pink)" id="plug"><div c
     {I('big/house','The Warehouse, a cardboard cupboard in yellow wellies, with full drawers','pg-house')}
     <ul class="pg-set"><li class="pg-in" aria-hidden="true"><i></i><i></i></li>{faces}</ul>
     <button class="pg-plug" type="button" aria-pressed="false"><i></i><i></i><b>Plug it in</b></button></div>
-  <div class="pg-low"><p class="bw-tally" role="status" aria-live="polite">Nine tools. None of them have met you.</p>
+  <div class="pg-low"><p class="bw-tally" role="status" aria-live="polite">You have all these tools. None of them have met you.</p>
   <div class="bw-sw" role="group" aria-label="Change the brand colour"><span>Now change the brand colour</span>{sw}</div></div>
 </div></section>
 '''
@@ -185,20 +186,20 @@ mem+=f'''<section class="sheet term" style="--g:var(--yellow)" id="talk"><div cl
   <h2>{H('Teach it|something.','swing')}</h2>
   <div class="tbox"><p class="tbar"><span>Dear Warehouse,</span><span>zubbo is a pretend sauce</span></p>
     <div class="tout" role="log" aria-live="polite" tabindex="0"></div>
-    <form class="tin"><label for="tcmd">memory&gt;</label><input id="tcmd" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="type help"></form></div>
+    <form class="tin"><label for="tcmd">warehouse&gt;</label><input id="tcmd" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="type help"></form></div>
   {I('cast/typewriter','A mint green typewriter','tw')}
-  <div class="jar"><h3>On the shelves <b>0</b></h3><ul aria-label="What the Warehouse holds"></ul><p class="aside">One slip, one thing the brand taught us.</p></div>
+  <div class="jar"><h3>On the shelves <b>0</b></h3><ul aria-label="What the Warehouse holds"></ul><p class="aside">Each slip is a thing the brand taught us.</p></div>
   <div class="chips" aria-label="Try a command">{chips}</div>
 </div></section>
 '''
 mem+=big('red','Nobody','big/spoon','An eyeball sitting on a silver spoon','peeks.',P('Your Warehouse. Your keys.','Nothing goes in without your yes. Other brands never see your shelves: studios share methods, never your stuff. Contracts and access controls back that up.'),'wide l',('drop','stretch'),'','yours')
 mem+=fin('pink','So what should your','brand never forget?',[('Book a tasting','tasting.html'),('How the lab works','lab.html')],'big/pug','A pug in a mustard jumper, trying to remember something')
-page('memory','Brand Memory | ShopOS','Brand Memory lives in the Warehouse: everything your brand knows, sorted, put to work in every tool, and smarter every week.',mem,'p-memory',js=['film','memlab','memworld','guess'],
- search='Brand Memory by ShopOS, kept in the Warehouse: a scroll story where a pretend hot sauce tips its mess into a cardboard cupboard in yellow wellies (calls, chats, PDFs, photos, numbers, reviews), the Warehouse sorts it onto four shelves (rules, context, receipts, tests), writes skills and routines, plugs into every tool (Shopify, Meta, Google, Figma, Canva, Claude, ChatGPT, WhatsApp, email) and takes every job back in; an exponential curve you can play with against a brand kit and a brand book PDF; a Warehouse inside a Warehouse; connect once instead of uploading to nine tools; a terminal to teach it; and the rules that keep each brand&rsquo;s Warehouse its own.')
+page('warehouse','The Warehouse | ShopOS','The Warehouse: everything your brand knows, sorted, put to work in every tool, and smarter every week.',mem,'p-memory',js=['film','memlab','memworld','guess'],
+ search='The Warehouse by ShopOS: a scroll story where a pretend hot sauce tips its mess into a cardboard cupboard in yellow wellies (calls, chats, PDFs, photos, numbers, reviews), the Warehouse sorts it onto four shelves (rules, context, receipts, tests), writes skills and routines, plugs into every tool (Shopify, Meta, Google, Figma, Canva, Claude, ChatGPT, WhatsApp, email) and takes every job back in; an exponential curve you can play with against a brand kit and a brand book PDF; a Warehouse inside a Warehouse; connect once instead of uploading to nine tools; a terminal to teach it; and the rules that keep each brand&rsquo;s Warehouse its own.')
 
 # ---------- build with us: for founders ----------
 # round 19: the playbook. Build with us is a book you open and turn (site/press.js), after stripe.press
-CH=[('ch1','One brain.|Lots of studios.'),('ch2','You keep the keys.'),('ch3','We take the|brakes off.'),('ch4','Who we look for.'),('ch5','Hi to handshake.'),('ch6','Chapter 6 is yours.')]
+CH=[('ch1','Same brain.|Lots of studios.'),('ch2','You keep the keys.'),('ch3','We take the|brakes off.'),('ch4','Who we look for.'),('ch5','Hi to handshake.'),('ch6','Chapter 6 is yours.')]
 def PG(n,body,cls='',ch=''):
     body=body.replace('loading="lazy"','decoding="async"')
     return f'<article class="pb-pg {cls}"{f' id="{ch}"' if ch else ''} aria-label="Page {n}">{body}<i class="no">{n if n else ""}</i></article>'
@@ -213,7 +214,7 @@ pages=[
  PG(4,f'<p class="cn">Chapter 1</p>{G("One","brain.")}{I("cast/lamp","A Tiffany lamp, one light through many coloured panes","art pop")}','pb-pic sky','ch1'),
  PG(5,f'{G("Lots","of","studios.")}<p class="slip">The brains are shared. The businesses stay yours. You run it. We make it faster.</p>{I("cast/shopfront","A little shop with its own front door","art pop mid")}','plain'),
  PG(6,f'<p class="cn">Chapter 2</p>{G("You","keep:")}{G("your P&amp;L.","your clients.","your name.","your taste.",c="list")}{I("cast/throne","A carved wooden throne","art pop corner")}','pb-pic pink','ch2'),
- PG(7,f'{G("We","bring:")}{G("the lab.","the memory.","the people.","new work.",c="list")}{I("cast/lampstand","A film studio light on a stand","art pop corner")}','plain'),
+ PG(7,f'{G("We","bring:")}{G("the lab.","the Warehouse.","the people.","new work.",c="list")}{I("cast/lampstand","A film studio light on a stand","art pop corner")}','plain'),
  PG(8,f'<p class="cn">Chapter 3</p>{G("Brakes","off.")}{I("odd/llama","A llama in ski goggles","art pop")}','pb-pic green','ch3'),
  PG(9,f'<p class="cn">We don&rsquo;t teach AI. We ask one thing:</p>{G("What","could you","become","with us?")}{I("big/gothic","The stern farming couple from American Gothic, holding a pitchfork","art pop",x="loading=\"lazy\"")}','pb-pic yellow'),
  PG(10,f'<p class="cn">Chapter 4. Who we look for</p>{G("A real","business.","Already","on AI.","Room","to run.",c="list tight")}{I("cast/horse","A horse, ready to go","art pop corner")}','plain','ch4'),
@@ -233,19 +234,19 @@ bw=f'''<section class="sheet press-sheet" style="--g:var(--black)" id="top" aria
     <span class="when-shut"><button type="button" data-do="open">Open the book</button><button type="button" data-do="details" aria-expanded="false" aria-controls="det">Details</button></span>
     <span class="when-open"><button type="button" data-do="prev" aria-label="Previous pages">&larr;</button><b class="pb-at" aria-live="polite">1 of 8</b><button type="button" data-do="next" aria-label="Next pages">&rarr;</button><button type="button" data-do="close">Close</button></span>
   </div>
-  <dl class="det" id="det" hidden><div><dt>Format</dt><dd>A partnership</dd></div><div><dt>Pages</dt><dd>Unfinished</dd></div><div><dt>Price</dt><dd>You keep your P&amp;L</dd></div><div><dt>Ships</dt><dd>Two weeks after hello</dd></div></dl>
+  <dl class="det" id="det" hidden><div><dt>Format</dt><dd>A partnership</dd></div><div><dt>Pages</dt><dd>Unfinished</dd></div><div><dt>Price</dt><dd>You keep your P&amp;L</dd></div><div><dt>Ships</dt><dd>About when it is ready</dd></div></dl>
 </div></section>
 '''
 DAY=[('The name on your door','Nope','no'),('Who your clients ring','Nope','no'),('Who keeps your P&amp;L','Nope','no'),('Who does the boring bits','Robots','yes'),('How fast it goes out','Yup','yes')]
 bw+=f'''<section class="sheet dayo" style="--g:var(--yellow)" id="dayone"><div class="stage">
-  <h2>{F('Day one.','',k='slab')} {F('What changes?','',True,True,'stretch')}</h2>
+  <h2>{F('Day one.','',k='slab').replace('data-k','data-now data-k')} {F('What changes?','',True,True,'stretch').replace('data-k','data-now data-k')}</h2>
   <ul class="dayo-list">{''.join(f'<li class="{c}" style="--i:{i}"><span>{t}</span><b>{a}</b></li>' for i,(t,a,c) in enumerate(DAY))}</ul>
   {I('big/lobster','A lobster answering a red telephone','dayo-pic','loading="lazy"')}
 </div></section>
 '''
 bw+=last('lilac','Got a chapter','in you?',[('hi@shopos.ai','mailto:hi@shopos.ai?subject=I%27ve%20got%20a%20chapter'),('Why we do this','theory.html')])
 page('build','Build with us | ShopOS','For founders of creative and marketing studios: open the ShopOS playbook, keep your business, your P&L and your name, and write the next chapter with us.',bw,'p-build',js=['press'],
- search='Build with us, the ShopOS page for studio founders, made as a book you open and turn: The Playbook, for studios that already build. Chapters: one brain, lots of studios (shared intelligence, your business stays yours); you keep the keys (P&L, clients, name, team, how you sell) and what ShopOS brings (the lab, Brand Memory, people, other studios, introductions); we take the brakes off (studios already on AI); who we look for (a real business, already on AI, room to run, a reason to fit, owners who run it); hi to handshake (say hi, get to know each other, a term sheet within two weeks, plug in the lab, grow); and chapter six, which the founder writes and sends to ShopOS.')
+ search='Build with us, the ShopOS page for studio founders, made as a book you open and turn: The Playbook, for studios that already build. Chapters: one brain, lots of studios (shared intelligence, your business stays yours); you keep the keys (P&L, clients, name, team, how you sell) and what ShopOS brings (the lab, the Warehouse, people, other studios, introductions); we take the brakes off (studios already on AI); who we look for (a real business, already on AI, room to run, a reason to fit, owners who run it); hi to handshake (say hi, get to know each other, a term sheet within two weeks, plug in the lab, grow); and chapter six, which the founder writes and sends to ShopOS.')
 
 # ---------- experiments ----------
 # round 20: Sai: "a lab shelf of the coolest experiments", one screen, no scroll, everything clicks through to GitHub.
@@ -261,7 +262,7 @@ MAIL='mailto:hi@shopos.ai?subject=An%20experiment%20for%20the%20shelf'
 ones=''.join(f'''<article class="lx-one{' here' if n==0 else ''}{' dim' if g=='black' else ''}" data-it="{p.split('/')[1]}" style="--g:var(--{g})">
   <div class="lx-txt"><h2>{F(t,'',k='slab')}</h2><p>{d}</p><p class="lx-go">{f'<a class="btn" href="{u}" target="_blank" rel="noopener">Play with it &#8599;</a>' if u else ''}<a class="btn{' pale' if u else ''}" href="https://github.com/{r}" target="_blank" rel="noopener">See the code &#8599;</a></p></div>
   <a class="lx-big" href="https://github.com/{r}" target="_blank" rel="noopener" aria-label="{E(t.replace('|',' '))}: open the code on GitHub">{I(p,alt,'',x='fetchpriority="high"' if n==0 else 'decoding="async"')}</a></article>''' for n,(t,d,r,u,p,alt,g) in enumerate(LAB))
-ones+=f'''<article class="lx-one" data-it="free" style="--g:var(--red)"><div class="lx-txt"><h2>{F('Room for|one more.','',k='slab')}</h2><p>Got an experiment? Bring it. We have snacks.</p><p class="lx-go"><a class="btn" href="{MAIL}">Say hi &#8599;</a></p></div><a class="lx-big lx-q" href="{MAIL}" aria-label="Email us an experiment"><b>?</b></a></article>'''
+ones+=f'''<article class="lx-one" data-it="free" style="--g:var(--red)"><div class="lx-txt"><h2>{F('There is|room for yours.','',k='slab')}</h2><p>Got an experiment? Bring it. We have snacks.</p><p class="lx-go"><a class="btn" href="{MAIL}">Say hi &#8599;</a></p></div><a class="lx-big lx-q" href="{MAIL}" aria-label="Email us an experiment"><b>?</b></a></article>'''
 rack=''.join(f'<li><a href="https://github.com/{r}" target="_blank" rel="noopener"{" class=lit" if n==0 else ""}>{I(p,"","",x="decoding=\"async\"")}<span>{t.replace("|"," ")}</span></a></li>' for n,(t,d,r,u,p,alt,g) in enumerate(LAB))+f'<li><a href="{MAIL}"><b>?</b><span>Yours</span></a></li>'
 ex=f'''<section class="sheet lx" style="--g:var(--black)" id="top" data-it="disco"><div class="stage">
   <h1 class="lx-sign">The lab shelf.<small>Do touch. Everything opens its code.</small></h1>
@@ -271,5 +272,8 @@ ex=f'''<section class="sheet lx" style="--g:var(--black)" id="top" data-it="disc
 </div></section>'''
 page('experiments','Experiments | ShopOS','The ShopOS lab shelf: our favourite experiments, each one a click away from its code.',ex,'p-experiments p-shelf',js=['shelf'],
  search='The ShopOS lab shelf: experiments you can open on GitHub. Presence (a ShopOS mark that breathes, in shaders), the AI Roll-up Simulation game, Living Storefronts, Content Factory, Gibbon (a Mac app that recuts long videos), the Sloosh January drop, and the code for this website, plus a free spot for your own experiment.')
+
+# the old address still works
+open('site/memory.html','w').write('<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><title>The Warehouse | ShopOS</title><meta http-equiv="refresh" content="0;url=warehouse.html"><link rel="canonical" href="warehouse.html"><script>location.replace("warehouse.html"+location.hash)</script></head><body><a href="warehouse.html">The Warehouse has moved here.</a></body></html>\n')
 
 # (the private changelog for Sid is kept out of this public copy)

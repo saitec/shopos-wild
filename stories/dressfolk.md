@@ -5,7 +5,7 @@ headline: Diwali will not wait for your saree ad
 card: Dressfolk sold sarees around the festivals people dress for, and festive ads returned 3x.
 dek: A festival is the best sales day of the year and the least forgiving. Here is how to turn up on time.
 facts: Sells | premium sarees ;; Studio | Crafeed ;; We made | festive ads on Meta and Google, lookbooks, reels
-stats: 3x | return on festive ad spend
+stats: 3x | Festive ads returned
 sources: https://crafeed.com/case-study-dressfolk/
 ---
 ## The day after
@@ -40,7 +40,7 @@ The limit helps as well, provided that it is true. A small collection for one fe
 ## Let the cloth do the talking
 The ads themselves came in three shapes. Carousels that worked like a lookbook, one swipe at a time. Reels that walked you through a saree. And real people wearing them in festive settings. All of it leaned on the same few things: how it is made, the tradition behind it and how you would wear it for the occasion.
 
-There is a reason for each shape. A saree is several metres of cloth that has to be folded, wrapped and trusted. One flat photo of it is like describing a song by its length. A carousel lets you look at the border, then the pallu, then the whole thing on a person. A walkthrough shows how it falls when somebody moves. And a real person at a real gathering answers the question no studio shot ever will, which is whether you can sit on the floor in it.
+There is a reason for each shape. A saree is several metres of cloth that has to be folded, wrapped and trusted. A flat photo of it is like describing a song by its length. A carousel lets you look at the border, then the pallu, then the whole thing on a person. A walkthrough shows how it falls when somebody moves. And a real person at a real gathering answers the question no studio shot ever will, which is whether you can sit on the floor in it.
 
 What goes wrong here is lamps. Everyone puts lamps in the picture. By the third week the whole feed is one long lamp shop, and your saree is somewhere at the back of it. Start from the cloth. If you could swap in a box of sweets and the ad would still work, it is an ad for sweets.
 
@@ -50,10 +50,10 @@ What goes wrong here is lamps. Everyone puts lamps in the picture. By the third 
 Most festive plans begin with today and hope. Begin with the last day a parcel can arrive, and walk backwards. The gaps below are ours, for a brand that ships across a country, so change them to fit your own.
 
 - **The finish line.** Find the last date you can promise delivery. Leave two days for the courier to have a cry.
-- **Two weeks before it.** Ask for the sale. Name the festival, show the saree, print the last order date in large letters.
-- **Four weeks before it.** Show the collection. Lookbooks and walkthroughs, no hurry in the voice yet.
-- **Eight weeks before it.** Say hello. Teach people about the cloth and the makers while views are easier to come by.
-- **Ten weeks before it.** Have the pictures finished. Yes, this means shooting lamps in the heat. Bring a fan.
+- **When it is two weeks away.** Ask for the sale. Name the festival, show the saree, print the last order date in large letters.
+- **When it is four weeks away.** Show the collection. Lookbooks and walkthroughs, no hurry in the voice yet.
+- **When it is eight weeks away.** Say hello. Teach people about the cloth and the makers while views are easier to come by.
+- **When it is ten weeks away.** Have the pictures finished. Yes, this means shooting lamps in the heat. Bring a fan.
 - **After the finish line.** Switch the festive ads off that night. Put a reminder on somebody's phone, and pick somebody who answers it.
 
 Do a separate line for each festival. Karwa Chauth falls a little before Diwali, so the two plans overlap, and one of them will be shouting while the other is still clearing its throat. Drawn on one sheet, you can see it coming.

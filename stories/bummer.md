@@ -33,7 +33,7 @@ Will it stay where I put it? Legs that ride up are the great unspoken sorrow of 
 
 What does it feel like? "Premium modal blend" feels like a form. "Softer than your oldest T-shirt" feels like something. If the claim is true, say it the second way and keep the first way for the label.
 
-Does it show? Under white trousers, at an office party. One picture answers it.
+Does it show? Under white trousers, at an office party. A picture answers it.
 
 What happens when I wash it forty times? If you know, say so. If you do not know, go and wash one forty times. It will take a while, and you will be the only brand that can answer.
 
@@ -48,8 +48,8 @@ So the tone has a shape. Loud at the top of the page, where you are deciding if 
 
 Deciding what is funny stays with a human being. We have seen what happens otherwise.
 
-## Two of everything
-Matching pairs are a lovely idea and a small nightmare. One shopper has to choose two sizes, for two bodies, one of whom does not know this is happening.
+## Everything twice, please
+Matching pairs are a lovely idea and a small nightmare. A shopper has to choose two sizes, for two bodies, one of whom does not know this is happening.
 
 Think about what that does to a page. There are two size charts. There is a question about returns if only one of them fits. There is the matter of whether both prints are in stock in both sizes, and nothing is sadder than learning at the last tap that love is available in medium only.
 

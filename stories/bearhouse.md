@@ -5,7 +5,7 @@ headline: The bear started selling bags, and it got busy
 card: A menswear brand launched three new kinds of product in about a month. The bear did very little of it.
 dek: The Bear House makes menswear, and then it made bags, innerwear, sliders and denim. We kept the pictures and films coming while the bear changed outfits.
 facts: Sells | menswear ;; Based in | India ;; Studio | Herd Unherd and KTLG ;; We made | catalog, marketing, launch films, short clips
-stats: 3 | launches in about a month
+stats: 3 | Launches in about a month
 sources: https://thebearhouse.com
 ---
 ## A shirt will forgive you
@@ -13,22 +13,22 @@ A shirt will forgive almost anything. Crease it, turn it, put it on a man leanin
 
 Innerwear is worse, for reasons you can work out. Sliders are two slabs that want to look like bathroom tiles. Denim is all texture, and if you lose the texture you have sold somebody blue trousers.
 
-So when a menswear brand adds new things, the pictures you know how to make stop being much help. That is where The Bear House was. It is an Indian menswear brand, and it moved into bags, then innerwear, then sliders and denim, one after another. Three launches in about a month.
+So when a menswear brand adds new things, the pictures you know how to make stop being much help. That is where The Bear House was. It is an Indian menswear brand, and it moved into bags, then innerwear, then sliders and denim, one after another. That was all in about a month.
 
 We did the catalog, the marketing and the video while that was going on.
 
 [image: wide | one of the bags, one pair of sliders and a folded pair of jeans on the same set, in the same light, as if waiting for a bus]
 
 ## The danger of a second hobby
-Think of a large brown bear who is known for his shirts. One day he turns up with luggage. You would like some sort of explanation, or at least the same bear.
+Think of a large brown bear who is known for his shirts. Then he turns up with luggage. You would like some sort of explanation, or at least the same bear.
 
 That is the thing that goes wrong when any brand moves into something new. The new products get their own shoot, their own mood and their own slightly different typeface, because everyone is excited. A month later the shop has four accents. Regular customers do not complain. They simply fail to connect the bag with the shirt they already like, and the new thing has to start from nothing.
 
 The cure is to decide what stays put before you decide what is new. In general we would hold on to the light, the way people stand, how close the camera gets, and the sort of joke the brand tells. Then the bag is allowed to be a bag.
 
-[pull: One day he turns up with luggage.]
+[pull: Then he turns up with luggage.]
 
-## One impossible thing each
+## Only break reality once
 A catalog tells you what a thing is. It does not tell you why you'd want to spend an evening with it. That is what the films were for, and there was a fair spread of them.
 
 There was a store launch video. There were short clips called "Bear Flex". There was a rugby film, and a shoe film. For Black Friday there were clips in which a black hole opens up in a warehouse, which is roughly how that weekend feels from the inside.
@@ -63,7 +63,7 @@ The films were made tall and then cropped to 3:4. It sounds like a detail for th
 Say your tall frame is 9:16. Cut it to 3:4 at full width, and a quarter of the height is gone. If somebody has put the shoes at the very bottom and a title at the very top, one of them is leaving. So you compose for the smaller frame inside the bigger one, and let the extra height hold things you can afford to lose. Sky is good. Floor is excellent.
 
 ## Steal this: the new-thing kit
-If your brand is about to sell something it has never sold before, do these before you book, brief or generate anything. One afternoon should cover it.
+If your brand is about to sell something it has never sold before, do these before you book, brief or generate anything. An afternoon should cover it.
 
 - Write down four things that stay the same, and make them checkable. "Light from the left" works. "Premium feel" does not.
 - Hold the new product and list what a buyer would worry about. For a bag, that might be what fits in it, how the strap sits, and whether the zip looks solid. Each worry becomes one picture.

@@ -5,7 +5,7 @@ headline: The most expensive way to sell loungewear is to look cheap
 card: NeceSera doubled its revenue, paid less for each order and kept its good looks.
 dek: Every order was costing NeceSera more to win. The brand had to grow without turning into a discount bin.
 facts: Sells | premium loungewear ;; Studio | Crafeed ;; We made | editorial ads, founder videos, customer videos
-stats: 2x | revenue within a few months
+stats: 2x | Revenue grew
 sources: https://crafeed.com/case-study-necesera/
 ---
 ## Cheap ads cost a fortune
@@ -37,7 +37,7 @@ And barely used ideas are the best sort, because they are already paid for. Most
 
 [image: pair | A contact sheet of NeceSera's past ads with the most repeated idea ringed in red | The same wall after the refresh, with the unused ideas pinned up and labelled]
 
-## Three voices, one pair of trousers
+## Who should sell the trousers?
 Next came the ads, and lots of them, tested often. Crafeed ran three kinds.
 
 The editorial ones were crisp, like a page from a magazine you would keep. The founder videos had the person who started the thing talking about the thing. And the customer videos had people who had paid for it, in their own homes, with their own laundry in the back of the shot.
@@ -58,7 +58,7 @@ Then set the rules before you see a single result:
 - **Fixed things.** Pick four that never change, for example the light, the lettering, the way you write a price, and one word you refuse to use. Ours would be "comfy-licious".
 - **Loose things.** The opening second, the person, the reason and the length can all go wild.
 - **The eyebrow.** Cover the logo and show the ad to somebody who knows the brand. If an eyebrow goes up, fix it or bin it.
-- **Two scores.** Write down the cost per order, and beside it how many orders came at full price. An ad that wins the first and loses the second is burning chairs.
+- **Keep two scores.** Write down the cost per order, and beside it how many orders came at full price. An ad that wins the first and loses the second is burning chairs.
 - **A date to stop.** Decide on day one when you will judge it. Otherwise your favourite ad will live for ever.
 
 Start with one row if nine is too many. The founder row is the cheapest, since founders are easy to find and hard to stop.

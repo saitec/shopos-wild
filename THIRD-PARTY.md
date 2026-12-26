@@ -5,6 +5,9 @@
 | What | Whose | Terms |
 |---|---|---|
 | Museum objects | [Cleveland Museum of Art](https://www.clevelandart.org/open-access), open collection | CC0 |
+| The pigeons in Option B | [Wikimedia Commons](https://commons.wikimedia.org), breed portraits | CC0 |
+| Rodin's Walking Man and Panini's Ancient Rome, in Option B | Wikimedia Commons | CC0 |
+| Gérôme's Pollice Verso, Arcimboldo's Librarian, the listening horns, the moon from Méliès' A Trip to the Moon and Muybridge's flying pigeons, in Option B | Wikimedia Commons | Public domain |
 | Newsreader | Google Fonts | SIL Open Font License 1.1 |
 | The unfolding film in `site/crease/` | [fold-duo](https://github.com/Ayush21082/fold-duo) by Ayush Singh | MIT |
 | Spotting a phone that folds | [DuoKit](https://github.com/arjunkshah12345-hash/duokit) | MIT |

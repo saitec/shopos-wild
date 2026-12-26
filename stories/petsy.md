@@ -8,14 +8,14 @@ facts: Sells | pet supplements, grooming products and treats ;; Studio | Crafeed
 stats:
 sources: https://crafeed.com/case-study-petsy-new/ ;; https://www.petsy.online/
 ---
-## Two hours with a puppy
+## An evening with a puppy
 Say you have had a puppy for two hours. It has eaten part of a phone charger and all of your confidence. You are on the kitchen floor, typing questions with one thumb. An ad appears. It says: "Everything your pet needs!"
 
-You keep scrolling. Everything is far too much. One calm voice that knows what a puppy is would do nicely.
+You keep scrolling. Everything is far too much. A calm voice that knows what a puppy is would do nicely.
 
 Now say that two streets away there is a man with a twelve-year-old pug. He has bought the same treats every month for years. He gets the same ad. All he wants is the treats, before the pug finds out that there are no treats.
 
-One ad, two people, no use to either of them. This is what broad targeting looks like from the sofa. It is also how pet brands end up spending a lot of money to be politely ignored.
+The ad is no use to either of them. This is what broad targeting looks like from the sofa. It is also how pet brands end up spending a lot of money to be politely ignored.
 
 [image: wide | A corgi in a cape on a skateboard, rolling past a crowd of very different pets who are all looking the other way]
 
@@ -28,7 +28,7 @@ You can call a name instead. Fewer heads turn. The right one comes running with 
 
 So Crafeed moved Petsy's paid ads away from broad targeting, and towards smaller groups of people who already had a good reason to care.
 
-## Three kinds of pet parent
+## The kinds of pet parent
 There were three groups worth naming, and each one wants something different.
 
 First-time pet parents are frightened and full of love. In general they need to be told what to do first, and what can wait. They will remember who was kind to them that week. Sell them less than you could.
@@ -48,7 +48,7 @@ There is a good reason to lead with best sellers. A shop with a thousand product
 
 The words matter just as much. "Advanced grooming formula" is a phrase that has never met a dog. Say what changes in the house. The sofa smells like a sofa. The brush comes out of the drawer and nobody leaves the room.
 
-One warning for anybody selling supplements, for pets or for people. Say what it is and how to use it, and stay well inside what you can back up. Pet parents will forgive a bad pun. They will never forgive a false promise about somebody with four legs.
+A warning for anybody selling supplements, for pets or for people. Say what it is and how to use it, and stay well inside what you can back up. Pet parents will forgive a bad pun. They will never forgive a false promise about somebody with four legs.
 
 ## Real life has fur on it
 The pictures and films leaned on real pet-parent moments. Funny ones, and some that get you in the throat.
@@ -70,7 +70,7 @@ Take one product and one sheet of paper. Draw a box for every kind of customer w
 
 Try the last one now. Say a pouch holds sixty chews and the dog has two a day. That is thirty days. A reminder on day twenty-four is helpful. On day five it is strange. On day forty the customer has already bought from somebody else, and the dog has moved on emotionally.
 
-Two things can go wrong. If you slice the groups too thin, each one is so small that you learn nothing from it, so begin with three. And if you forget to take recent buyers out of the "come and meet us" ads, you will pay to introduce yourself to your best friends.
+This can go wrong. If you slice the groups too thin, each one is so small that you learn nothing from it, so begin with three. And if you forget to take recent buyers out of the "come and meet us" ads, you will pay to introduce yourself to your best friends.
 
 ## The bag runs out, on schedule
 Timing was part of the work for Petsy too. Crafeed built reminders around two clues: what people had been looking at, and when their supplies were likely to run low.

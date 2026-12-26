@@ -2,11 +2,11 @@
 exec(open('tools/shell.py').read())
 P=lambda a,b='':f'<p class="lead">{a}</p>'+(f'<p>{b}</p>' if b else '')
 TS='<div class="ts-in"><h3>Timesheet</h3><ol><li><i>9.00</i><span>Opened laptop</span><b>0.5</b></li><li><i>9.30</i><span>Meeting about the meeting</span><b>1.0</b></li><li><i>10.30</i><span>Made logo bigger</span><b>2.0</b></li><li><i>12.30</i><span>Lunch (thinking)</span><b>1.0</b></li><li><i>1.30</i><span>Made logo smaller</span><b>2.0</b></li><li><i>3.30</i><span>FINAL_v7</span><b>1.5</b></li><li><i>5.00</i><span>FINAL_v7_final</span><b>3.0</b></li></ol><p><span>Total</span><b>11.0 hours</b></p></div>'
-WON=[('7x','Shopify revenue at Cosmix','cosmix'),('3x','back on festive ads for Dressfolk','dressfolk'),('40%','better retention at My Avni','myavni')]
+WON=[('7x','Cosmix grew Shopify revenue','cosmix'),('3x','Dressfolk festive ads returned','dressfolk'),('40%','My Avni retention rose','myavni')]
 HOURS=f'''<section class="sheet ts-sheet" style="--g:var(--yellow)" id="part-8"><div class="stage">
   <h2>{F('Hours|are a|silly|unit.',k='swing')}</h2>
   <p class="tell"><b>Nobody ever framed a timesheet.</b> So we count sales, revenue and traffic instead. Rip it.</p>
-  <ul class="ts-won">{''.join(f'<li><a href="case-{k}.html"><b>{n}</b><span>{t}</span></a></li>' for n,t,k in WON)}</ul>
+  <ul class="ts-won">{''.join(f'<li><a href="case-{k}.html"><span>{t}</span><b>{n}</b></a></li>' for n,t,k in WON)}</ul>
   <div class="ts" id="ts"><div class="ts-h ts-a">{TS}</div><div class="ts-h ts-b" aria-hidden="true">{TS}</div></div>
   <button type="button" class="btn" id="tsBtn">Rip it up</button>
 </div></section>

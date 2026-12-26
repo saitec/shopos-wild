@@ -11,14 +11,14 @@ sources: https://eustress.life/
 ## A long word for a good feeling
 There is a stress that keeps you up at four in the morning thinking about an email. Then there is the other one. It turns up before a race, or a first date, or a blank page you rather want to fill. Your hands go cold and you feel completely awake.
 
-The second one has a name, and the name is eustress. Eustress Life took it for a clothing brand. They make tees, hoodies, joggers and shorts, and they say that stress in its right form is the spark that sharpens your focus and helps you grow. One of their shirts is called the Unbothered Tee.
+The second one has a name, and the name is eustress. Eustress Life took it for a clothing brand. They make tees, hoodies, joggers and shorts, and they say that stress in its right form is the spark that sharpens your focus and helps you grow. A shirt of theirs is called the Unbothered Tee.
 
 We ran an AI transformation workshop with their team. It is a good match, as we can think of no subject that produces so much of the first stress, and so little of the second, as AI at work.
 
 [image: wide | a capybara in a hoodie at a desk while ducks panic]
 
 ## The ducks
-You know the ducks. They are in every office. One has read that whole departments will be gone by spring. One has bought eleven subscriptions. One has made a slide with a rocket on it. They are all flapping, and there is paper everywhere.
+You know the ducks. They are in every office. Somebody has read that whole departments will be gone by spring. Somebody else has bought eleven subscriptions. Somebody has made a slide with a rocket on it. They are all flapping, and there is paper everywhere.
 
 It is easy to laugh, but the ducks have a point. A new tool comes out every week. Each one is said to change everything. If you tried them all, you would have no time left to make a single hoodie.
 
@@ -42,7 +42,7 @@ Ask for a picture of someone in joggers and it will hand you lightning, sweat, a
 
 Quiet has to be taught. In general there are three ways to do it, and they work best together.
 
-Show it. Twenty pictures that feel right are worth more than any description of the feeling. Pick them slowly and argue about them. The argument is where you find out what the brand is.
+Show it. A wall of pictures that feel right are worth more than any description of the feeling. Pick them slowly and argue about them. The argument is where you find out what the brand is.
 
 Forbid things. A list of words that you would never use is oddly powerful. "Beast", "crush", "grind", "unleash". Put them on a list, and the writing gets better by lunch.
 

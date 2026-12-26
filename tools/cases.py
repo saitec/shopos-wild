@@ -2,7 +2,7 @@
 # PUBLIC=1 leaves out what may not go public yet: stories in HOLD (none now), and empty picture frames
 import os,re,html as X
 # round 24: every story says goodbye in its own way
-END={'cosmix': 'Still|hungry?', 'derby': 'Ride|on.', 'myavni': 'Another|hug?', 'oddgiraffe': 'Reading|ahead?', 'necesera': 'Five more|minutes.', 'vanheusen': 'The ants|march on.', 'dressfolk': 'Next|oasis.', 'holydrip': 'Got a|spare goat?', 'shein': 'More|legs.', 'cred': 'Ooh.|Shiny.', 'bearhouse': 'Bear|with us.', 'redchief': 'Charge|on.', 'hometown': 'Next|room.', 'bummer': 'Monkey|see more.', 'opptra': 'Seven arms|free.', 'lukson': 'Dig|deeper.', 'eustress': 'Breathe.|Carry on.', 'shoemart': 'Another|pair?', 'petsy': "Who's a|good read?", 'confluxe': 'Next on|the belt.', 'celio': 'Waddle|on.', 'pointtaken': 'One last|point.'}
+END={'cosmix': 'Still|hungry?', 'derby': 'Ride|on.', 'myavni': 'Another|hug?', 'oddgiraffe': 'Reading|ahead?', 'necesera': 'Just five|more minutes.', 'vanheusen': 'The ants|march on.', 'dressfolk': 'Next|oasis.', 'holydrip': 'Got a|spare goat?', 'shein': 'More|legs.', 'cred': 'Ooh.|Shiny.', 'bearhouse': 'Bear|with us.', 'redchief': 'Charge|on.', 'hometown': 'Next|room.', 'bummer': 'Monkey|see more.', 'opptra': 'Plenty of|arms free.', 'lukson': 'Dig|deeper.', 'eustress': 'Breathe.|Carry on.', 'shoemart': 'Another|pair?', 'petsy': "Who's a|good read?", 'confluxe': 'Next on|the belt.', 'celio': 'Waddle|on.', 'pointtaken': 'A last|point.'}
 exec(open('tools/shell.py').read())
 PUBLIC=os.environ.get('PUBLIC')=='1';HOLD={'popclub'}
 # id: creature, its alt, paper colour, side it stands on, logo file, tags
@@ -33,17 +33,17 @@ ORDER=[k for k in 'cosmix derby myavni oddgiraffe necesera vanheusen dressfolk h
 ILL='Made up by us, on Sloosh. The rest of the page is true.'
 # pictures we have. slot number -> files, caption. The rest stay as empty frames that say what belongs there
 M={'cosmix':{1:(['pea-kitchen'],ILL)},'dressfolk':{1:(['camel-calendar'],ILL)},'necesera':{1:(['sloth-button'],ILL)},'oddgiraffe':{1:(['giraffe-desk'],ILL)},'petsy':{1:(['corgi-crowd'],ILL)},
-'cred':{1:(['watch-split'],'The same watch on grey, then on peach. An example, made on Sloosh.')},'bearhouse':{1:(['bear-bus'],ILL)},'holydrip':{1:(['sneaker-flip'],'One of these stars is upside down. That is the whole problem. An example, made on Sloosh.')},
+'cred':{1:(['watch-split'],'The same watch on grey, then on peach. An example, made on Sloosh.')},'bearhouse':{1:(['bear-bus'],ILL)},'holydrip':{1:(['sneaker-flip'],'A star here is upside down. That is the whole problem. An example, made on Sloosh.')},
 'popclub':{1:(['roo-market'],ILL)},
-'derby':{1:(['derby-1','derby-2','derby-3','derby-4'],'One Derby T-shirt, four pictures, no photographer waiting for the sun.'),2:(['derby-film'],'Two men, one old car, a race track. Derby\'s own film.')},
+'derby':{1:(['derby-1','derby-2','derby-3','derby-4'],'The same Derby T-shirt, in four pictures, with no photographer waiting for the sun.'),2:(['derby-film'],'An old car, a race track and two men. Derby\'s own film.')},
 'celio':{1:(['celio-paris'],'Celio at the Eiffel Tower. Everybody else is in a hurry.'),3:(['celio-window'],'A shop window that performs.')},
 'shein':{1:(['shein-in','shein-out'],'In: trousers on a mannequin. Out: trousers with a life.')},
 **{k:{1:(['scene-'+k],ILL)} for k in 'redchief bummer shoemart lukson pointtaken hometown eustress confluxe opptra'.split()},
 'vanheusen':{2:(['vh-cover'],'Watch the film on YouTube: This Onam, Bring an Upgrade Home.')}}
 # extra pictures, after section n
 EX={'cosmix':{2:(['../story-cosmix'],'Cosmix plant protein, in person.'),4:(['cosmix-mango'],'The mango one. A limited edition, and it says so on the bag.'),5:(['cosmix-cacao'],'The cacao one. Read the label, everybody else does.')},'dressfolk':{5:(['../story-dressfolk'],'A Dressfolk saree, sitting well.')},'necesera':{5:(['../story-necesera'],'NeceSera, dressed for nothing in particular.')},'oddgiraffe':{5:(['../story-oddgiraffe'],'An Odd Giraffe wallet among the flowers.')},'petsy':{6:(['../story-petsy'],'Petsy, waiting for a train.')},'myavni':{1:(['polar-parcel'],ILL),5:(['../story-myavni'],'My Avni cotton pads.')},
-'derby':{4:(['derby-5','derby-6','derby-7'],'Catalog pictures. Same brand, three moods.'),5:(['horse-chair'],ILL)},'celio':{4:(['celio-1','celio-2','celio-3'],'Three places, one wardrobe.'),1:(['penguin-rack'],ILL)},
-'shein':{4:(['shein-1','shein-2','shein-3'],'Three finished pictures from three different products.'),2:(['centipede-pile'],ILL)},'vanheusen':{4:(['ants-march'],ILL)}}
+'derby':{4:(['derby-5','derby-6','derby-7'],'Catalog pictures. Same brand, three moods.'),5:(['horse-chair'],ILL)},'celio':{4:(['celio-1','celio-2','celio-3'],'The same wardrobe in three places.'),1:(['penguin-rack'],ILL)},
+'shein':{4:(['shein-1','shein-2','shein-3'],'Finished pictures from three different products.'),2:(['centipede-pile'],ILL)},'vanheusen':{4:(['ants-march'],ILL)}}
 GONE=set() # pictures already shown bigger, higher up the page
 def fields(t):
     h,b=open(t).read().split('\n---\n',1);d=dict(re.match(r'(\w+): ?(.*)',l).groups() for l in h.split('\n') if l.strip());return d,b
@@ -97,24 +97,24 @@ exec(open('tools/short.py').read())
 exec(open('tools/jobs.py').read())
 SB={s[0]:s for s in STUDIOS};ALL={k:fields(f'stories/{k}.md') for k in ORDER}
 def card(sid,i=0,big=False):
-    d=ALL[sid][0];c,alt,g,side=Z[sid][:4];st=pairs(d['stats']);top=st[1 if sid=='holydrip' else 0] if st else 0;num=f'<b class="n" style="--w:{w(top[0]):.2f}">{E(top[0])}</b><span class="nl">{E(top[1])}</span>' if st else ''
+    d=ALL[sid][0];c,alt,g,side=Z[sid][:4];st=pairs(d['stats']);top=st[1 if sid=='holydrip' else 0] if st else 0;num=f'<span class="nl">{E(top[1])}</span><b class="n" style="--w:{w(top[0]):.2f}">{E(top[0])}</b>' if st else ''
     return f'<li class="cd{" big" if big else ""}{" blue" if g=="cobalt" else ""}{" hasn" if st else ""}" data-t="{Z[sid][5]}{" num" if st else ""}" style="--g:var(--{g})"><a href="case-{sid}.html">{I("cast/"+c,"")}{num}<h3>{E(d["headline"])}</h3><p>{E(d["card"])}</p><div class="lg">{brand(sid,d["brand"])}</div></a></li>'
-NONUM=dict(redchief='No number yet. Here is a buffalo in good boots.',hometown='No number. A crab with a sofa, though.',bummer='No number yet. The baboon is working on it.',opptra='No number. Eight arms, all busy.',lukson='No number yet. The mole is still looking.',eustress='No number. Everybody was very relaxed about it.',shoemart='No number yet. The other shoe has to drop.',petsy='No number. The corgi says it went well.',confluxe='No number yet. The pelican has its mouth full.',celio='No number. We looked. The penguin looked too.',pointtaken='No number yet. It is on a sticky note somewhere.',popclub='No number yet. It may be in the pouch.')
+NONUM=dict(redchief='No number yet. Here is a buffalo in good boots.',hometown='No number. A crab with a sofa, though.',bummer='No number yet. The baboon is working on it.',opptra='No number. The arms are all busy.',lukson='No number yet. The mole is still looking.',eustress='No number. Everybody was very relaxed about it.',shoemart='No number yet. The other shoe has to drop.',petsy='No number. The corgi says it went well.',confluxe='No number yet. The pelican has its mouth full.',celio='No number. We looked. The penguin looked too.',pointtaken='No number yet. It is on a sticky note somewhere.',popclub='No number yet. It may be in the pouch.')
 # HolyDrip: be the quality check for a minute (site/spot.js)
 WALL='''<section class="sheet spot" style="--g:var(--orange)" id="spot"><div class="stage">
   <h2>{0}</h2>
   <p class="tell" id="spotSay" role="status">Find the shoe with the upside-down star. Go.</p>
-  <div class="spot-wall" id="spotWall" role="group" aria-label="A wall of the same sneaker. One has its star upside down"></div>
-</div></section>'''.format(F("One of these|is wrong.",k='drop'))
+  <div class="spot-wall" id="spotWall" role="group" aria-label="A wall of the same sneaker. There is a star upside down"></div>
+</div></section>'''.format(F("Somebody has made|a mistake.",k='drop'))
 # one moment of its own per story. The crowds are drawn to scale from the published numbers (site/swarm.js)
-SW=dict(vanheusen=('Ten thousand ants.|One shop each.','Three days of shooting, then every one of these got its own ad with its own name in it.',[('Three shoot days',3),('What came out',10000)],0,'pink'),
- cred=('1,730 magpies.|One is wrong.','Show somebody all of them and they see wallpaper. Show them fourteen and they see the odd one.',[('All 1,730',1730),('One batch',14)],'odd','red'),
+SW=dict(vanheusen=('All these ants|carry a shop.','After a few days of shooting, every shop here got its own ad with its own name in it.',[('Shoot days',3),('What came out',10000)],0,'pink'),
+ cred=('A magpie here|is wrong.','Show somebody all of them and they see wallpaper. Show them fourteen and they see the odd one.',[('All 1,730',1730),('A batch',14)],'odd','red'),
  shein=('Every centipede|is a try.','The bright ones got used. It took about 17 tries to get one good picture. Now it takes about two.',[('A year ago',1700,17),('Today',1700,2)],'kept','lilac'),
- dressfolk=('One camel in.|Three camels back.','Every camel is a rupee. That is sales, before you pay for the cloth and the postage.',[('Into the ads',150),('Back in sales',450)],0,'orange'),
- cosmix=('Plant one.|Pick seven.','Every pea pod is the same slice of Shopify sales. Seven times as many, within months.',[('Before',120),('Months later',840)],0,'green'),
+ dressfolk=('Put a camel in.|Get a herd back.','Every camel is a rupee. That is sales, before you pay for the cloth and the postage.',[('Into the ads',150),('Back in sales',450)],0,'orange'),
+ cosmix=('Plant a little.|Pick a lot.','Every pea pod is the same slice of Shopify sales. There were seven times as many within months.',[('Before',120),('Months later',840)],0,'green'),
  necesera=('Twice the sloths.|Same hurry.','Every sloth is the same slice of revenue. It took a few months. They would not be rushed.',[('Before',200),('A few months on',400)],0,'lilac'),
  oddgiraffe=('More giraffes|than before.','A hundred before, two hundred and twenty after. Every giraffe is the same slice of revenue.',[('Before',100),('After',220)],0,'yellow'),
- derby=('Same money in.|More horses out.','Every horse is a rupee the ads brought back. 114% more of them, for the same spend.',[('Before',100),('After',214)],0,'sky'),
+ derby=('Same money in.|More horses out.','Every horse is a rupee the ads brought back. They brought back 114% more, for the same spend.',[('Before',100),('After',214)],0,'sky'),
  myavni=('These bears|came back.','For every hundred who used to come back, a hundred and forty do now. That is what 40% looks like in bears.',[('Before',100),('After',140)],0,'pink'))
 def moment(sid):
     if sid in SW:
@@ -129,7 +129,7 @@ def moment(sid):
   <div class="tell"><p>The door is 90 cm wide. Pick a sofa, then push.</p><label><span>Sofa, <output id="ftW">210</output> cm</span><input id="ftR" type="range" min="60" max="240" step="10" value="210"></label><p class="mk"><button type="button" class="btn" id="ftPush">Push</button></p><p id="ftOut" role="status"></p></div>
 </div></section>'''
     if sid=='celio': return f'''<section class="sheet jobs7" style="--g:var(--pink)" id="crowd"><div class="stage">
-  <h2>{F('One|shirt.|Seven|jobs.',k='drop')}</h2>
+  <h2>{F('Give this|shirt|more|jobs.',k='drop')}</h2>
   <div class="j7" data-j="0"><div class="j7-f">{pic('celio-1','A man in a Celio shirt').replace('loading="lazy"','decoding="async"')}<span class="j7-t"></span></div></div>
   <div class="tell"><p>It is the same picture every time. Give it a job.</p><p class="mk" id="j7">{''.join(f'<button type="button" class="btn" aria-pressed="{"true" if i==0 else "false"}">{t}</button>' for i,t in enumerate(['Website','Marketplace','Social','Poster','Shop window','Email','Diwali card']))}</p><p id="j7Say" role="status"></p></div>
 </div></section>'''
@@ -138,10 +138,10 @@ COOK='<li class="cook" aria-hidden="false"><b>Still cooking.</b><p>No numbers on
 words=lambda b:len(re.sub(r'\[.*?\]','',b).split())
 for i,sid in enumerate(ORDER):
     d,b=ALL[sid];c,alt,g,side=Z[sid][:4];art,heads=body(sid,b);st=pairs(d['stats']);S=[SB[x.strip()] for x in d['studio'].split(',')]
-    nums='<ul class="nums">'+''.join(f'<li><b data-tick>{E(a)}</b><span>{E(t)}</span></li>' for a,t in st)+'</ul>' if st else f'<p class="nonum">{NONUM.get(sid,"No number for this one. The story owns up to why.")}</p>'
+    nums='<ul class="nums">'+''.join(f'<li><span>{E(t)}</span><b data-tick>{E(a)}</b></li>' for a,t in st)+'</ul>' if st else f'<p class="nonum">{NONUM.get(sid,"No number for this one. The story owns up to why.")}</p>'
     facts='<dl>'+''.join(f'<div><dt>{E(a)}</dt><dd>{E(t)}</dd></div>' for a,t in pairs(d['facts']))+'</dl>'
     power=''.join(f'<{("a href="+chr(34)+s[3]+chr(34)) if s[3] else "div"} class="pw">{I(s[1],s[2])}<span>{s[5]}</span></{"a" if s[3] else "div"}>' for s in S)
-    keep=f'<p class="keep"><b>{E(st[0][0])}</b> {E(st[0][1])}</p>' if st else ''
+    keep=f'<p class="keep">{E(st[0][1])} <b>{E(st[0][0])}</b></p>' if st else ''
     if 'class="steal"' in art: a,z=art.split('class="steal"',1);art=a+'class="steal"'+z.replace('Be honest.</p>','Be honest.</p><button class="btn take" type="button">Take the list</button>',1)
     m=re.search(r'<!--band-->(.*?)<!--/band-->',art,re.S);steal=m.group(1) if m else '';art=art.replace(m.group(0),'') if m else art;rest=[(k,h) for k,h in enumerate(heads) if not h.lower().startswith('steal')]
     others=[ORDER[(i+k)%len(ORDER)] for k in (1,4,7)]
@@ -151,7 +151,7 @@ for i,sid in enumerate(ORDER):
   {I("cast/"+c,alt,"star "+c,'fetchpriority="high"')}
 </div></section>
 <section class="sheet st-num"><div class="stage">{nums}{facts}</div></section>
-{scene(sid)}{WALL if sid=="holydrip" else ""}{moment(sid)}{job(sid)}{"" if sid=="dressfolk" else outw(sid)}<section class="sheet stealing" style="--g:var(--yellow)" id="steal"><div class="stage prose">{steal[:steal.rindex("</div>")] if steal.rstrip().endswith("</div>") else steal}<p class="folded"><button class="btn" type="button" id="more" aria-expanded="false" aria-controls="read">Read all of it</button><span>The long version. {words(b):,} words, about {round(words(b)/240)} minutes. Bring tea.</span></p>{"</div>" if steal.rstrip().endswith("</div>") else ""}</div></section>
+{scene(sid)}{WALL if sid=="holydrip" else ""}{moment(sid)}{job(sid)}{"" if sid=="dressfolk" else outw(sid)}<section class="sheet stealing" style="--g:var(--yellow)" id="steal"><div class="stage prose">{steal[:steal.rindex("</div>")] if steal.rstrip().endswith("</div>") else steal}<p class="folded"><button class="btn" type="button" id="more" aria-expanded="false" aria-controls="read">Read all of it</button><span>The long version takes about {round(words(b)/240)} minutes. Bring tea.</span></p>{"</div>" if steal.rstrip().endswith("</div>") else ""}</div></section>
 <section class="sheet long" id="read" hidden="until-found"><div class="stage">
   <aside class="rail"><nav aria-label="In this story"><ol>{''.join(f'<li><a href="#s{k+1}">{E(h)}</a></li>' for k,h in rest)}</ol></nav>{keep}<div class="power"><p>Powered by</p>{power}</div></aside>
   <article class="prose"><details class="toc"><summary>In this story</summary><ol>{''.join(f'<li><a href="#s{k+1}">{E(h)}</a></li>' for k,h in rest)}</ol></details>
@@ -172,7 +172,8 @@ page('stories','Customer stories | ShopOS','What happened to the brands that let
   <p class="lead">Short, true, and told by whoever stayed latest.</p>
   <div class="troupe" aria-hidden="true">{''.join(I("cast/"+Z[k][0],'','t'+str(n)) for n,k in enumerate(['derby','celio','bearhouse','shein','cred']) if k in Z)}</div>
 </div></section>
+{real('party','green','The party was','one sofa.','Van Heusen wanted a mansion, a crowd and fireworks. The sofa is real. So is the jump.','720/434','Slide between the green screen shoot and the finished Van Heusen film')}
 <section class="sheet st-list"><div class="stage">
   <div class="sift" role="group" aria-label="Show stories about"><button type="button" aria-pressed="true" data-f="">Everything</button><button type="button" aria-pressed="false" data-f="num">Has a number</button><button type="button" aria-pressed="false" data-f="ads">Ads that sell</button><button type="button" aria-pressed="false" data-f="catalog">Catalogs</button><button type="button" aria-pressed="false" data-f="film">Films</button><button type="button" aria-pressed="false" data-f="cro">Pages that sell</button><button type="button" aria-pressed="false" data-f="workshop">Workshops</button></div>
   <ul class="cards" id="cards">{''.join(card(k,n,n in(0,5,10,11,16,21))+(COOK if n==10 else '') for n,k in enumerate(feat))}{yours}</ul>
-</div></section>''','stories')
+</div></section>''','stories',js=['real'])

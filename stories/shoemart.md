@@ -1,7 +1,7 @@
 id: shoemart
 brand: Shoemart
 studio: ktlg
-headline: One family, ten feet, and somebody needs the loo
+headline: The whole family needs shoes, and somebody needs the loo
 card: Better shop pages for a family shoe shop, where every visitor is really five visitors.
 dek: Shoemart opened in Dubai in 1990 and sells shoes to whole families. KTLG worked on pages that have to suit the toddler and the grandfather.
 facts: Sells | shoes for the whole family ;; Began in | Dubai, 1990 ;; Studio | KTLG ;; We did | pages that sell
@@ -39,7 +39,7 @@ That is what the agents are for. Give each kind of shoe a list of what its page 
 
 Then they draft. A missing line, a better order for the pictures, a first photo that shows the strap. A person looks through the drafts with a cup of tea and throws out the odd ones. What is left goes in front of shoppers, a bit at a time, and the shoppers vote with their thumbs.
 
-## Two ways to read a page
+## How people read a page
 In the Gulf there is one more thing to get right. Shoppers read English, or Arabic, or both in the same minute.
 
 Arabic runs from right to left, and so does the eye. The whole page turns round, and the picture that was politely looking towards the words is now staring out of the window. A shoe that pointed at the "add to basket" button is walking away from it.
@@ -72,6 +72,6 @@ Card three is the cruel one. Repeating yourself should be the easiest thing in a
 ## The empty podium
 There is no big figure on this page, as we have no result for Shoemart that we can publish. We would sooner say so than polish a guess.
 
-What there is instead is a way of looking. One visitor may be five people. Find out which one is holding the phone, answer their worry first, and change one thing at a time.
+What there is instead is a way of looking. A visitor may be a whole family. Find out which one is holding the phone, answer their worry first, and change one thing at a time.
 
 The ostrich has now been in the shop for two hours. She is going to take both.

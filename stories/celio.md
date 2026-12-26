@@ -1,7 +1,7 @@
 id: celio
 brand: Celio
 studio: ktlg
-headline: One French shirt, seven jobs, and no numbers to show you
+headline: How a French shirt got so many jobs
 card: How Celio got catalog, films, posters and personal greetings from one place.
 dek: Celio is French by birth and busy in India. Its pictures had to manage both.
 facts: Sells | men's fashion ;; Works in | India and Europe ;; Studio | KTLG ;; We made | catalog, social, posters, 3D films, greetings
@@ -33,7 +33,7 @@ We put it in one line. The same product picture goes in at the start, the same r
 
 [image: pair | the plain product picture of a white printed T-shirt that went in | the same T-shirt on a running model, one of the finished pictures that came out]
 
-## Seven jobs, one wardrobe
+## A shirt with too many jobs
 Every place you sell asks a different thing of a picture. That is the whole craft, and it is where most brands go wrong: they make one lovely image and post it everywhere, like a man wearing his wedding suit to the gym.
 
 The website wanted calm. The lighting and framing had to match from product to product, so that a shopper compares shirts and never notices the photography.

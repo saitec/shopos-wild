@@ -1,15 +1,15 @@
 id: shein
 brand: SHEIN
 studio: ktlg
-headline: Seventeen tries for one good picture. Now it takes two
+headline: A good picture used to take 17 tries. Now it takes about two
 card: SHEIN's catalog runs past 5,000 products a month, with new products live twice as fast.
 dek: Every product gets five pictures of its own. The hard part was throwing fewer away.
 facts: Sells | fast fashion ;; Category | catalog pictures ;; Studio | KTLG ;; We made | five pictures per product, 5,000+ products a month
-stats: 5,000+ | products a month ;; 88% | fewer tries per usable picture ;; 50% | less time to go live
+stats: 5,000+ | Products a month ;; 88% | Tries for a usable picture fell by ;; 50% | Time to go live fell by
 sources: https://shopos.ai/casestudy/casestudy-shein
 ---
 ## Do the sum
-Five thousand products a month. Five pictures each. That is 25,000 pictures, every month, and somebody has to like all of them.
+They add 5,000 products a month, with five pictures each. That is 25,000 pictures, every month, and somebody has to like all of them.
 
 Now add the part people leave out. A year ago, it took about 17 attempts to get one picture that SHEIN could use. If you run today's volume at that old rate, you would be making some 425,000 pictures a month and binning 400,000. You would need a very large bin, and a person of unusual calm to sit beside it.
 
@@ -37,14 +37,14 @@ The better fix sits earlier. Find out why the last one failed, and change what g
 
 [pull: Make 17 to keep one, and somebody's whole job is saying no.]
 
-## Four doors, in this order
+## Which door comes first
 Every product goes through the same four doors: check what comes in, make the pictures, check what comes out, deliver.
 
 The first door is the dull one, and it is the one to copy. Nothing gets made until the input has been checked. With catalog work in general, that means asking small dry questions. Is the whole garment in the frame? Is the colour true? Is there a view of the back? A minute of fuss here saves a pile of nonsense at the third door.
 
 Then the pictures are made, five for each product. They are five different views of it: across the sample sets you will see the front, the back, a close one for the fabric, another angle, somebody mid-turn. A piano bar for the burgundy pullover. A pavement with white columns for the cropped hoodie.
 
-Some things are allowed to change: the place, the pose, the styling around the edges. Two things are not. The garment has to be the garment, and the model has to stay the same person from the first picture to the fifth. A shopper will forgive a strange plant. She will not forgive a sleeve that turned out to be shorter in the post.
+Some things are allowed to change: the place, the pose, the styling around the edges. The rest is not. The garment has to be the garment, and the model has to stay the same person from the first picture to the fifth. A shopper will forgive a strange plant. She will not forgive a sleeve that turned out to be shorter in the post.
 
 The third door is people. We have opinions about this and will bore you with them at any party. A machine can flag a picture. A person who knows clothes can tell you that the drape is wrong, and why, in the time it takes to pull a face.
 
@@ -68,14 +68,14 @@ Put a jar, or a spreadsheet, next to whoever approves your pictures. Each time t
 - Print or lettering is wrong.
 - Nothing is wrong and it is boring.
 
-After a week, tip it out and count. One reason will usually be far ahead of the others. Leave the rest alone and work on that one, at the start of the line. If colour wins, photograph every item next to the same grey card. If garment wins, add a back view and a flat view to what you send. If lettering wins, send a sharp close-up of the print by itself, and compare the result letter by letter. If boring wins, congratulations, you have a taste problem, which is the best kind.
+After a week, tip it out and count. A single reason will usually be far ahead of the others. Leave the rest alone and work on that one, at the start of the line. If colour wins, photograph every item next to the same grey card. If garment wins, add a back view and a flat view to what you send. If lettering wins, send a sharp close-up of the print by itself, and compare the result letter by letter. If boring wins, congratulations, you have a taste problem, which is the best kind.
 
 Then track one figure: how many pictures were made for each one you kept. Write it down every Friday. It will tell you more about your process than any meeting about your process.
 
-One warning. That figure is easy to improve by approving rubbish. So once a week, pull ten approved pictures at random and put them beside the real clothes, on a table, in daylight. The clothes are always right.
+A warning. That figure is easy to improve by approving rubbish. So once a week, pull ten approved pictures at random and put them beside the real clothes, on a table, in daylight. The clothes are always right.
 
 ## What SHEIN says changed
-The tries came down from about 17 to about two, which is 88% fewer. New products go live in roughly half the time. Checking used to take several people. One person now covers it, with part of the day to spare. The run-rate went past 5,000 products a month without a single studio day being added.
+The tries came down from about 17 to about two, which is 88% fewer. New products go live in roughly half the time. Checking used to take several people. A single person now covers it, with part of the day to spare. The run-rate went past 5,000 products a month without a single studio day being added.
 
 These figures come from SHEIN's own team, and "about" is doing honest work in several of them. There is no sales figure here. We could mutter something about better pictures and happier baskets, and it may well be true, but we have not been given a number, so you are not getting one.
 

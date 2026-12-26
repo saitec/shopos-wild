@@ -5,7 +5,7 @@ headline: A denim brand that stopped waiting for the photographer
 card: Derby swapped two shoots a month for 2,000 pictures and got 114% better ad returns.
 dek: The clothes were ready before the camera was. So we took the camera out of the queue.
 facts: Sells | menswear built on denim ;; Based in | Chennai, since 1994 ;; Studio | Herd Unherd, KTLG ;; We made | films, catalog, ads, AI answers
-stats: 114% | higher return on ads ;; 40% | cheaper to make content ;; No. 1 | of nine rivals in AI search
+stats: 114% | Return on ads rose ;; 40% | Making content got cheaper by ;; No. 1 | Place among rivals in AI search
 sources: https://shopos.ai/casestudy/casestudy-derby ;; https://derbyjeanscommunity.com/
 ---
 ## The idea that missed the bus
@@ -20,14 +20,14 @@ Here is something about shoots in general that nobody says at the wrap party. A 
 
 You pick the shirts, the wall, the shoes. Then you photograph forty things in one day under one mood, because the day is what you paid for. Everything comes back looking like cousins. If the mood was right, lovely. If the ad account tells you a week later that everyone prefers the checked shirt outdoors, you have a very nice picture of the checked shirt indoors.
 
-Derby had this exact shape of problem: one look per product, and a two-week trip from brief to published. Six stops on the line. Brief, book, shoot, edit, approve, publish.
+Derby had this exact shape of problem: one look per product, and a two-week trip from brief to published. The line has six stops. Brief, book, shoot, edit, approve, publish.
 
 [image: wide | one Derby cream T-shirt with a palm tree print, shown in four finished frames: standing by the court fence, sitting on the bench, from behind, full length]
 
-## Two stops fewer
+## The arrow gets off early
 We took out the two stops in the middle. Booking went, and so did shooting. What was left was brief, generate, approve, publish, and the trip came down from 14 days to 10.
 
-Ten is not a magic trick, and we would rather tell you why. Making a picture this way is quick. Deciding on a picture still takes people, and it should. Somebody has to look at the collar, the stitching, the way the check meets at the button placket, and say yes. If you ever cut that part, you will publish a man with a pocket on his elbow.
+Getting to ten is not a magic trick, and we would rather tell you why. Making a picture this way is quick. Deciding on a picture still takes people, and it should. Somebody has to look at the collar, the stitching, the way the check meets at the button placket, and say yes. If you ever cut that part, you will publish a man with a pocket on his elbow.
 
 What changed most was the size of the bet. With a shoot you guess once, big. With this you can guess small and often, and keep the winners. Over the work, Derby ended up with more than 2,000 pictures and 30 videos, covering more than 500 products. The page of the catalog that used to have one look could now have several.
 

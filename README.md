@@ -4,7 +4,7 @@
 
 <p align="center">The ShopOS website. Paper, scissors, a peacock with a tape measure.</p>
 
-<p align="center"><b>Hosted version:</b> <a href="https://saitec.github.io/shopos-wild/">saitec.github.io/shopos-wild</a> · <b>Cloud artifact version:</b> <a href="https://claude.ai/artifact/WvhMFtXKTYpLuAp22n1oBU">on Claude</a></p>
+<p align="center"><b>Hosted version:</b> <a href="https://saitec.github.io/shopos-wild/">Option A</a> and <a href="https://saitec.github.io/shopos-wild/b.html">Option B</a> · <b>Cloud artifact version:</b> <a href="https://claude.ai/artifact/WvhMFtXKTYpLuAp22n1oBU">on Claude</a></p>
 
 Average is free now. Every brand has the same tools, the same prompts and the same grey sheep. ShopOS rolls up creative studios and straps a jetpack to each, so that a brand can be the one that isn't average. This is the site that says so.
 
@@ -27,7 +27,8 @@ Average is free now. Every brand has the same tools, the same prompts and the sa
 
 | Page | What it is |
 |---|---|
-| `index.html` | The whole story in one scroll |
+| `index.html` | Option A of the front page: the whole story in one scroll |
+| `b.html` | Option B of the front page: from a brief to a win. The two are up side by side for feedback |
 | `more.html` | Tell me more: the catalog, the ads, the AI answers, the films |
 | `stories.html` | All the customer stories, and `case-*.html` for each |
 | `culture.html` | Who we are and how to join in |

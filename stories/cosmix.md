@@ -5,7 +5,7 @@ headline: How do you sell powder to people who read the label?
 card: Cosmix ads taught people something before asking for money. Shopify revenue grew 7x within months.
 dek: Cosmix had a product people wanted and ads that had stopped growing. Crafeed gave the ads something to explain.
 facts: Sells | plant-based superfoods and protein ;; Made in | Bengaluru ;; Studio | Crafeed ;; We made | ads, customer videos, follow-ups
-stats: 7x | growth in Shopify revenue
+stats: 7x | Shopify revenue grew
 sources: https://crafeed.com/case-study-cosmix/ ;; https://www.facebook.com/business/success/cosmix
 ---
 ## A stranger hands you a powder
@@ -26,10 +26,10 @@ The order matters here. Look at the path before you touch the ads, because a bet
 
 What goes wrong at this stage is boredom. Checking a path is dull work, and making a new ad is fun, so teams skip to the fun part. Then they spend a month testing headlines when the leak was two screens further down.
 
-## One message, said by everybody
+## Everybody says the same thing
 After that, Crafeed rebuilt the paid ads on Meta and Google from the ground up. Tighter groups of people. Ads made for what each group was actually after. And a clearer order for the big claims, so the most important thing got said first.
 
-It sounds obvious. Look at almost any health brand, though, and you will find the ads arguing with each other. One is about muscles. One is about glowing skin. One is a sale. A person who sees all three learns that the brand is excited, and very little else.
+It sounds obvious. Look at almost any health brand, though, and you will find the ads arguing with each other. The first is about muscles. The next is about glowing skin. The last is a sale. A person who sees all three learns that the brand is excited, and very little else.
 
 With a brand like this, you pick the one sentence you would keep if the rest burned down. Everything else queues up behind it. Then Google and Meta get different jobs. Somebody typing "plant protein" into Google has a question already, so answer it. Somebody on Instagram was watching a man restore a tractor. You have to earn the interruption.
 
@@ -52,7 +52,7 @@ There is a trap, of course. Teaching can turn into lecturing, and health ads can
 You can do this on Monday with a spreadsheet and a biscuit.
 
 - **Collect.** Copy the last hundred questions from support chats, reviews and comments. Use the customer's words, spelling mistakes included.
-- **Sort.** Group them by worry: taste, safety, "will it work for me", price, how to use it. Five or six piles is plenty.
+- **Sort.** Group them by worry: taste, safety, "will it work for me", price, how to use it. You only need five or six piles.
 - **Rank.** Put the biggest pile first. That pile is your next ad, whatever the brand calendar says.
 - **Open with the worry.** Make the first line the question itself, in the customer's wording. "Does it taste like chalk?" beats "Taste the difference" every day of the week.
 - **Answer in one breath.** Show the answer if you can. Pour it, shake it, turn the pack round.
