@@ -61,7 +61,7 @@ h1,h2,h3{font:700 1em/.84 Wiggle,Impact,sans-serif;text-transform:uppercase;lett
 
 .top{position:absolute;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:22px var(--edge)}
 .wordmark{display:block;width:128px;aspect-ratio:1116/261;background:var(--logo) center/contain no-repeat;position:relative}
-.wordmark::after{content:"";position:absolute;inset:0;background:var(--scrib) 0 0/300% 100%;opacity:0}:is(a:hover,a:focus-visible)>.wordmark,.wordmark.floor:hover{background-size:0 0}:is(a:hover,a:focus-visible)>.wordmark::after,.wordmark.floor:hover::after{opacity:1;scale:1.03;rotate:-1deg;animation:boil3 .42s steps(1) infinite}.top a:is(:hover,:focus-visible)>.wordmark::after{scale:1.36;rotate:-4deg;transform-origin:0 50%;filter:drop-shadow(.5px 0 0 var(--ink)) drop-shadow(0 .5px 0 var(--ink))}@media (prefers-reduced-motion:reduce){.wordmark::after{animation:none!important}}@keyframes boil3{0%{background-position:0 0}33.4%{background-position:50% 0}66.7%{background-position:100% 0}}
+.wordmark::after{content:"";position:absolute;inset:-6.13% -1.434%;background:var(--scrib) 0 0/300% 100%;opacity:0}:is(a:hover,a:focus-visible)>.wordmark,.wordmark.floor:hover{background-size:0 0}:is(a:hover,a:focus-visible)>.wordmark::after,.wordmark.floor:hover::after{opacity:1;scale:1.03;rotate:-1deg;animation:boil3 .42s steps(1) infinite}.top a:is(:hover,:focus-visible)>.wordmark::after{scale:1.36;rotate:-4deg;transform-origin:0 50%;filter:drop-shadow(.5px 0 0 var(--ink)) drop-shadow(0 .5px 0 var(--ink))}@media (prefers-reduced-motion:reduce){.wordmark::after{animation:none!important}}@keyframes boil3{0%{background-position:0 0}33.4%{background-position:50% 0}66.7%{background-position:100% 0}}
 .top nav{display:flex;gap:1.6em;font-size:1.3rem}.top nav a{text-decoration:none;padding:8px 0}.top nav a:hover{text-decoration:underline 3px}
 
 /* posters stick, the next sheet is laid on top; words slide in from the sides, the figure climbs up */
@@ -133,7 +133,7 @@ h1,h2,h3{font:700 1em/.84 Wiggle,Impact,sans-serif;text-transform:uppercase;lett
 .beat .dancer{height:min(84svh,38vw);width:auto;max-width:none}.beat.on .dancer{animation:jig .5s steps(2) .5s infinite}@keyframes jig{50%{rotate:-7deg;translate:0 -14px}}
 
 /* 4 it still takes */
-.mani{--tex:var(--specks),var(--cotton)}.mani .stage{display:grid;align-content:center;min-height:100svh;text-align:center}@media (min-width:901px) and (min-aspect-ratio:1/1){.mani{height:290svh}.mani .stage{position:sticky;top:0;height:100svh}}
+.mani{--tex:var(--specks),var(--cotton)}.mani .stage{display:grid;align-content:center;min-height:100svh;text-align:center}@media (min-width:901px) and (min-aspect-ratio:1/1){.mani{height:210svh}.mani .stage{position:sticky;top:0;height:100svh}}
 .m1{font-size:1.75em;line-height:1.05;text-wrap:balance}
 .m2{font-size:clamp(3.2rem,9.6vw,11rem);line-height:.88;margin-top:clamp(40px,8vh,90px)}.m2>span{display:block}
 .flip{position:relative;perspective:600px;margin:.03em 0 .07em;font-size:1.28em}.flip b{display:inline-block;background-image:url(img/tex/cotton.webp);background-size:900px;color:#14110f;padding:.13em .22em .03em;rotate:-2deg;white-space:nowrap;transition:background-color .5s;background-color:var(--c,#fbf14f)}.flip .ch{--t:1}
@@ -164,7 +164,7 @@ h1,h2,h3{font:700 1em/.84 Wiggle,Impact,sans-serif;text-transform:uppercase;lett
 
 /* 7 the ball */
 .ball{--g:var(--orange);--tex:var(--dots),var(--cotton)}.ball .stage>*{position:absolute}.ball h2{position:static!important}
-.ball .fit{position:absolute;left:0;right:0}.ball .up,.ball .lo{pointer-events:none;-webkit-text-stroke:.09em var(--g);paint-order:stroke fill;z-index:7}.ball .up{top:clamp(44px,7vh,80px);--fill:88vw;--cap:32svh}.ball .lo{bottom:5svh;--fill:94vw;--cap:34svh;z-index:7;pointer-events:none;-webkit-text-stroke:.09em var(--g);paint-order:stroke fill}
+.ball .fit{position:absolute;left:0;right:0}.ball .up,.ball .lo{pointer-events:none;z-index:7}.ball .up{top:clamp(44px,7vh,80px);--fill:88vw;--cap:32svh;-webkit-text-stroke:.09em var(--g);paint-order:stroke fill}.ball .lo{bottom:4svh;--fill:84vw;--cap:30svh}
 #bigball{z-index:5;inset:0;width:100%;height:100%;max-width:none;cursor:grab;touch-action:pan-y}#bigball:active{cursor:grabbing}
 .gran{z-index:6;height:50svh;width:auto;max-width:none;right:calc(50% + min(17vw,29svh));bottom:12svh;pointer-events:none}
 .ball .say{z-index:8;right:var(--edge);top:39svh;max-width:12.5em;background:var(--cotton),var(--card);color:var(--card-ink);padding:.8em 1em;rotate:-1deg}
@@ -184,8 +184,8 @@ h1,h2,h3{font:700 1em/.84 Wiggle,Impact,sans-serif;text-transform:uppercase;lett
 
 /* 7 the compounding */
 .grow{--g:var(--sky)}.grow .stage>*{position:absolute}
-.grow h2{z-index:5;left:var(--edge);top:clamp(70px,11vh,120px);pointer-events:none}.grow h2 .fit{text-align:left}.grow .up{--fill:36vw;--cap:13svh}.grow .lo{--fill:58vw;--cap:21svh;margin-top:.04em}
-.crew{z-index:6;left:var(--edge);top:calc(clamp(70px,11vh,120px) + min(14.5vw,33svh));font-size:clamp(1.3em,2.3vw,2em);line-height:1.1}.crew b{display:inline-block;font:700 1.75em/.9 Wiggle,sans-serif;text-transform:uppercase;font-feature-settings:"calt" 0;background:var(--cotton),#fbf14f;color:#14110f;padding:.2em .3em .06em;rotate:-2deg;vertical-align:-.12em;margin:0 .08em}.crew b.new{animation:slap .3s cubic-bezier(.3,1.5,.5,1)}
+.grow h2{z-index:5;left:var(--edge);top:clamp(70px,11vh,120px);pointer-events:none}.grow h2 .fit{text-align:left}.grow .up{--fill:52vw;--cap:19svh}.grow .lo{--fill:74vw;--cap:28svh;margin-top:.04em}
+.crew{z-index:6;left:var(--edge);top:calc(clamp(70px,11vh,120px) + min(16.6vw,37svh));font-size:clamp(1.3em,2.3vw,2em);line-height:1.1}.crew b{display:inline-block;font:700 1.75em/.9 Wiggle,sans-serif;text-transform:uppercase;font-feature-settings:"calt" 0;background:var(--cotton),#fbf14f;color:#14110f;padding:.2em .3em .06em;rotate:-2deg;vertical-align:-.12em;margin:0 .08em}.crew b.new{animation:slap .3s cubic-bezier(.3,1.5,.5,1)}
 .brand{visibility:hidden;z-index:4;left:0;top:0;width:min(19vw,31svh);transform-origin:50% 100%;will-change:transform}.brand img{width:100%;height:auto;position:relative}
 .puff{left:0;top:0;z-index:4;visibility:hidden;font:normal min(9vw,14svh)/1 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 #curve{inset:0;z-index:3;width:100%;height:100%;pointer-events:none;fill:none;stroke:var(--ink);stroke-linecap:round;stroke-linejoin:round}#curve polyline{stroke-width:9}#curve path{stroke-width:2;stroke-dasharray:3 13;opacity:.4}
@@ -195,7 +195,7 @@ h1,h2,h3{font:700 1em/.84 Wiggle,Impact,sans-serif;text-transform:uppercase;lett
 .p0{--g:var(--pink)}.p0 .up{--cap:40svh}.p0 .lo{--fill:86vw;--cap:36svh}.p0 .pic{height:72%;top:22%}.p0 .say{top:34%;max-width:12em}.p0 .btn{display:table;margin-top:.9em;font-size:1em}
 
 /* 9 the brands: every logo on its own snipped tag, all on one canvas. See wall.js */
-.brands{--tex:var(--specks),var(--cotton)}.brands{height:190svh}.brands .stage{position:sticky;top:0;height:100svh;padding:0;display:grid;place-items:center;text-align:center}
+.brands{--tex:var(--specks),var(--cotton)}.brands{height:160svh}.brands .stage{position:sticky;top:0;height:100svh;padding:0;display:grid;place-items:center;text-align:center}
 #keep{font-size:clamp(3.4rem,10.4vw,12rem);max-width:7.5em;text-wrap:balance}
 .tags{position:absolute!important;inset:0;z-index:5;width:100%;height:100%;pointer-events:none}
 
@@ -326,7 +326,7 @@ h1,h2,h3{font:700 1em/.84 Wiggle,Impact,sans-serif;text-transform:uppercase;lett
 /* Safari redraws blurred shadows on the slow path, so there the paper gets one crisp cut shadow instead */
 @supports (font:-apple-system-body){:root:root:root{--shadow:drop-shadow(0 4px 0 rgb(20 17 15/.24))}:is(.ads .ad,.clip,.tale,.chip,.dub,.bin i,.beat h2 span,.fit i,.wipe img,.fold,.said,.book li>*){filter:drop-shadow(0 4px 0 rgb(20 10 5/.24))}.half.loose{filter:none}.sheet:not(.far) img:not(.mark):not(.h-bulb){filter:var(--shadow)}.tile .live img{filter:none!important}}
 /* round 15: Brand Memory link under the agents line */
-.crew .mem{display:block;width:fit-content;margin-top:.7em;font-size:.6em;line-height:1.15;text-decoration:none;background:var(--cotton),var(--card);color:var(--card-ink);padding:.45em .7em .35em;rotate:-1deg;max-width:24em}.crew .mem u{text-decoration:underline 2px}.crew .mem:hover{rotate:1deg}
+.crew .mem{display:block;width:fit-content;margin-top:.7em;font-size:max(.78em,1.15rem);line-height:1.15;text-decoration:none;background:var(--cotton),var(--card);color:var(--card-ink);padding:.45em .7em .35em;rotate:-1deg;max-width:24em}.crew .mem u{text-decoration:underline 2px}.crew .mem:hover{rotate:1deg}
 
 /* round 16 footer: four paper tabs. Three throw up a crooked stack of link slips, the fourth sends you somewhere random */
 .foot-sheet .links{display:none}
@@ -351,3 +351,35 @@ h1,h2,h3{font:700 1em/.84 Wiggle,Impact,sans-serif;text-transform:uppercase;lett
 @media (max-width:700px){.drawers{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;margin-bottom:100px}.tab{width:100%;font-size:1.5rem}.fan{--sx:1.3em;--sy:2.35em}}
 @media (prefers-reduced-motion:reduce){.tab,.fan li,.fan a{transition:none!important}.tab span{animation:none!important}}
 .fan{visibility:hidden}.drawer.open .fan{visibility:visible}
+/* the hand ducks when there is something to read under it */
+.maker[data-duck] .maker-hand:not(:focus-visible){translate:0 105%}.maker[data-duck]:not(:has(:focus-visible)) .hand-tag{scale:0!important}
+/* from page to page: the new sheet is ripped up over the old one, on the same twelve-a-second beat as the paper */
+@media (prefers-reduced-motion:no-preference){@view-transition{navigation:auto}
+::view-transition-old(root){animation:none;z-index:0}::view-transition-new(root){animation:ripup .5s steps(7) both;z-index:1}
+@keyframes ripup{from{clip-path:polygon(0 104%,7% 101%,15% 106%,24% 102%,33% 107%,41% 103%,50% 108%,60% 102%,68% 106%,77% 101%,86% 105%,94% 102%,100% 106%,100% 120%,0 120%)}to{clip-path:polygon(0 -9%,7% -13%,15% -8%,24% -12%,33% -8%,41% -11%,50% -7%,60% -13%,68% -9%,77% -12%,86% -8%,94% -11%,100% -8%,100% 120%,0 120%)}}}
+@media (min-width:901px) and (min-aspect-ratio:1/1){.panel[data-case="petsy"] .proof{left:77vw;bottom:62svh}.panel.r[data-case="necesera"] .proof{left:33vw;bottom:66svh}}
+
+@media (max-width:900px),(max-aspect-ratio:1/1){.ball .lo{--pfill:78vw}.cases h2 .fit{--pfill:86vw}.cases h2 .fit+.fit{--pfill:76vw}.cases>.stage{align-content:space-evenly}}
+@media (max-width:900px),(max-aspect-ratio:1/1){.p0 .lo{bottom:calc(var(--rh) + 26px + 10.6rem)}.p0 .pic{bottom:calc(var(--rh) + 15rem);height:36svh}}
+
+/* the menu slides back in when you scroll up */
+.peek{position:fixed;inset:0 0 auto;z-index:70;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px var(--edge) 22px;color:var(--ink);transform:translateY(-120%);transition:transform .28s cubic-bezier(.3,1,.4,1);filter:drop-shadow(0 4px 5px rgb(0 0 0/.25))}
+.peek::before,.peek::after{content:"";position:absolute;left:-2vw;right:-2vw;z-index:-1;background:var(--cotton),var(--paper)}.peek::before{top:-20px;bottom:24px}.peek::after{bottom:-14px;height:40px;transform:scaleY(-1);-webkit-mask:url(img/tex/rip1m.webp) 0 0/1300px 40px repeat-x;mask:url(img/tex/rip1m.webp) 0 0/1300px 40px repeat-x}
+.peek.on{transform:none}.peek nav{display:flex;gap:1.6em;font-size:1.3rem}.peek nav a{text-decoration:none;padding:8px 0;white-space:nowrap}.peek nav a:hover{text-decoration:underline 3px}.top .more{display:none}
+.grow h2,.crew{z-index:7}
+.feast .raised{top:auto!important;left:var(--edge)!important;right:auto!important;bottom:calc(var(--rh) + 3svh);text-align:left!important;font-size:1.15em!important;background:var(--cotton),var(--card);color:var(--card-ink);padding:.7em .95em .6em;rotate:-1.2deg;max-width:14em}
+@media (max-width:900px),(max-aspect-ratio:1/1){
+.peek{padding:12px 18px 24px;align-items:flex-start}.peek .logo{display:none}.peek nav{flex-wrap:wrap;gap:2px 1.3em;font-size:1.28rem}
+.top .more{display:inline-block;font:inherit;color:inherit;background:none;border:0;padding:8px 0;cursor:pointer}
+.hero .say p{display:block;margin:0 0 .55em;background:var(--cotton),var(--card);color:var(--card-ink);padding:.5em .7em .4em;rotate:-1deg;font-size:1.02em;line-height:1.08;width:fit-content}.hero .say p span{display:none}
+.feast .raised{left:18px!important;right:auto!important;bottom:calc(var(--rh) + 8px);font-size:1em!important}}
+@media (prefers-reduced-motion:reduce){.peek{transition:none}}
+.crew{max-width:min(62vw,36em)}
+@media (min-width:901px) and (min-aspect-ratio:1/1){.panel[data-case="derby"] .star{width:min(47vw,84svh);right:-1vw}.panel[data-case="derby"] .num .fit{--fill:52vw}.panel[data-case="derby"] .proof{left:42vw}}
+@media (max-width:900px),(max-aspect-ratio:1/1){.hero .motto{display:none}.hero .say{right:96px}.hero .say p{font-size:1.12em}}
+@media (min-width:901px) and (min-aspect-ratio:1/1){.order input{font-size:min(5vw,4.6rem,7svh)}.order .btn{font-size:min(3.3vw,3rem,4.6svh)}.order{margin-top:clamp(8px,2svh,26px)}}
+@media (min-width:901px) and (min-aspect-ratio:1/1){.crew,.grow .mem,.grow .note{max-width:min(44vw,34em)}}
+@media (min-width:901px) and (min-aspect-ratio:1/1) and (max-height:760px){.k1,.k2{width:9vw}.k1{left:1.5vw}.k2{right:1.5vw}.k3,.k4{display:none}.k5{width:9vw;right:1.5vw;bottom:2%}}
+.brand{transform-origin:50% 100%!important}
+@media (min-width:901px) and (min-aspect-ratio:1/1){.brand{width:min(16.5vw,27svh)}}
+@media (min-width:901px) and (min-aspect-ratio:1/1) and (max-height:760px){.brand{width:min(14vw,24svh)}.grow .mem{max-width:min(30vw,24em)}}

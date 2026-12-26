@@ -16,7 +16,7 @@ Average is free now. Every brand has the same tools, the same prompts and the sa
 | ![](showcase/grow.gif) | **It grows.** A shop with jetpacks rides an exponential curve while everybody working on it piles up underneath. They are the emoji already on your machine, so they weigh nothing. |
 | ![](showcase/toys.gif) | **You can hit things.** "We can ROAS it!" is a high striker. Each swing is another go at the same ad: scrolled past, stopped, clicked, in the basket, sold. |
 | ![](showcase/culture.gif) | **Contains live cultures.** The culture page is a petri dish. Feed the microbes a weird idea, a good brief or another meeting, and see who thrives. |
-| ![](showcase/stories.gif) | **Twenty-three long, true stories.** Each one is over a thousand words, has a creature, and has a part you can steal on Monday. |
+| ![](showcase/stories.gif) | **Twenty-two long, true stories.** Each one is over a thousand words, has a creature, and has a part you can steal on Monday. |
 | ![](showcase/logo.gif) | **Point at the logo.** Go on. |
 
 ## Watch it

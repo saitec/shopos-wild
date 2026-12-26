@@ -4,7 +4,7 @@ studio: ktlg
 headline: Every page is an argument, and most of them lose
 card: Agentic CRO with Point Taken, and the art of making one point at a time.
 dek: KTLG and Point Taken did agentic CRO work together. This is the part of it you can use, brought to you by a porcupine.
-facts: Worked with | Point Taken ;; Studio | KTLG ;; We did | agentic CRO ;; Shows up as | product pages that get to the point
+facts: Worked with | Point Taken ;; Studio | KTLG ;; We did | pages that sell ;; Shows up as | product pages that get to the point
 stats:
 sources:
 ---

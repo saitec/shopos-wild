@@ -6,11 +6,11 @@ def step(n,pic,alt,h,p,g,k): return f'''<section class="sheet way {"r" if n%2 el
   <p class="tell">{p}</p>
 </div></section>
 '''
-page('tasting','How workshops run, by ShopOS','How a ShopOS workshop runs: leave your email, get your AI systems set up with your team in the room, and get going.',f'''<section class="sheet door" id="door"><div class="stage">
-  <h1>{F('How|workshops run.','',boil=True,k='drop').replace('data-k','data-now data-k')}</h1>
+page('tasting','Come in for a tasting | ShopOS','A tasting is free: we go through your brand and tell you, kindly, what is bland. If you like us, we run a workshop with your team.',f'''<section class="sheet door" id="door"><div class="stage">
+  <h1>{F('Come in|for a tasting.','',boil=True,k='drop').replace('data-k','data-now data-k')}</h1>
   {I('cast/otter','An otter in a white dinner jacket carrying a stack of boxes and an old computer, ringing a bell','waiter','fetchpriority="high"')}
   <div class="desk">
-    <p class="lead">One workshop with your team. Your AI systems get set up in the room, and everything gets going from there.</p>
+    <p class="lead">We taste your brand: the site, the ads, the lot. You hear, kindly, what's bland. It's free.</p>
     <form class="ask order" id="order" novalidate>
       <label for="mail">Your email</label>
       <input id="mail" name="email" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="you@brand.com">
@@ -21,8 +21,8 @@ page('tasting','How workshops run, by ShopOS','How a ShopOS workshop runs: leave
     </form>
   </div>
 </div></section>
-{step(0,'postbox','A red postbox with big lips, eating an envelope','Drop your|email.','An email is enough. A person writes back.','pink','tumble')}
-{step(1,'bulldog','A bulldog electrician plugging a huge yellow plug into an old computer in a party hat','Your AI gets|plugged in.','Systems that know your products, your voice and your numbers, set up around your brand with your team in the room.','sky','stretch')}
-{step(2,'hen','A hen in a racing helmet riding a shopping trolley with rockets strapped to it','Then it all|gets going.','Catalog, ads, pages, campaigns. Every round starts from what worked in the last one.','green','slab')}
-<section class="sheet last" style="--g:var(--yellow)"><div class="stage"><h2>{F('Hungry?','',True,True,'sprout')}</h2><a class="btn" href="#door" id="again">Book my tasting</a><p class="or">or write to <a href="mailto:hi@shopos.ai">hi@shopos.ai</a></p></div></section>
+{big('pink','Drop your email.','cast/postbox','A red postbox with big lips, eating an envelope','A person writes back.','<p class="lead">Not a bot. A person with opinions.</p><p>They\'ll have looked at your site first.</p>','',('tumble','slab'))}
+{big('green','We say','cast/hen','A hen in a racing helmet riding a shopping trolley with rockets strapped to it','what\'s bland.','<p class="lead">Kindly. With examples.</p><p>And what we\'d do about it on Monday. You keep the notes either way.</p>','l',('drop','sprout'),'sun')}
+{big('sky','Like us? Then','cast/bulldog','A bulldog electrician plugging a huge yellow plug into an old computer in a party hat','we plug you in.','<p class="lead">One workshop, your team in the room.</p><p>We set up AI systems that know your products, your voice and your numbers. Then it all gets going.</p>','',('slab','stretch'),'ink')}
+{fin('yellow','Hungry?','',[('Book my tasting','#door',' id="again"')],'big/pancakes','A stack of pancakes with one big blue eye','','<p class="or">or write to <a href="mailto:hi@shopos.ai">hi@shopos.ai</a></p>')}
 ''',book=True)

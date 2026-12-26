@@ -3,7 +3,7 @@ import sys,glob,os
 from playwright.sync_api import sync_playwright
 X=glob.glob(os.path.expanduser('~/Library/Caches/ms-playwright/chromium_headless_shell-1259/*/chrome-headless-shell'))[0]
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path=X,args=['--use-angle=metal','--enable-gpu'])
+    b=p.chromium.launch(executable_path=X,args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--use-angle=metal','--enable-gpu'])
     for pg in sys.argv[1:] or ['index.html']:
         g=b.new_page(viewport={'width':1440,'height':900});g.goto('http://localhost:4627/'+pg);g.wait_for_timeout(3500)
         for go in (1,2):

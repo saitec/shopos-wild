@@ -2,9 +2,9 @@ id: bummer
 brand: Bummer
 studio: ktlg
 headline: Nobody has ever tried on pants in a browser
-card: Agentic CRO for underwear, the one thing you cannot try on, send back or ask a friend about.
+card: Better shop pages for underwear, the one thing you cannot try on, send back or ask a friend about.
 dek: Bummer sells soft, loud underwear to people who mostly bought the grey kind. KTLG worked on the pages that have to do the persuading.
-facts: Sells | underwear and loungewear ;; Based in | India ;; Studio | KTLG ;; We did | agentic CRO
+facts: Sells | underwear and loungewear ;; Based in | India ;; Studio | KTLG ;; We did | pages that sell
 stats:
 sources: https://bummer.in
 ---

@@ -2,9 +2,9 @@ id: lukson
 brand: Lukson Jewels
 studio: ktlg
 headline: The diamond is real, and the mole is out of work
-card: Agentic CRO for lab-grown diamonds, where every page has to teach before it can sell.
+card: Better shop pages for lab-grown diamonds, where every page has to teach before it can sell.
 dek: Lukson sells jewellery with diamonds grown in a lab. KTLG worked on pages that have a small science lesson to get through first.
-facts: Sells | lab-grown diamond jewellery ;; Since | 2025 ;; Studio | KTLG ;; We did | agentic CRO
+facts: Sells | lab-grown diamond jewellery ;; Since | 2025 ;; Studio | KTLG ;; We did | pages that sell
 stats:
 sources: https://lukson.co/pages/about-us ;; https://lukson.co
 ---

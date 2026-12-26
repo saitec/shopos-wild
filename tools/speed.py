@@ -3,7 +3,7 @@ import sys,glob,os
 from playwright.sync_api import sync_playwright
 X=glob.glob(os.path.expanduser('~/Library/Caches/ms-playwright/chromium_headless_shell-1259/*/chrome-headless-shell'))[0]
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path=X)
+    b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader'],executable_path=X)
     for pg in sys.argv[1:] or ['index.html']:
         c=b.new_context(viewport={'width':1440,'height':900});g=c.new_page();cdp=c.new_cdp_session(g);R=[];U={}
         cdp.on('Network.responseReceived',lambda e:U.__setitem__(e['requestId'],e['response']['url'].split('4627/')[-1]));cdp.on('Network.loadingFinished',lambda e:R.append((e['encodedDataLength'],U.get(e['requestId'],'?'))))

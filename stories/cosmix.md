@@ -1,7 +1,7 @@
 id: cosmix
 brand: Cosmix
 studio: crafeed
-headline: How do you sell powder to people who read the label
+headline: How do you sell powder to people who read the label?
 card: Cosmix ads taught people something before asking for money. Shopify revenue grew 7x within months.
 dek: Cosmix had a product people wanted and ads that had stopped growing. Crafeed gave the ads something to explain.
 facts: Sells | plant-based superfoods and protein ;; Made in | Bengaluru ;; Studio | Crafeed ;; We made | ads, customer videos, follow-ups

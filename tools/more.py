@@ -28,13 +28,4 @@ page('more','Tell me more | ShopOS','The long answer: catalogs that learn, ads t
   <p class="answer" id="answer" role="status"><span>Pick a question. It rings.</span></p>
   <p class="tell">People ask an assistant what to buy, and it names three brands. We write the pages, facts and answers it learns from, and check who it brings up.</p>
 </div></section>
-<section class="sheet telly"><div class="stage">
-  <h2>{F('Campaigns','',k='scatter')} {F('tastier than ever.','two',k='wave')}</h2>
-  {loop('homecoming','A festival street in a Kerala village','v1')}{loop('wwv-3','A white horse rearing in a fantasy drama','v2')}{loop('fizzy','A palace in the mountains','v3')}{loop('earbuds','A dart flying past a man in a dark club','v4')}
-  {I('napalps','Napoleon on a rearing horse','nap')}
-  <p class="tell">The kind people send to a friend, then steal for their own wall.</p>
-</div></section>
-<section class="sheet last" style="--g:var(--orange)"><div class="stage">
-  <h2>{F("Enough talk.",k='roll')}</h2>
-  <p class="btns"><a class="btn" href="tasting.html">Book a tasting</a><a class="btn pale" href="stories.html">Read a true one</a></p>
-</div></section>''','more',js=['play'])
+{fin('orange',"Enough",'talk.',[('Book a tasting','tasting.html'),('Read a true one','stories.html')],'big/lips','Two red lips, shut')}''','more',js=['play'])

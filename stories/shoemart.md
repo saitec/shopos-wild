@@ -2,9 +2,9 @@ id: shoemart
 brand: Shoemart
 studio: ktlg
 headline: One family, ten feet, and somebody needs the loo
-card: Agentic CRO for a family shoe shop, where every visitor is really five visitors.
+card: Better shop pages for a family shoe shop, where every visitor is really five visitors.
 dek: Shoemart opened in Dubai in 1990 and sells shoes to whole families. KTLG worked on pages that have to suit the toddler and the grandfather.
-facts: Sells | shoes for the whole family ;; Began in | Dubai, 1990 ;; Studio | KTLG ;; We did | agentic CRO
+facts: Sells | shoes for the whole family ;; Began in | Dubai, 1990 ;; Studio | KTLG ;; We did | pages that sell
 stats:
 sources: https://www.landmarkgroup.com/kw/themes/lmg/images/business-brands/Brand_Compendium.pdf ;; https://www.centrepointstores.com/ae/en/about
 ---

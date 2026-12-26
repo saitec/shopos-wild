@@ -3,7 +3,7 @@ import glob,os
 from playwright.sync_api import sync_playwright
 X=glob.glob(os.path.expanduser('~/Library/Caches/ms-playwright/chromium_headless_shell-1259/*/chrome-headless-shell'))[0]
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path=X)
+    b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader'],executable_path=X)
     for W,H in((1440,900),(390,844)):
         g=b.new_page(viewport={'width':W,'height':H});g.on('pageerror',lambda e:print('ERR',e))
         for cid in('cosmix','oddgiraffe','myavni'):

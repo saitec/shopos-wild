@@ -17,5 +17,5 @@ def sheet(I,cols,w,out,gap=14,bg='#fffdf8'):
     for i,m in enumerate(I): O.paste(m.resize((w,h),Image.LANCZOS),(gap+i%cols*(w+gap),gap+i//cols*(h+gap)))
     O.save('showcase/'+out,quality=86,optimize=True);print(out,O.size,os.path.getsize('showcase/'+out)//1024,'KB')
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path=X,args=['--use-angle=metal','--enable-gpu']);D=take(b,A,1440,900,'light');sheet(D,3,720,'pages.jpg');N=take(b,A,1440,900,'dark');sheet(N,3,720,'night.jpg')
+    b=p.chromium.launch(executable_path=X,args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--use-angle=metal','--enable-gpu']);D=take(b,A,1440,900,'light');sheet(D,3,720,'pages.jpg');N=take(b,A,1440,900,'dark');sheet(N,3,720,'night.jpg')
     M=take(b,PH,390,844,'light',2)+take(b,PH,390,844,'dark',2);sheet(M,7,300,'phones.jpg');b.close()

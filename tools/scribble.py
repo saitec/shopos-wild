@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 exe=glob.glob(os.path.expanduser('~/Library/Caches/ms-playwright/chromium_headless_shell-1259/*/chrome-headless-shell'))[0]
 svg=open('site/img/shopos-wordmark-black.svg').read()
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path=exe);g=b.new_page(viewport={'width':1116,'height':261});g.set_content('<style>*{margin:0}svg{display:block;width:1116px;height:261px}</style>'+svg);png=g.screenshot();b.close()
+    b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader'],executable_path=exe);g=b.new_page(viewport={'width':1116,'height':261});g.set_content('<style>*{margin:0}svg{display:block;width:1116px;height:261px}</style>'+svg);png=g.screenshot();b.close()
 m=(cv2.imdecode(np.frombuffer(png,'uint8'),0)<128).astype('uint8');k,L,st,_=cv2.connectedComponentsWithStats(m)
 def frame(f):
     R=random.Random(f*7+3);out=[]
@@ -37,3 +37,12 @@ def frame(f):
 B=''.join(frame(f) for f in range(3))
 for n,c in (('black','#0b0b0c'),('white','#fff')): open(f'site/img/scribble-{n}.svg','w').write(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3348 261" fill="none" stroke="{c}" stroke-linecap="round" stroke-linejoin="round">{B}</svg>')
 print(len(B))
+
+# each frame gets a 16-unit margin, so no pen stroke is cut at the edge (style.css sets the matching inset)
+import re as _r
+for n in ('black','white'):
+    p=f'site/img/scribble-{n}.svg';s=open(p).read()
+    if 'viewBox="0 0 3348 261"' in s:
+        def mv(m):
+            f=min(2,int(sum(map(int,(v:=_r.findall(r'[ML](-?\d+) ',m[2]))))/len(v))//1116);return f'<path transform="translate({f*32+16} 16)" {m[1]}d="{m[2]}"/>'
+        s=_r.sub(r'<path ([^>]*?)d="([^"]+)"/>',mv,s).replace('viewBox="0 0 3348 261"','viewBox="0 0 3444 293"');open(p,'w').write(s)

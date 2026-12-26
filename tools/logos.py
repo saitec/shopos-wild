@@ -7,7 +7,7 @@ X=glob.glob(os.path.expanduser('~/Library/Caches/ms-playwright/chromium_headless
 def trim(im): im=im.convert('RGBA');return im.crop(im.getchannel('A').point(lambda v:255*(v>24)).getbbox())
 os.makedirs('gen',exist_ok=True)
 with sync_playwright() as p: # the one logo that is a drawing, not a picture
-    b=p.chromium.launch(executable_path=X);g=b.new_page(viewport={'width':700,'height':200});g.goto('file://'+os.path.abspath('site/img/logos/cosmix.svg'));g.screenshot(path='gen/cosmix.png',omit_background=True);b.close()
+    b=p.chromium.launch(args=['--use-angle=swiftshader','--enable-unsafe-swiftshader'],executable_path=X);g=b.new_page(viewport={'width':700,'height':200});g.goto('file://'+os.path.abspath('site/img/logos/cosmix.svg'));g.screenshot(path='gen/cosmix.png',omit_background=True);b.close()
 A=[(NAMES.get(n:=os.path.basename(f)[:-5],n.replace('-',' ').title()),trim(Image.open(f))) for f in sorted(glob.glob('site/img/logos/*.webp'))]+[('Cosmix',trim(Image.open('gen/cosmix.png')))]
 out=[]
 for n,im in A: # the same amount of paper each: long names wide, square marks tall

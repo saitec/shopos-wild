@@ -1,7 +1,7 @@
 id: opptra
 brand: Opptra
 studio: sloosh
-headline: What do you teach an octopus that already has a job
+headline: What do you teach an octopus that already has a job?
 card: An AI workshop for a company that already runs on AI, which kept everyone honest.
 dek: Opptra is an ecommerce distributor that says most of its decisions are run by AI. We ran an AI transformation workshop with their team anyway.
 facts: Does | sells brands online across Asia ;; Handles | marketplaces, prices, ads, content, delivery ;; Powered by | Sloosh ;; We did | an AI transformation workshop

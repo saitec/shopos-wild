@@ -2,7 +2,7 @@ id: bearhouse
 brand: The Bear House
 studio: herd, ktlg
 headline: The bear started selling bags, and it got busy
-card: Three new kinds of product in about a month, a warehouse black hole and less rain.
+card: A menswear brand launched three new kinds of product in about a month. The bear did very little of it.
 dek: The Bear House makes menswear, and then it made bags, innerwear, sliders and denim. We kept the pictures and films coming while the bear changed outfits.
 facts: Sells | menswear ;; Based in | India ;; Studio | Herd Unherd and KTLG ;; We made | catalog, marketing, launch films, short clips
 stats: 3 | launches in about a month

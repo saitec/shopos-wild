@@ -2,9 +2,9 @@ id: redchief
 brand: Red Chief
 studio: ktlg
 headline: You can smell good leather, except through a phone
-card: Agentic CRO for a leather shoe brand, where the best selling point does not fit in a photo.
+card: Better shop pages for a leather shoe brand, where the best selling point does not fit in a photo.
 dek: Red Chief has made leather shoes for men since 1997. KTLG worked on the hard part, which is the last few centimetres of glass.
-facts: Sells | leather shoes for men ;; Since | 1997 ;; Studio | KTLG ;; We did | agentic CRO
+facts: Sells | leather shoes for men ;; Since | 1997 ;; Studio | KTLG ;; We did | pages that sell
 stats:
 sources: https://redchief.in/pages/about-us
 ---

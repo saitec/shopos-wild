@@ -7,7 +7,7 @@ name,W,H,page,th,steps=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
 CLOCK="(()=>{let t=performance.now(),q=[],id=0;const T0=Date.now()-t;performance.now=()=>t;Date.now=()=>T0+t;window.requestAnimationFrame=f=>{q.push([++id,f]);return id};window.cancelAnimationFrame=i=>{q=q.filter(x=>x[0]!==i)};window.__tick=d=>{t+=d;const r=q;q=[];r.forEach(x=>{try{x[1](t)}catch(e){console.error(e)}})}})()"
 out=f'showcase/{name}.mp4';ff=subprocess.Popen(['ffmpeg','-v','error','-y','-f','image2pipe','-framerate',str(FPS),'-c:v','mjpeg','-i','-','-c:v','libx264','-crf','20','-preset','slow','-pix_fmt','yuv420p','-movflags','+faststart',out],stdin=subprocess.PIPE)
 with sync_playwright() as p:
-    b=p.chromium.launch(executable_path=X,args=['--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist']);g=b.new_page(viewport={'width':W,'height':H},color_scheme=th,has_touch=W<700,is_mobile=W<700,device_scale_factor=2 if W<700 else 1);g.on('pageerror',lambda e:print('ERR',e))
+    b=p.chromium.launch(executable_path=X,args=['--use-angle=swiftshader','--enable-unsafe-swiftshader','--use-angle=metal','--enable-gpu','--ignore-gpu-blocklist']);g=b.new_page(viewport={'width':W,'height':H},color_scheme=th,has_touch=W<700,is_mobile=W<700,device_scale_factor=2 if W<700 else 1);g.on('pageerror',lambda e:print('ERR',e))
     g.goto('http://localhost:4627/'+page);g.wait_for_timeout(2500);g.evaluate("document.documentElement.style.scrollBehavior='auto'");g.evaluate("(async()=>{for(const i of document.images){i.loading='eager'}await Promise.all([...document.images].map(i=>i.decode().catch(()=>0)))})()")
     c=g.context.new_cdp_session(g);c.send('Animation.enable');g.evaluate(CLOCK);n=0;last=time.time();rate=.2;y=g.evaluate('scrollY');say=time.time()
     def frame():

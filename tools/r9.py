@@ -14,9 +14,9 @@ v1=open('tools/v1.html').read();r7=open('tools/v7.html').read()
 march=re.search(r'<ol class="march".*?</ol>',r7,re.S)[0]
 STUDIOS=[('herd','elephant','An elephant in round glasses and a red turtleneck','https://content-factory-liard.vercel.app/herdunherd','patch-herdunherd','Herd Unherd','Creatives who address the elephant in the room: why can\'t AI do this?'),
 ('cf','octopus','An octopus with a pencil, a brush, a camera, scissors and a coffee','https://content-factory-liard.vercel.app','patch-content-factory','Content Factory','Code that builds whole pages of short-form content, the kind people learn to trust.'),
-('crafeed','cheetah','A cheetah straightening its tie','https://content-factory-liard.vercel.app/crafeed','patch-crafeed','Crafeed','The bridge between creative strategy and performance. Better ads, and a lot more of them.'),
-('ktlg','peacock','A peacock in glasses with a tape measure','https://katalog-virid.vercel.app','patch-ktlg','KTLG','Recursive self-improvement for storefront visuals. Every picture learns from the last one.'),
-('sloosh','duck','A duck in a raincoat and red boots','https://sloosh.ai','patch-sloosh','Sloosh','A harness that makes your agents creative, and your brand with them.'),
+('crafeed','cheetah','A cheetah straightening its tie','https://content-factory-liard.vercel.app/crafeed','patch-crafeed','Crafeed','Ads with a reason behind them and a number after them. Better ads, and a lot more of them.'),
+('ktlg','peacock','A peacock in glasses with a tape measure','https://katalog-virid.vercel.app','patch-ktlg','KTLG','Shop pictures that get better every week. Every picture learns from the last one.'),
+('sloosh','duck','A duck in a raincoat and red boots','https://sloosh.ai','patch-sloosh','Sloosh','It teaches your AI agents some taste. Yours, specifically.'),
 ('lunch','hare','A hare with huge ears holding a tiffin','','patch-4lunches','4Lunches','Listening exercises that tell you what customers really say about your brand.')]
 # the hero's second line: a different wish on every refresh, in this order, starting from sales
 WISH=['More sales.','More customers.','More eyeballs.','More dollar,|dollar, dollar.','More repeat|orders.','More full carts.','More five-star|reviews.','More word|of mouth.','More sold out|signs.','More fans.']
@@ -37,14 +37,14 @@ def poster(c,up,pic,lo,rest,i=''): return f'''<section class="sheet poster {c}"{
   {rest}
 </div></section>'''
 NAMES=''.join(f'<li>{n[0]}</li>' for n in __import__('json').loads(open('site/logos.js').read()[len('window.LOGOS='):-2])).replace('&','&amp;')
-HOW=dict(cosmix='drop',dressfolk='roll',oddgiraffe='sprout',necesera='wave',petsy='tumble',myavni='swing')
+HOW=dict(cosmix='drop',dressfolk='roll',oddgiraffe='sprout',necesera='wave',derby='tumble',myavni='swing')
 CASES=[('pea','A pea pod with huge arms lifting a barbell made of two scoops of plant protein','cosmix','Cosmix','7x','growth in Shopify revenue','green','l'),
 ('camel','A camel wearing a silk saree and marigolds','dressfolk','Dressfolk','3x','return on festive ads','pink','r'),
 ('giraffe','A giraffe in a cardigan balancing a tower of notebooks','oddgiraffe','Odd Giraffe','120%','growth in revenue','sky','l'),
 ('sloth','A sloth in satin pyjamas on a beanbag','necesera','NeceSera','2x','revenue, at a lower cost per order','lilac','r'),
-('corgi','A corgi in a cape and sunglasses on a skateboard','petsy','Petsy','Less','spent to win every new customer','yellow','l'),
-('polar','A polar bear hugging a hot water bottle','myavni','My Avni','40%','more customers coming back','red','r')]
-LG=dict(cosmix=('cosmix.svg',160,30),dressfolk=('dressfolk.webp',),oddgiraffe=('odd-giraffe.webp',),necesera=('necesera.webp',),petsy=('petsy.webp',),myavni=('my-avni.webp',))
+('denim','A horse in a full denim suit with a clover behind its ear','derby','Derby Jeans','114%','higher return on ads','yellow','l'),
+('polar','A polar bear hugging a hot water bottle','myavni','My Avni','40%','better retention','red','r')]
+LG=dict(cosmix=('cosmix.svg',160,30),dressfolk=('dressfolk.webp',),oddgiraffe=('odd-giraffe.webp',),necesera=('necesera.webp',),derby=('derby-jeans.webp',),myavni=('my-avni.webp',))
 def logo(cid,name):
     f=LG[cid];W,H=f[1:] if len(f)>1 else Image.open('site/img/logos/'+f[0]).size;k=min(1,(W/H/3.4)**.5 if W/H<3.4 else 1)
     return f'<img class="client" src="img/logos/{f[0]}" width="{W}" height="{H}" alt="{name}" style="--lk:{k:.2f}">'
@@ -87,18 +87,18 @@ html=f'''<!DOCTYPE html>
   <script>{WANTS}</script>
   {I('pearl-puffer-gloss','Girl with a Pearl Earring, cut out of paper, wearing a glossy black puffer jacket','pic','fetchpriority="high"')}
   <p class="motto">{motto}</p>
-  <div class="say"><p>An AI lab that acquires and accelerates creative studios. We strap jetpacks to your brand.</p><a class="btn" href="tasting.html">Come in for a tasting</a></div>
+  <div class="say"><p>An AI lab that acquires and accelerates creative studios. <span>We strap jetpacks to your brand.</span></p><a class="btn" href="tasting.html">Come in for a tasting</a></div>
 </div></section>
 
 <!-- 2. where everything is going -->
 {poster('d1',F('Dead|Internet','up'),I('deadpc','An old beige computer lying in a small coffin with lilies','pic'),F('Theory.','lo',True),'<p class="say">In 2021, a forum post said the web was mostly bots talking to bots. Everyone laughed. Scrolled lately?</p>'+clip('lowquality','c1','A wall of video thumbnails with the words: enter low quality title here for maximum engagement')+clip('hopescroll','c2','A person at a desk under the word hopescrolling'),'dead')}
 
 <!-- 3. the wall: every ad the same, then every one alive -->
-<section class="sheet pin story" id="story" data-pin style="--len:6"><div class="stage">
+<section class="sheet pin story" id="story" data-pin style="--len:3.6"><div class="stage">
   <div class="wall" id="wall" aria-hidden="true"></div>
-  <div class="beat" data-s="-1" data-e=".25"><h2><span>Now every brand</span> <span>has the same tools.</span></h2><p class="chip">Same models. Same prompts. Same ad, forty times.</p></div>
-  <div class="beat" data-s=".25" data-e=".43"><h2 class="big"><span>The middle is where</span> <span>brands go to die.</span></h2></div>
-  <div class="beat lit" data-s=".6" data-e="2"><h2><span>But what if</span> <span>the internet was</span> <span class="huge">alive?</span> <span class="huge late" data-s=".78">And tasty?</span></h2>{I('alivepc','The same computer, alive again, dancing in red clogs','dancer')}</div>
+  <div class="beat" data-s="-1" data-e=".24"><h2><span>Now every brand</span> <span>has the same tools.</span></h2><p class="chip">Same models. Same prompts. Same ad, forty times.</p></div>
+  <div class="beat" data-s=".24" data-e=".47"><h2 class="big"><span>The middle is where</span> <span>brands go to die.</span></h2></div>
+  <div class="beat lit" data-s=".62" data-e="2"><h2><span>But what if</span> <span>the internet was</span> <span class="huge">alive?</span> <span class="huge late" data-s=".8">And tasty?</span></h2>{I('alivepc','The same computer, alive again, dancing in red clogs','dancer')}</div>
 </div></section>
 </div>
 
@@ -108,7 +108,7 @@ html=f'''<!DOCTYPE html>
   <h2 class="m2"><span data-k="spread">It still takes</span> <span class="flip" id="flip">{I('hand-adam','','ha')}<b>good humans</b>{I('hand-god','','hg')}</span> <span data-k="scatter">to make something magical.</span></h2>
   {clip('unicorn','k1')}{clip('star','k2')}{clip('train','k3')}{clip('carpets','k4')}{clip('tv','k5')}
 </div></section>
-<section class="sheet pin some" id="some" data-pin style="--len:3.6"><div class="stage">
+<section class="sheet pin some" id="some" data-pin style="--len:3.2"><div class="stage">
   <h2 class="sr">Someone has to laugh at the joke first. Someone has to say "no, weirder." Someone has to bin the other 399.</h2>
   <div class="s-top" aria-hidden="true">{F('Someone|has to')}</div>
   <div class="ends" aria-hidden="true">{clip('dino','grin')}{I('sig/hotdog','','weird')}<div class="bin" id="bin"></div>
@@ -120,16 +120,17 @@ html=f'''<!DOCTYPE html>
 {poster('why',F('Average','up'),I('sig/robot','A black humanoid robot standing to attention','pic'),F('is free now.','lo',True),'<p class="say">Left alone, every model drifts to the middle. It\'s crowded there. Your brand has to be the one that isn\'t.</p>'+clip('algorithms','c1','A handmade collage that says algorithms make everything look the same')+clip('sameface','c2','A grid of near-identical selfies'),'why')}
 
 <!-- 6. the greats, eaten -->
-<section class="sheet pin feast" id="taste" data-pin style="--len:5"><div class="stage">
+<section class="sheet pin feast" id="taste" data-pin style="--len:3.8"><div class="stage">
   <h2>{F("We own|the taste.","",boil=True,k="wave")}</h2>
   <div class="ads" id="ads" role="img" aria-label="Twenty-six famous ads, from Le Chat Noir to Think Small, all swallowed by one giant mouth"></div>
+  <p class="say raised">None of these are ours. We were raised on them.</p>
   <div class="gob" id="gob" aria-hidden="true">{I('cast/mouth-open')}{I('cast/mouth-half')}{I('cast/mouth-shut')}</div>
 </div></section>
 </div>
 
 <!-- 7. how: the ball, the studios, the brand and its agents -->
-<section class="sheet pin ball" id="rollup" data-pin style="--len:3.4"><div class="stage">
-  <h2>{F('An AI lab|that','up',boil=True,k='slab')} {F('rolls up|studios.','lo',boil=True,k='tumble')}</h2>
+<section class="sheet pin ball" id="rollup" data-pin style="--len:3"><div class="stage">
+  <h2>{F('An AI lab|that','up',boil=True,k='slab')} {F('rolls up|studios.','lo',True,boil=True,k='tumble')}</h2>
   <canvas id="bigball" role="img" aria-label="A rolling ball picking up everything in its way: lamps, cameras, a knight's helmet, a piano accordion, a birthday cake, a whole shop"></canvas>
   {I('gran','A grandmother in a magenta sari and sneakers pushing the ball','gran')}
   <p class="say">The lab makes the studios better. The studios make the lab smarter. The bigger the ball gets, the more talent lands on your brand.</p>
@@ -137,13 +138,13 @@ html=f'''<!DOCTYPE html>
 
 <section class="sheet studios" id="studios"><div class="stage">
   <h2>{F("The studios own",k='swing')} {F("how you|get there.",k='tumble')}</h2>
-  <p class="say">Independent minds. Connected intelligence. Brief it once.</p>
+  <p class="say">Each one keeps its name, its people and its odd habits. You brief it once.</p>
   {book}
 </div></section>
 
-<section class="sheet pin grow" id="grow" data-pin style="--len:4"><div class="stage">
+<section class="sheet pin grow" id="grow" data-pin style="--len:3"><div class="stage">
   <h2>{F('A brand is an','up',k='wave')} {F('RL environment','lo',boil=True,k='sprout')}</h2>
-  <p class="crew"><span class="sr">With tens, hundreds, or thousands of agents working on it.</span><span aria-hidden="true">with <b id="crew">tens</b> of agents working on it.</span><a class="mem" href="memory.html">Brand Memory&trade; keeps what they learn. <u>Next brief never starts from zero.</u></a></p>
+  <p class="crew"><span class="sr">With tens, hundreds, or thousands of agents working on it.</span><span aria-hidden="true">with <b id="crew">tens</b> of agents working on it. They try things, see what sells, and learn.</span><a class="mem" href="memory.html">Brand Memory&trade; keeps what they learn. <u>Next brief never starts from zero.</u></a></p>
   <div class="brand" id="brand">{I('jetpack','A little paper shop with jetpacks, riding a growth curve')}</div>
   <canvas id="pile" aria-hidden="true"></canvas>
   <svg id="curve" aria-hidden="true" preserveAspectRatio="none"><path/><polyline/></svg>
@@ -161,13 +162,12 @@ html=f'''<!DOCTYPE html>
 </div>
 
 <!-- 10. case studies -->
-<section class="sheet pin cases" id="cases" data-pin style="--len:3.6"><div class="stage">
-  <div class="pass" aria-hidden="true">{F("Because")}{F("it's")}{F("survival")}{F("of the")}</div>
+<section class="sheet pin cases" id="cases" data-pin style="--len:1.5"><div class="stage">
   <p class="because">Because it's</p>
   <h2>{F('survival of',k='drop')} {F('the tastiest.','',True,True,k='stretch')}</h2>
   {march}
 </div></section>
-<section class="sheet pin show" id="show" data-pin style="--len:10" aria-label="Case studies"><div class="stage">
+<section class="sheet pin show" id="show" data-pin style="--len:6.2" aria-label="Case studies"><div class="stage">
   <ol class="track" id="track">{panels}<li class="panel turn" style="--g:var(--orange)"><article>
       <h3>{F("Who's",k='swing')} {F("next?",boil=True)}</h3>
       <div class="pitch"><p>We work with select brands whose ambition is as crazy as ours. <a href="stories.html">Read all the stories.</a></p><p class="btns"><a class="btn" href="tasting.html">Do this for my brand</a></p></div>
@@ -176,7 +176,7 @@ html=f'''<!DOCTYPE html>
 </div></section>
 
 <!-- 11. cut loose: one sheet of paper, one pair of scissors -->
-<section class="sheet pin cut" id="cut" data-pin style="--len:3.6"><div class="stage">
+<section class="sheet pin cut" id="cut" data-pin style="--len:2.8"><div class="stage">
   <h2 class="sr">Time to cut loose.</h2>
   <div class="film">
     <button class="hole" id="reelBtn" type="button" aria-label="Pause the film"><video id="reel" muted loop playsinline preload="none" poster="img/reel.webp"><source src="img/reel.mp4" type="video/mp4"></video></button>
