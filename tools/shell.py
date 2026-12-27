@@ -25,7 +25,7 @@ def fin(g,h1,h2,btns,pic,alt,cls='',extra='',anchor='end'):
   {I(pic,alt,'fin-pic')}
 </div></section>'''
 def page(name,title,desc,body,cls='',pre='',extra='',search='',book=False,js=()):
-    nav='<a href="theory.html">Why</a><a href="lab.html">The lab</a><a href="stories.html">Work</a><a href="build.html">Build with us</a><a href="tasting.html">Book a tasting</a>'
+    nav='<a href="theory.html">Why</a><a href="hyperbrand.html">Hyperbrand</a><a href="lab.html">The lab</a><a href="stories.html">Work</a><a href="build.html">Build with us</a><a href="tasting.html">Book a tasting</a>'
     here=f'<a href="{name}.html"';nav=nav.replace(here,here+' aria-current="page"')
     S=''.join(f'<script defer src="{n}.js"></script>\n' for n in ['kit','type','tear']+(['book'] if book else [])+list(js)+['foot','sub'])
     H=f'''<!DOCTYPE html>

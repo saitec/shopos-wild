@@ -34,6 +34,7 @@ Average is free now. Every brand has the same tools, the same prompts and the sa
 | `culture.html` | Who we are and how to join in |
 | `crease/` | A secret deck of 100 cards. It only opens on a phone that folds. Way in: the culture page |
 | `theory.html` | Why the internet went grey |
+| `hyperbrand.html` | Hyperbrand: a small shopkeeper wins a power-up on every screen. Each section holds until its scene has played |
 | `tasting.html` | Come in for a tasting |
 
 <p align="center"><img src="showcase/pages.jpg" alt="Screens from every page" width="100%"></p>

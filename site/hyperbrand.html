@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hyperbrand | ShopOS</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Play your own brand. Collect the power-ups. See how small brands get big powers.">
+<link rel="icon" href="img/shopos-mark-black.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/wiggle-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/brightons.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/tex/pulp.webp" as="image">
+<link rel="stylesheet" href="hyper.css">
+</head>
+<body>
+<a class="skip" href="#cards">Skip the game</a>
+<header class="top"><a class="logo" href="index.html" aria-label="ShopOS, back to the front page"><span class="wordmark" role="img" aria-label="ShopOS"></span></a><nav aria-label="Main"><a href="theory.html">Why</a><a href="hyperbrand.html" aria-current="page">Hyperbrand</a><a href="lab.html">The lab</a><a href="stories.html">Work</a><a href="build.html">Build with us</a><a href="tasting.html">Book a tasting</a></nav></header>
+<nav id="bag" aria-label="Your power-ups"></nav>
+<main>
+<div id="game">
+<section class="lv" id="l0" style="--air:var(--yellow);--dirt:var(--red)"><div class="stage"></div><div class="words"><h1 class="hd"><span>MEET THE</span> <span>HYPERBRAND.</span></h1><p class="line" role="status">A small brand with AI helpers, and you as the boss. Want to be one?</p>
+<div class="ctl"><label class="sr" for="name">Your brand name</label><input id="name" maxlength="14" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Your brand"><div class="pick" role="group" aria-label="What you sell"></div><button class="btn" data-go>Open it</button></div></div></section>
+<section class="lv" id="l1" style="--air:var(--kraft);--dirt:var(--lilac)"><div class="stage"></div><div class="words"><h2 class="hd"><span>EVERY DESK</span> <span>TAKES A BITE.</span></h2><p class="line" role="status">Watch your ad go through a big company.</p><div class="ctl"><button class="btn" data-go>Pass it along</button></div></div></section>
+<section class="lv" id="l2" style="--air:var(--sky);--dirt:var(--orange)"><div class="stage"></div><div class="words"><h2 class="hd"><span>WRITE IT DOWN</span> <span>ONCE.</span></h2><p class="line" role="status">This AI helper has never met your brand. Drop a note in the book.</p><div class="ctl"><button class="btn" data-go>Drop the notes in</button></div></div></section>
+<section class="lv" id="l3" style="--air:var(--pink);--dirt:var(--green)"><div class="stage"></div><div class="words"><h2 class="hd"><span>LET SHOPPERS</span> <span>TEACH YOUR AD.</span></h2><p class="line" role="status">Send the ad round. See who stops.</p><div class="ctl"><button class="btn" data-go>Run a lap</button></div></div></section>
+<section class="lv" id="l4" style="--air:var(--green);--dirt:var(--cobalt);--on:var(--paper)"><div class="stage"></div><div class="words"><h2 class="hd"><span>NEVER MARK YOUR</span> <span>OWN HOMEWORK.</span></h2><p class="line" role="status">The helper gave itself a gold star. Peel it off.</p><div class="ctl"><button class="btn" data-go>Peel the star</button></div></div></section>
+<section class="lv" id="l5" style="--air:var(--orange);--dirt:var(--sky)"><div class="stage"></div><div class="words"><h2 class="hd"><span>A SIGN ASKS.</span> <span>A WALL STOPS.</span></h2><p class="line" role="status">The sign is polite. Your ad money is not. Drag the wall in.</p><div class="ctl"><button class="btn" data-go>Drop the wall</button></div></div></section>
+<section class="lv" id="l6" style="--air:var(--lilac);--dirt:var(--yellow)"><div class="stage"></div><div class="words"><h2 class="hd"><span>COPIES SINK.</span> <span>YOU DON'T.</span></h2><p class="line" role="status">Soon everybody has the same tools. Raise the water.</p><div class="ctl"><label class="sr" for="tide">Water level</label><input id="tide" type="range" min="0" max="100" value="0" step="1"><button class="btn" data-go>Raise the water</button></div></div></section>
+<section class="lv" id="l7" style="--air:var(--red);--dirt:var(--pink)"><div class="stage"></div><div class="words"><h2 class="hd"><span>THE KEYS STAY</span> <span>WITH YOU.</span></h2><p class="line" role="status">Helpers can do the work. Some doors need a person.</p><div class="ctl"><button class="btn hold" data-go><i></i><span>Hold to take the keys</span></button></div></div></section>
+</div>
+<section class="fin" id="end" style="--air:var(--cobalt)"><h2 class="hd"><span id="big">YOUR BRAND</span> <span id="got">GOT BIG.</span></h2><div class="stage"></div><div class="over"><p class="line">Go back up and open the crate.</p><p class="offer">We look at your site and ads, and tell you kindly what is bland.</p><p class="btns"><a class="btn" href="tasting.html">Book a free tasting</a><button class="btn pale" id="again" type="button">Play again</button></p></div></section>
+<section class="more" id="cards" style="--air:var(--paper)"><h2 class="hd"><span>WHO ELSE</span> <span>IS PLAYING?</span></h2><p class="line">The giants have a power-up or two. We haven't seen one show the full set in public.</p><ul class="cards"></ul></section>
+<section class="more" id="real" style="--air:var(--sky)"><h2 class="hd"><span>THE PROPER</span> <span>WORDS.</span></h2><p class="line">Tap a tile for the plain version. No exam.</p><ul class="tiles"></ul></section>
+</main>
+<div id="cue"><i></i><span aria-hidden="true">Scroll to play</span><button type="button">Skip</button></div>
+<footer class="sheet foot-sheet">
+  <p class="motto bye-line" data-k="wave">Keeping the internet alive and tasty.</p>
+  <a href="index.html" aria-label="ShopOS, back to the front page"><span class="wordmark floor"></span></a>
+  <nav class="drawers" aria-label="More ShopOS"><div class="drawer d-poke"><a class="tab" href="experiments.html"><span>Poke around</span></a><ul class="fan" id="fan-poke"><li style="--i:0;--x:-0.35;--r:-5"><a href="theory.html">Why</a></li><li style="--i:1;--x:0.5;--r:4"><a href="hyperbrand.html">Hyperbrand</a></li><li style="--i:2;--x:-0.55;--r:-3"><a href="lab.html">The lab</a></li><li style="--i:3;--x:0.3;--r:6"><a href="warehouse.html">The Warehouse</a></li><li style="--i:4;--x:-0.45;--r:-4"><a href="experiments.html">Experiments</a></li><li style="--i:5;--x:0.55;--r:3"><a href="more.html">Tell me more</a></li></ul></div><div class="drawer d-work"><a class="tab" href="stories.html"><span>The work</span></a><ul class="fan" id="fan-work"><li style="--i:0;--x:-0.35;--r:-5"><a href="stories.html">Stories</a></li><li style="--i:1;--x:0.5;--r:4"><a href="culture.html">Culture</a></li><li style="--i:2;--x:-0.55;--r:-3"><a href="build.html">Build with us</a></li><li style="--i:3;--x:0.3;--r:6"><a href="tasting.html">Book a tasting</a></li></ul></div><div class="drawer d-hi"><a class="tab" href="mailto:hi@shopos.ai"><span>Say hi</span></a><ul class="fan" id="fan-hi"><li style="--i:0;--x:-0.35;--r:-5"><a href="mailto:hi@shopos.ai">hi@shopos.ai</a></li><li style="--i:1;--x:0.5;--r:4"><a href="https://www.instagram.com/shop.os.ai">Instagram</a></li><li style="--i:2;--x:-0.55;--r:-3"><a href="https://x.com/shoposai">X</a></li><li style="--i:3;--x:0.3;--r:6"><a href="https://www.linkedin.com/company/shopos-ai">LinkedIn</a></li></ul></div></nav>
+</footer>
+<script src="hero.js"></script><script src="props.js"></script><script src="hyper.js"></script><script defer src="foot.js"></script>
+</body>
+</html>

@@ -92,7 +92,7 @@ html=f'''<!DOCTYPE html>
 <a class="skip" href="#dead">Skip to the story</a>
 <header class="top">
   <a class="logo" href="#hello" aria-label="ShopOS, back to the top"><span class="wordmark" role="img" aria-label="ShopOS"></span></a>
-  <nav aria-label="Main"><a href="theory.html">Why</a><a href="lab.html">The lab</a><a href="stories.html">Work</a><a href="build.html">Build with us</a><a href="tasting.html">Book a tasting</a></nav>
+  <nav aria-label="Main"><a href="theory.html">Why</a><a href="hyperbrand.html">Hyperbrand</a><a href="lab.html">The lab</a><a href="stories.html">Work</a><a href="build.html">Build with us</a><a href="tasting.html">Book a tasting</a></nav>
 </header>
 <main>
 

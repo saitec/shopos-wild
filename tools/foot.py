@@ -3,7 +3,7 @@
 import os as _os
 _PUB=_os.environ.get('PUBLIC')
 _DRAWERS=[
- ('poke','Poke around','experiments.html',[('theory.html','Why'),('lab.html','The lab'),('warehouse.html','The Warehouse'),('experiments.html','Experiments'),('more.html','Tell me more')]),
+ ('poke','Poke around','experiments.html',[('theory.html','Why'),('hyperbrand.html','Hyperbrand'),('lab.html','The lab'),('warehouse.html','The Warehouse'),('experiments.html','Experiments'),('more.html','Tell me more')]),
  ('work','The work','stories.html',[('stories.html','Stories'),('culture.html','Culture'),('build.html','Build with us'),('tasting.html','Book a tasting')]),
  ('hi','Say hi','mailto:hi@shopos.ai',[('mailto:hi@shopos.ai','hi@shopos.ai'),('https://www.instagram.com/shop.os.ai','Instagram'),('https://x.com/shoposai','X'),('https://www.linkedin.com/company/shopos-ai','LinkedIn')]),
 ]
