@@ -2,7 +2,7 @@
 import re,shutil
 exec(open('tools/foot.py').read())
 from PIL import ImageFont,Image
-S=re.search(r'^S="(.*)"',open('tools/fonts.sh').read(),re.M)[1];f=ImageFont.truetype(S+'/wiggle/WiggleWiggle-Bold.otf',1000)
+S=re.search(r'^S="(.*)"',open('tools/fonts.sh').read(),re.M)[1];f=ImageFont.truetype(S+'/wiggle/WiggleWiggle-Bold.otf',1000,layout_engine=ImageFont.Layout.BASIC)
 w=lambda t:f.getlength(t.upper())/1000*1.02
 def F(t,c='',box=False,boil=False,k=''): # k: how it moves with the scroll, see type.js
     L=t.split('|');pad=.44 if box else 0;one=w(' '.join(L))+pad;ph=max(map(w,L))+pad;b=' '.join(f'<b>{x}</b>' for x in L);b=f'<i>{b}</i>' if box else b
@@ -92,7 +92,7 @@ html=f'''<!DOCTYPE html>
 <a class="skip" href="#dead">Skip to the story</a>
 <header class="top">
   <a class="logo" href="#hello" aria-label="ShopOS, back to the top"><span class="wordmark" role="img" aria-label="ShopOS"></span></a>
-  <nav aria-label="Main"><a href="theory.html">Why</a><a href="lab.html">The lab</a><a href="stories.html">Work</a><a href="build.html">Build with us</a><a href="tasting.html">Book a tasting</a></nav>
+  <nav aria-label="Main"><a href="theory.html">Why</a><a href="hyperbrand.html">The Hyperbrand</a><a href="lab.html">The lab</a><a href="stories.html">Work</a><a href="build.html">Build with us</a><a href="tasting.html">Book a tasting</a></nav>
 </header>
 <main>
 

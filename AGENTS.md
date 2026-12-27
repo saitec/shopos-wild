@@ -12,6 +12,7 @@ cd site && python3 -m http.server 4627
 |---|---|
 | Front page | `tools/r9.py`, `tools/r9.css` |
 | Customer stories | `stories/<name>.md` |
+| The Hyperbrand | `tools/hyperbrand.py`, `site/hyper.css`, `site/hyper.js` |
 | Culture, Tell me more, theory, tasting | `tools/culture.py`, `more.py`, `theory.py`, `tasting.py` |
 | The crease | `site/crease/` directly |
 | Looks of the inner pages | `site/sub.css` directly |

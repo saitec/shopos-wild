@@ -2,7 +2,7 @@
 import re,html
 from PIL import Image,ImageFont
 S=re.search(r'^S="(.*)"',open('tools/fonts.sh').read(),re.M)[1]
-f=ImageFont.truetype(S+'/wiggle/WiggleWiggle-Bold.otf',1000)
+f=ImageFont.truetype(S+'/wiggle/WiggleWiggle-Bold.otf',1000,layout_engine=ImageFont.Layout.BASIC)
 def w(t): return f.getlength(html.unescape(t).upper())/1000*1.012
 def strip(x): return re.sub(r'\s+',' ',re.sub(r'<svg.*?</svg>|<[^>]+>','',x,flags=re.S)).strip()
 def m(inner,pad):
