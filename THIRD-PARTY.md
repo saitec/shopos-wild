@@ -27,4 +27,4 @@ The site is already public, so these are worth sorting out soon.
 
 ## Everything else
 
-The animals were made on Sloosh. Customer names, logos and product pictures belong to the customers. The words, the code and the ShopOS marks belong to ShopOS, and there's no open licence on them.
+The animals were made on Sloosh, and so was everything in `site/img/hyper/`. Customer names, logos and product pictures belong to the customers. The words, the code and the ShopOS marks belong to ShopOS, and there's no open licence on them.

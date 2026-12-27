@@ -1,159 +1,117 @@
-/* The Hyperbrand. One number runs the page: p, how far you have come. Everything on the stage is worked out from it, so scrolling back plays it backwards. */
+/* The Hyperbrand. Each level is a long strip that slides sideways while you scroll. Everything is worked out from how far along you are, so scrolling back plays it backwards. */
 (() => {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)], calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const c01 = t => Math.max(0, Math.min(1, t)), mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t), back = t => 1 + 2.4 * (t - 1) ** 3 + 1.4 * (t - 1) ** 2, seg = (p, a, b) => c01((p - a) / (b - a));
-  let sd = 7; const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
-  const climb = $('#climb'), stage = $('#stage'), world = $('#world'), load = $('#load'), ant = $('#ant'), topbar = $('.top'), inp = $('#brand'), hint = $('#hint');
-  const heap = $$('#heap li'), arms = $$('#hands .arm'), ads = $$('#ads .ad'), files = $$('#files li'), heard = $$('#heard li'), snake = $('#snake'), nameEl = $('#name');
-  const layers = $$('.sc').map(el => ({ el, n: +el.dataset.n, fr: el.classList.contains('fr'), h2: $('h2', el) || $('.ln', el), card: $(':scope>.card', el) }));
-  let W = 0, H = 0, phone = false, U = 0, p = 0, was = -1, beat = 0, keys = false;
+  const c01 = t => Math.max(0, Math.min(1, t)), mix = (a, b, t) => a + (b - a) * t, ease = t => t * t * (3 - 2 * t), seg = (p, a, b) => c01((p - a) / (b - a)), read = id => JSON.parse($(id).textContent);
+  const inp = $('#brand'), in2 = $('#b2'), hud = $('#hud'), topbar = $('.top'); let W = 0, H = 0, S = 0, phone = false, catX = 0;
 
-  /* ---------- the running order: when each sheet has fully arrived ---------- */
-  //            hello pile relay fell memory hands ear  no    loop  huge  doors
-  const START = [0, 1.05, 2.95, 5.05, 6.3, 7.7, 9.1, 10.5, 12, 14.2, 15.7], REST = [0, 2.4, 3.1, 5.75, 7, 8.4, 9.6, 10.9, 12.2, 14.9, 16.3], END = 16.7, MOVE = .42, GAP = 1.05, PACE = .74;
-  const GROUND = ['yellow', 'pink', 'kraft', 'sky', 'orange', 'lilac', 'green', 'red', 'yellow', 'black', 'sky'];
-  const height = p => { let k = START.length - 1; while (k > 0 && p < START[k] - MOVE) k--; return k ? (k - 1 + ease(seg(p, START[k] - MOVE, START[k]))) * GAP : 0; };
-  climb.style.height = `calc(100svh*${(END * PACE + 1).toFixed(3)})`;
-
-  /* ---------- where the ant stands: [p, middle across, feet down, width of the ant as a share of the window's height] ---------- */
-  const DESK = [[0, .49, .975, .84], [.6, .49, .975, .84], [1.05, .72, .95, .62], [2.45, .72, .95, .62], [2.95, .87, .95, .36], [4.6, .87, .95, .36], [5.05, .7, .93, .74], [5.85, .7, .93, .74], [6.3, .7, .95, .62], [7.25, .7, .95, .62], [7.7, .71, .9, .52], [8.65, .71, .9, .52], [9.1, .73, 1.33, .65], [10.05, .73, 1.33, .65], [10.5, .8, 1.8, .78], [11.55, .8, 1.8, .78], [12, .775, .95, .385], [13.75, .775, .95, .385], [14.2, .5, .955, .2], [15.25, .5, .955, .2], [15.7, .165, .96, .2], [17, .165, .96, .2]];
-  const HAND = [[0, .5, .67, .43], [.6, .5, .67, .43], [1.05, .5, .76, .37], [2.45, .5, .76, .37], [2.95, .8, .83, .19], [4.6, .8, .83, .19], [5.05, .5, .74, .43], [5.85, .5, .74, .43], [6.3, .5, .78, .37], [7.25, .5, .78, .37], [7.7, .5, .72, .3], [8.65, .5, .72, .3], [9.1, .5, 1.04, .4], [10.05, .5, 1.04, .4], [10.5, .74, 1.6, .56], [11.55, .74, 1.6, .56], [12, .72, .8, .215], [13.75, .72, .8, .215], [14.2, .5, .7, .15], [15.25, .5, .7, .15], [15.7, .85, .235, .07], [17, .85, .235, .07]];
-  const along = (p, i) => { const K = phone ? HAND : DESK; let k = 1; while (k < K.length - 1 && p > K[k][0]) k++; return mix(K[k - 1][i], K[k][i], ease(seg(p, K[k - 1][0], K[k][0]))); };
-  const wide = () => phone ? Math.min(1, W / H / .46) : Math.min(1, W / H / 1.5), size = p => along(p, 3) * H * wide();
-  const spot = (x, y, at) => { const u = size(at); return [W * along(at, 1) + x * u, H * along(at, 2) - y * u]; }; // a point on the pile, in ant widths from its feet
-
+  /* ---------- the levels. n: how many steps of ground go by. size: [step, height of the cat as a share of the window] ---------- */
+  const SPEC = {
+    start: { n: 8.6, size: [[0, .17]], grow: [4.35, .5] },
+    lev1: { n: 10.15, size: [[0, .19]] },
+    lev2: { n: 6.6, size: [[0, .2]] },
+    lev3: { n: 8.5, size: [[0, .17]] },
+    lev4: { n: 7.5 }, lev5: { n: 7.55, size: [[0, .3]] }, lev6: { n: 5.1, size: [[0, .36]] }, lev7: { n: 4 }, lev8: { n: 2.75, hand: 3.1, size: [[0, .42]] },
+  }, FLOOR = .843, RATIO = 764 / 616;
+  const melt = $('#melt'), MSG = 'MAKE THEM LAUGH';
+  const levels = $$('.lev').map(el => { const id = el.id, s = SPEC[id]; return { id, el, s, n: +el.dataset.n, n0: s.n, pin: $('.pin', el), strip: $('.strip', el), cat: $('.pin>.cat', el), c: -1, near: false, hits: $$('.coin,.box,.power', el).map(e => ({ e, x: +e.dataset.x, kind: e.classList.contains('coin') ? 'coin' : e.classList.contains('box') ? 'box' : 'power', got: false })) }; });
+  const by = Object.fromEntries(levels.map(l => [l.id, l]));
+  // put each picture down once its place on the strip is known
   function build() {
-    W = stage.clientWidth; H = stage.clientHeight; phone = W / H <= 1; U = Math.max(...(phone ? HAND : DESK).map(k => k[3])) * H * wide(); load.style.setProperty('--u', U + 'px'); world.textContent = '';
-    const poly = (T, off) => `polygon(${T.map(([x, y]) => `${x.toFixed(2)}% ${(y + off).toFixed(1)}px`).join(',')},100% 100%,0 100%)`, add = (c, css) => { const d = document.createElement('div'); d.className = c; d.style.cssText = css; world.append(d); };
-    for (let i = GROUND.length - 1; i >= 0; i--) { sd = i * 97 + 11; const n = phone ? 22 : 54, T = Array.from({ length: n + 1 }, (_, k) => [k / n * 100, rnd() * 34]), y = i * GAP * H, last = i === GROUND.length - 1, h = GAP * H + (last ? H : 52); if (!last) add('lip', `bottom:${y}px;height:${h + 11}px;clip-path:${poly(T, 0)}`); add('band', `--c:var(--g-${GROUND[i]});bottom:${y}px;height:${h}px;${last ? '' : `clip-path:${poly(T, 2)}`}`); }
-    // the heap of meetings: five along the bottom, one on top
-    sd = 31; let k = 0; const C = ['--yellow', '--paper', '--sky', '--green', '--orange', '--lilac', '--red']; [6, 5, 4, 3, 3, 2, 1].forEach((n, r) => { for (let j = 0; j < n && k < heap.length; j++, k++) { const x = (j - (n - 1) / 2) * .19 + (rnd() - .5) * .05, el = heap[k]; el._x = x; el._y = .6 + r * .082 - Math.abs(x) * .22; el._r = (rnd() - .5) * 26; el._d = rnd(); el.style.setProperty('--c', `var(${C[(k * 3 + r) % C.length]})`); } });
-    // tags beside the four drawers, and things people say round the ear
-    const put = (els, at, spots) => els.forEach((el, i) => { const [x, y, side] = spots[i], [sx, sy] = spot(x, y, at), w = el.offsetWidth; el._x = Math.max(12, Math.min(W - w - 12, side < 0 ? sx - w : sx)); el._y = sy - el.offsetHeight / 2; el._r = [-3, 2.5, -1.5, 3][i]; });
-    const g = phone ? .19 : .21; put(files, 7, [[-g, 1.19, -1], [g, 1.05, 1], [-g, .94, -1], [g, .8, 1]]);
-    put(heard, 9.6, phone ? [[-.17, 1.74, -1], [.17, 1.6, 1], [-.17, 1.47, -1], [.2, .72, 1]] : [[-.2, 1.76, -1], [.2, 1.66, 1], [-.22, 1.5, -1], [.3, .66, 1]]);
-    crew.size(); names(); draw(true);
+    W = document.documentElement.clientWidth; H = innerHeight; phone = W / H <= 1; S = phone ? W * .92 : Math.min(W * .5, H * .98); catX = W * (phone ? .25 : .27); document.body.style.setProperty('--S', S + 'px');
+    levels.forEach(l => { l.s.n = phone && l.s.hand ? l.s.hand : l.n0; l.pace = l.id === 'lev4' || l.id === 'lev7' ? H * .55 : S * (phone ? 1 : .74); l.el.style.height = l.s.n * l.pace + H + 'px'; l.c = -1; }); const d = $('.dog'), im = $('img', d); by.lev2.dog = { x: +d.dataset.x, w: im.offsetWidth / S, h: im.offsetHeight / H };
+    names(); ladder(); melt.style.fontSize = Math.min(150, $('.melt').offsetWidth * .97 / em(MSG)) + 'px'; requestAnimationFrame(tick);
   }
 
-  /* ---------- your name, everywhere ---------- */
-  const brand = () => inp.value.trim() || 'your brand', pen = document.createElement('canvas').getContext('2d');
-  const wideAt100 = t => { pen.font = '700 100px Wiggle'; return pen.measureText(t.toUpperCase()).width || 1; };
-  function fitName(el, room, most) { el.style.fontSize = Math.min(most, room / wideAt100(brand()) * 100) + 'px'; }
-  function names() {
-    const b = brand(); $$('.yb').forEach(e => { e.textContent = b; }); inp.style.setProperty('--sz', Math.min(.082, .335 / wideAt100(b) * 100).toFixed(4));
-    ads.forEach(a => { const y = $('.yb', a); if (y) fitName(y, a.clientWidth * .88, H * (phone ? .075 : .105)); });
-    // the biggest version: one line, or two if that makes the letters bigger
-    const words = b.split(/\s+/), room = W * .93, tall = H * (phone ? .3 : .47); let best = null;
-    for (let cut = 1; cut <= words.length; cut++) { const L = [words.slice(0, cut).join(' '), words.slice(cut).join(' ')].filter(Boolean), f = Math.min(tall / L.length / .84, ...L.map(l => room / wideAt100(l) * 100)); if (!best || f > best.f) best = { L, f }; }
-    let k = 0; nameEl.textContent = ''; best.L.forEach(l => { const s = document.createElement('span'); [...l].forEach(ch => { const i = document.createElement('i'); i.textContent = ch === ' ' ? '\u00a0' : ch; i.style.setProperty('--k', k++); s.append(i); }); nameEl.append(s); });
-    nameEl.style.fontSize = best.f + 'px'; const box = best.f * .84 * best.L.length; nameEl.style.top = Math.max(phone ? 72 : 20, spot(0, 2.16, 14.9)[1] - box - (phone ? 6 : 0)) + 'px';
-    if (idea >= 0) showIdea(idea); if (round >= 0) showRound(round, false); print();
+  /* ---------- the cat ---------- */
+  let flip = 1;
+  function pose(el, h, x, y, dist, still, lean = 0) { // h height in px, x middle, y feet
+    const f = still ? 3 : ((Math.floor(dist / (h * .42)) % 4) + 4) % 4; if (el._f !== f) { el.classList.remove('f0', 'f1', 'f2', 'f3'); el.classList.add('f' + f); el._f = f; } const w = h * RATIO; if (el._w !== w) { el._w = w; el.style.setProperty('--cw', w.toFixed(1) + 'px'); }
+    el.style.transform = `translate3d(${(x - w / 2).toFixed(1)}px,${(y - h).toFixed(1)}px,0) rotate(${lean.toFixed(1)}deg) scaleX(${flip})`;
   }
-  inp.addEventListener('input', () => { hint.classList.add('off'); names(); });
-  inp.addEventListener('keydown', e => { if (e.key === 'Enter') inp.blur(); });
-
-  /* ---------- the poster that gets passed along ---------- */
-  const DESKS = [['Monday.', 'Somebody has a lovely idea.'], ['Strategy.', '\u201cDo people trust penguins?\u201d'], ['Somebody\u2019s boss.', '\u201cLove it. Say less.\u201d'], ['Legal.', '\u201cWorth what, exactly?\u201d'], ['Friday.', 'Nobody killed it. Everybody passed it along.']]; let desk = -1;
-
-  /* ---------- the person who says no ---------- */
-  const IDEAS = [[b => `${b}, the musical.`, 'No.'], [() => 'A mascot with abs.', 'No.'], [b => `${b} for dogs. The dog pays.`, 'No.'], [() => 'Half price, forever.', 'No.'], [() => 'The good one again, but braver.', 'Fine.']]; let idea = -1, ideaBy = 0;
-  function showIdea(n) { const el = $('#idea'), fresh = n !== idea; idea = n; $('#ideaSay').textContent = IDEAS[n][0](brand()); $('#ideaStamp').textContent = IDEAS[n][1]; el.classList.toggle('yes', n === 4); if (fresh) { el.classList.remove('new'); void el.offsetWidth; el.classList.add('new'); const st = $('#ideaStamp'); st.style.animation = 'none'; void st.offsetWidth; st.style.animation = ''; } $('#ideaGo').textContent = n === 4 ? 'Start again' : 'Show her another'; }
-  $('#ideaGo').addEventListener('click', () => { ideaBy = p; showIdea((idea + 1) % 5); });
-
-  /* ---------- round and round: a pretend shop gets better at posters ---------- */
-  const ROUNDS = [['Now open.', 'Nobody stopped.', 'Plain is invisible.'], ['Now on wheels.', 'People stopped. Nobody bought.', 'Wheels make them look.'], ['Open till late.', 'A queue at nine.', 'Late sells it.'], ['Last one. Run.', 'Gone by ten. One small argument.', 'Say when it runs out.'], ['Same time tomorrow?', 'They came back.', 'Regulars like to be asked.']]; let round = -1, roundBy = 0, turn = 0;
-  function showRound(n, fresh = n !== round) {
-    round = n; const el = $('#shop'), t = $('#shopSay'); el.dataset.v = n; t.textContent = ''; const y = document.createElement('b'); y.className = 'yb'; y.textContent = brand(); t.append(y, ROUNDS[n][0]); fitName(y, el.clientWidth * .82, H * .07); $('#shopHow').textContent = `Round ${n + 1}. ${ROUNDS[n][1]}`; $('#shopGo').textContent = n === 4 ? 'Start again' : 'Go round again';
-    const ol = $('#notes'); while (ol.children.length > n + 1) ol.lastChild.remove(); while (ol.children.length < n + 1) { const li = document.createElement('li'); li.textContent = ROUNDS[ol.children.length][2]; ol.append(li); }
-    if (fresh) { el.classList.remove('new'); void el.offsetWidth; el.classList.add('new'); }
+  const FLICK = [0, .35, 0, .7, .3, 1]; // it grows the way they do in games: big, small, big
+  function run(l, c, still) {
+    const s = l.s, at = c + catX / S; let h = s.size[0][1], x = catX, y = FLOOR, lean = 0, hide = false;
+    if (s.grow) { const g = seg(at, s.grow[0], s.grow[0] + .5), k = calm.matches ? +(g > 0) : g >= 1 ? 1 : g > 0 ? FLICK[Math.floor(g * 6)] : 0; h = mix(h, s.grow[1], k); x = mix(catX, phone ? W * .5 : W * .36, ease(g)); }
+    if (l.id === 'lev3') { const got = l.hits.filter(o => at >= o.x); h += got.length * .036; const last = got[got.length - 1]; if (last && !calm.matches) { const t = seg(at, last.x, last.x + .3); if (t < 1) h -= .036 * (1 - FLICK[Math.floor(t * 6)]); } }
+    const max = W * (phone ? .92 : .6) / RATIO / H; if (phone && h > .24) h = .24 + (h - .24) * .5; h = Math.min(h, max); if (l.id !== 'lev8') x = Math.max(x, h * H * RATIO * .46);
+    // hop up to every cardboard box
+    if (!calm.matches) l.hits.forEach(o => { if (o.kind === 'box') { const t = Math.abs(at - o.x) / .34; if (t < 1) { const top = .505, need = Math.max(0, FLOOR - h * .93 - top); y -= need * (1 - t * t); lean = (at - o.x) * 26; } } });
+    if (l.dog) { // along the dog's back, over its head and down again
+      const d = l.dog, a = d.x + .02, b = d.x + d.w * .8, up = .854 - d.h * .625, over = .854 - d.h * 1.0, e = d.x + d.w; if (calm.matches) { if (at > a && at < e) y = up; } else if (at > a - .35 && at < a + .12) { const t = seg(at, a - .35, a + .12); y = mix(FLOOR, up, ease(t)) - Math.sin(t * Math.PI) * .1; lean = mix(-16, 0, t); } else if (at >= a + .12 && at < b) y = up; else if (at >= b && at < e + .3) { const t = seg(at, b, e + .3), tip = .36; y = t < tip ? mix(up, over, Math.sin(t / tip * Math.PI / 2)) : mix(over, FLOOR, ((t - tip) / (1 - tip)) ** 2); lean = mix(-18, 22, t); }
+      $$('.brief', l.el).forEach((b, i) => b.classList.toggle('on', at > d.x + d.w * (.13 + i * .134) - .06));
+    }
+    if (l.id === 'lev5') { const dot = $('#dot'), t = at * 2.3, dx = Math.min(W * .94, x + h * H * .95 + Math.sin(t * 1.3) * S * .1), dy = FLOOR - .1 - Math.abs(Math.sin(t)) * .26 - seg(at, 4.6, 5.6) * .1; const gone = at > 7.3; dot.style.transform = `translate3d(${dx.toFixed(1)}px,${(dy * H).toFixed(1)}px,0)`; dot.style.visibility = gone ? 'hidden' : 'visible'; if (!calm.matches && !gone) { y -= Math.abs(Math.sin(t - .35)) * .13; lean = -Math.cos(t - .35) * 9 * Math.sign(Math.sin(t - .35)); } hide = at > 7.85; }
+    if (l.id === 'lev6') $$('.tick', l.el).forEach(k => { const sp = +getComputedStyle(k).getPropertyValue('--sp'), a = (at - +k.dataset.x + 2) * sp; $('.mn', k).style.transform = `rotate(${a.toFixed(1)}deg)`; $('.hr', k).style.transform = `rotate(${(a / 12 + 40).toFixed(1)}deg)`; });
+    if (l.id === 'lev8') { const t = seg(at, 2.6, 3.05), px = (+$('.pole').dataset.x - c) * S; if (t > 0) { x = mix(catX, px - h * H * .3, ease(t)); y = FLOOR - (calm.matches ? 0 : Math.sin(Math.min(1, t) * Math.PI) * .22); lean = calm.matches ? 0 : Math.sin(t * Math.PI * 2) * -9; } const up = ease(seg(at, 2.75, 3.2)); $('#flag').style.transform = `translate3d(0,${((1 - up) * (phone ? 30 : 34)).toFixed(2)}svh,0)`; }
+    l.cat.style.visibility = hide ? 'hidden' : 'visible'; pose(l.cat, h * H, x, y * H, at * S, still, lean);
+    let ch = false; l.hits.forEach(o => { const g = at >= o.x - (o.kind === 'box' ? .02 : .1); if (g !== o.got) { o.got = g; ch = true; o.e.classList.toggle(o.kind === 'box' ? 'hit' : 'got', g); } }); if (ch) score();
   }
-  $('#shopGo').addEventListener('click', () => { roundBy = p; hop = performance.now(); showRound((round + 1) % 5); });
 
-  /* ---------- small things you can press ---------- */
-  let hop = 0, extra = 0; ant.addEventListener('click', () => { hop = performance.now(); });
-  $('#more').addEventListener('click', () => { extra++; hop = 0; squash = 1; heap.forEach(h => { h._kick = performance.now(); }); });
-  let many = 0; const CREW = [[10, 'Ten agents.'], [60, 'Sixty agents.'], [160, 'Quite a few agents.'], [320, 'Somebody feed them.']];
-  $('#crewMore').addEventListener('click', () => { many = (many + 1) % CREW.length; $('#crewSay').textContent = CREW[many][1]; $('#crewMore').textContent = many === 3 ? 'Send some home' : 'Add more agents'; });
-  let squash = 0; stage.addEventListener('click', () => { was = -1; }); // with motion off nothing redraws by itself
+  /* ---------- round and round ---------- */
+  const LAP = read('#lapD'), wheel = $('#wheel'), wcat = $('.cat', wheel), spin = $('.spin', wheel), rim = $$('#wheel li'); let stop = -1;
+  function turn(c, still) {
+    const k = Math.min(14, Math.floor(c * 2)), i = k % 5, lap = Math.floor(k / 5) + 1, D = wheel.offsetWidth, h = D * [.3, .4, .5][lap - 1]; if (k !== stop) { stop = k; rim.forEach((r, j) => r.classList.toggle('on', j === i)); const b = document.createElement('b'); b.textContent = rim[i].textContent[0] + rim[i].textContent.slice(1).toLowerCase() + '. '; $('#lapSay').replaceChildren(b, LAP[i]); $('#lapN').textContent = lap; $('#lapK').textContent = Math.floor((k + 1) / 5); }
+    const a = calm.matches ? 0 : c * 144; spin.style.transform = `rotate(${(-a).toFixed(1)}deg)`; pose(wcat, h, h * RATIO / 2, h, c * D * 1.2, still); wcat.style.transform = `scaleX(${flip})`;
+  }
 
-  /* ---------- the crowd: small animals in outfits, drawn from one sheet ---------- */
-  const sheet = new Image(), crew = { A: [], on: false,
-    size() { const d = Math.min(2, devicePixelRatio || 1), c = $('#swarm'); c.width = W * d; c.height = H * d; this.d = d; if (!this.A.length) { sd = 5; this.A = Array.from({ length: 320 }, (_, i) => ({ s: i % 36, u: rnd(), r: i % 4, v: .5 + rnd() * .8, w: rnd() * 6.283, i })).sort((a, b) => a.r - b.r); } },
-    frame() {
-      const a = p > 7.55 && p < 9.05, w = p > 14 && p < 15.65, show = a || w, c = $('#swarm'); if (show !== this.on) { this.on = show; c.style.visibility = show ? 'visible' : 'hidden'; } if (!show || !sheet.naturalWidth) return;
-      const g = c.getContext('2d'), d = this.d, S = phone ? 34 : Math.max(38, H * .07), up = height(p), dy = (up - (a ? 5 : 9) * GAP) * H, x0 = a && !phone ? W * .4 : -S, span = W + S - x0, t = calm.matches ? 0 : performance.now() / 1000, floor0 = a ? (phone ? $('#grow .card').offsetTop - 4 : H * .985) : phone ? H * .77 : H * .99, n = a ? CREW[many][0] : phone ? 90 : 170, rise = 1 - back(a ? seg(p, 7.75, 8.1) : seg(p, 14.3, 14.6));
-      g.setTransform(d, 0, 0, d, 0, 0); g.clearRect(0, 0, W, H); for (const o of this.A) { if (o.i >= n) continue; const x = x0 + ((o.u + (a ? t * .035 * o.v : 0)) % 1) * span, hopY = Math.abs(Math.sin(t * (a ? 9 : 6.5) * o.v + o.w)) * S * (a ? .14 : .5); g.drawImage(sheet, o.s * 140, 0, 140, 140, x - S / 2, floor0 - (3 - o.r) * S * .3 - S - hopY + dy + rise * H * .3, S, S); }
-    } };
+  /* ---------- the water comes up ---------- */
+  const sea = $('#sea'), sink = $$('.sk li');
+  function flood(c) { const t = calm.matches ? Math.round(c / 4 * 3) / 3 : seg(c, .3, 3.4), low = H * .93, box = $('.sk').getBoundingClientRect(), pin = by.lev7.pin.getBoundingClientRect(), high = box.top - pin.top - 14, y = mix(low, high, t); sea.style.transform = `translate3d(0,${(y - H).toFixed(1)}px,0)`; sink.forEach(li => { const under = li.offsetTop + li.offsetParent.offsetTop + li.offsetHeight * .3 > y; li.style.rotate = under ? '9deg' : ''; }); $('#tide').textContent = t > .97 ? 'Drain it' : 'Release a new model'; }
+  $('#tide').addEventListener('click', () => { const l = by.lev7, t = seg(l.c, .3, 3.4); jump(l, t > .97 ? .1 : Math.min(3.9, .3 + 3.1 * (Math.floor(t * 3 + .05) + 1) / 3 + .02)); });
+
+  /* ---------- score ---------- */
+  const slots = $$('.slots i'); let onLevel = 0;
+  function score() { let n = 0, pw = 0; levels.forEach(l => { const past = l.el.getBoundingClientRect().bottom < H; l.hits.forEach(o => { if (o.got || past) o.kind === 'power' ? pw++ : n++; }); }); $('#purse').textContent = n; slots.forEach((s, i) => s.classList.toggle('on', i < pw)); }
 
   /* ---------- one frame ---------- */
-  const FAN = [-78, 78, -46, 46, -104, 104, -128, 128], show = (el, on) => { if (el._on !== on) { el._on = on; el.style.visibility = on ? 'visible' : 'hidden'; } };
-  function drop(el, a, b) { const t = calm.matches ? +(p >= a) : seg(p, a, b); show(el, t > 0); if (!t) return 0; const f = Math.min(1, t / .7), land = t > .7 ? Math.sin((t - .7) / .3 * Math.PI) * .1 : 0; el.style.transform = `translate3d(0,${(-(1 - f * f) * U * 2.6).toFixed(1)}px,0) rotate(${((1 - f) * 14).toFixed(1)}deg) scale(${(1 + land * .6).toFixed(3)},${(1 - land).toFixed(3)})`; return land; }
-  function draw(force) {
-    const now = performance.now(), b = calm.matches ? 0 : now / 83 | 0; if (!force && Math.abs(p - was) < .0004 && b === beat) return; beat = b; was = p; const up = height(p);
-    world.style.transform = `translate3d(0,${(up * H).toFixed(1)}px,0)`;
-    layers.forEach(s => {
-      const d = up - s.n * GAP, vis = Math.abs(d) < 1.02; if (vis !== s.vis || keys) { s.vis = vis; s.el.style.visibility = vis || keys ? 'visible' : 'hidden'; } if (vis || keys) s.el.style.transform = `translate3d(0,${(d * H).toFixed(1)}px,0)`;
-      if (s.fr) { const o = d > 0 ? 1 - (phone ? seg(d, .05, .17) : seg(d, .16, .36)) : 1; if (o !== s.o) { s.o = o; if (s.h2) s.h2.style.opacity = o; if (s.card) s.card.style.opacity = o < 1 ? o : ''; } }
-      const on = d > -.5 && d < .62; if (on !== s.on) { s.on = on; s.el.classList.toggle('on', on); }
-    });
-    const night = p > START[9] - .05 && p < START[10] - .05; topbar.classList.toggle('night', night); topbar.classList.toggle('up', p > .5); hint.classList.toggle('off', p > .5 || !!inp.value);
-
-    // meetings land on the ant one at a time, and one day they all slide off
-    let n = 0; const off = p > 4.95; heap.forEach((el, i) => {
-      const a = 1.12 + i * .052, t = calm.matches ? +(p >= 1.05) : seg(p, a, a + .1), f = calm.matches ? +(p >= START[3] - MOVE) : seg(p, 4.98 + el._d * .22, 5.3 + el._d * .22); if (t >= 1) n++; show(el, t > 0 && f < 1); if (!el._on) return;
-      const kick = el._kick && !calm.matches ? Math.sin(c01((now - el._kick) / 320) * Math.PI) * .03 * (el._y * 2) : 0, side = el._x < 0 ? -1 : 1, x = el._x + side * f * (.5 + el._d * .7), y = el._y - squash * .03 + kick + (1 - t * t) * 1.7 + Math.sin(f * 2.4) * .22 - f * f * 1.5;
-      el.style.transform = `translate3d(${(x * U).toFixed(1)}px,${(-y * U).toFixed(1)}px,0) rotate(${(el._r + (1 - t) * 40 * side + f * 200 * side).toFixed(1)}deg)`;
-    });
-    const met = $('#met'), shown = n + extra; if (met._n !== shown) { met._n = shown; met.textContent = shown; }
-
-    // the four things worth carrying
-    const l1 = drop($('#cab'), 6.28, 6.55), l2 = drop($('#ear'), 9.08, 9.34), l3 = drop($('#mum'), 10.48, 10.74);
-    arms.forEach((el, i) => { const a = 7.68 + (i >> 1) * .1, t = calm.matches ? +(p >= START[5]) : seg(p, a, a + .18), g = back(t), s = i % 2 ? 1 : -1; show(el, t > 0); if (!t) return; const wob = calm.matches ? 0 : Math.sin(b * .45 + i * 1.7) * 2.4; el.style.transform = `translateX(${(s * U * .1).toFixed(1)}px) rotate(${(FAN[i] * mix(.4, 1, g) + wob).toFixed(1)}deg) scale(${mix(.6, 1, t).toFixed(3)},${mix(.05, 1, g).toFixed(3)})`; });
-    const tag = (el, i, a, into, near) => { const t = calm.matches ? +(p >= a - .3) : back(seg(p, a + i * .1, a + i * .1 + .12)), f = into && !calm.matches ? ease(seg(p, into + i * .05, into + i * .05 + .16)) : 0; show(el, near && t > 0 && f < 1); if (!el._on) return; const [cx, cy] = f ? spot(0, 1.0, p) : [0, 0]; el.style.transform = `translate3d(${mix(el._x, cx - el.offsetWidth / 2, f).toFixed(1)}px,${mix(el._y, cy, f).toFixed(1)}px,0) rotate(${el._r}deg) scale(${(t * (1 - f * .8)).toFixed(3)})`; };
-    files.forEach((el, i) => tag(el, i, 6.58, 7.12, s0(4))); heard.forEach((el, i) => tag(el, i, 9.3, 9.82, s0(6)));
-
-    // the ant itself: it sags under meetings and springs up when they go
-    const weight = off ? 0 : Math.min(1, n / 24), h = hop && !calm.matches ? c01((now - hop) / 420) : 1, spring = calm.matches ? 0 : Math.sin(seg(p, 5.12, 5.42) * Math.PI) * .16; squash *= .86; if (squash < .01) squash = 0;
-    const flat = weight * .13 + l1 + l2 + l3 + squash * .08, sway = calm.matches ? 0 : Math.sin(b * .5) * .35, u = size(p);
-    ant.style.transform = `scale(${(1 + flat * .35).toFixed(3)},${(1 - flat).toFixed(3)})`; load.style.setProperty('--sag', flat);
-    const lift = (Math.sin(h * Math.PI) * .12 + spring) * u, x = W * along(p, 1), y = H * along(p, 2) - lift;
-    load.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${(sway + weight * Math.sin(b * .9) * (calm.matches ? 0 : .5)).toFixed(2)}deg) scale(${(u / U).toFixed(4)})`; $('.sign').style.translate = `0 ${(flat * .4 * U).toFixed(1)}px`;
-
-    // the poster, desk by desk
-    const at = Math.min(4, Math.floor(Math.max(0, p - 2.95) / .34)); ads.forEach((el, i) => { const t = i === 0 ? 1 : calm.matches ? +(at >= i) : ease(seg(p, 2.95 + i * .34 - .1, 2.95 + i * .34 + .04)); show(el, t > 0 && s0(2)); if (el._on) el.style.transform = `translate3d(${((1 - t) * W * .7).toFixed(1)}px,0,0) rotate(${([-2.5, 1.8, -1.2, 2.2, -1.6][i] + (1 - t) * 16).toFixed(1)}deg)`; });
-    if (at !== desk) { desk = at; const el = $('#desk'); el.textContent = ''; const q = document.createElement('b'); q.textContent = DESKS[at][1]; el.append(DESKS[at][0], q); }
-
-    if (p > 10 && p < 12) { const k = Math.min(4, Math.floor(seg(p, 10.7, 11.5) * 5)); if (idea < 0 || !ideaBy && k !== idea) showIdea(k); if (ideaBy && Math.abs(p - ideaBy) > .16) ideaBy = 0; }
-    if (p > 11.5 && p < 14.2) { const k = Math.min(4, Math.floor(seg(p, 12.05, 13.6) * 5)); if (round < 0 || !roundBy && k !== round) showRound(k); if (roundBy && Math.abs(p - roundBy) > .2) roundBy = 0; }
-    snake.classList.toggle('in', p > 11.95 && p < 13.85); const goal = Math.max(0, round) * 72 + (p > 12 && p < 13.8 ? (p - 12) * 60 : 0); turn = calm.matches ? 0 : turn + (goal - turn) * .2; snake.firstElementChild.style.transform = `rotate(${turn.toFixed(1)}deg)`;
-    nameEl.classList.toggle('in', p > 14.12 && p < 15.35); crew.frame();
+  const goal = l => c01((scrollY - l.top) / Math.max(1, l.el.offsetHeight - H)) * l.s.n; let last = 0, moved = 0, ly = -1;
+  const place = () => levels.forEach(l => { l.top = l.el.getBoundingClientRect().top + scrollY; });
+  function tick(now = 0, all) {
+    let live = null; levels.forEach(l => { const r = l.el.getBoundingClientRect(); l.top = r.top + scrollY; if (r.top > H || r.bottom < 0) { if (!all && l.c >= 0) { const end = r.bottom < 0 ? l.s.n : 0; if (l.c !== end) { l.c = l.q = end; frame(l, end, true); } return; } if (!all) return; } if (r.top < H * .55 && r.bottom > H * .55) live = l;
+      const g = goal(l); l.q = calm.matches || l.q == null || Math.abs(g - l.q) > 2 ? g : l.q + (g - l.q) * .24; if (Math.abs(g - l.q) < .0015) l.q = g; const c = !calm.matches ? l.q : l.q > l.s.n - .3 ? l.s.n : Math.round(l.q * 2) / 2, still = calm.matches || (now - moved > 130 && Math.abs(g - l.q) < .004); if (Math.abs(c - l.c) > .002 && l.c >= 0) flip = c < l.c - .003 ? -1 : c > l.c + .003 ? 1 : flip; if (c === l.c && still === l.still && !all) return; l.c = c; l.still = still; frame(l, c, still); });
+    if (live !== tick.live) { tick.live = live; gone(); hud.classList.toggle('off', !live); if (live) $('#hudN').textContent = live.n ? 'Level ' + live.n : 'Start'; score(); } const dark = live && live.id === 'lev5'; topbar.style.setProperty('--now', dark ? 'var(--paper)' : ''); if (dark !== tick.dark) { tick.dark = dark; topbar.classList.toggle('night', !!dark); }
   }
-  const s0 = n => Math.abs(height(p) - n * GAP) < 1.02;
+  function frame(l, c, still) { l.strip.style.transform = `translate3d(${(-c * S).toFixed(1)}px,0,0)`; if (l.cat) run(l, c, still); else if (l.id === 'lev4') turn(c, still); else flood(c); }
+  function loop(now) { if (scrollY !== ly) { ly = scrollY; moved = now; } tick(now); requestAnimationFrame(loop); }
+  function jump(l, c) { scrollTo({ top: l.el.getBoundingClientRect().top + scrollY + c / l.s.n * (l.el.offsetHeight - H), behavior: calm.matches ? 'auto' : 'smooth' }); }
+  $('#go').addEventListener('click', () => jump(by.start, 3));
+  $$('.pin').forEach(p => p.addEventListener('scroll', () => { p.scrollLeft = p.scrollTop = 0; }));
+  function gone() { topbar.classList.toggle('gone', !tick.live && scrollY > 40); }
+  let was = 0; addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - was) > 12) { topbar.classList.toggle('up', y > was && y > H * .3); was = y; gone(); } if (y < 40) topbar.classList.remove('up'); }, { passive: true });
 
-  /* ---------- a poster to keep ---------- */
+  /* ---------- things to pull and press in the chapters ---------- */
+  melt.textContent = ''; [...MSG].forEach(ch => { const i = document.createElement('i'); i.textContent = ch === ' ' ? '\u00a0' : ch; i.style.cssText = 'display:inline-block;font-style:normal;transition:transform .3s,opacity .3s'; melt.append(i); });
+  const ORDER = [6, 2, 12, 9, 0, 14, 4, 10, 7, 1, 13, 5, 11, 3, 8], desks = $('#desks');
+  function pass() { const n = +desks.value, k = .9 ** n, left = Math.round(MSG.length * k), pc = Math.round(k * 100); [...melt.children].forEach((e, i) => { const gone = ORDER.indexOf(i) >= left; e.style.opacity = gone ? 0 : 1; e.style.transform = gone ? 'translateY(.7em) rotate(24deg)' : ''; }); $('#deskOut').textContent = pc + '%'; $('#deskSay').textContent = `is left after ${n} ${n === 1 ? 'desk' : 'desks'}. ${n === 1 ? 'Nearly the idea you had.' : n < 5 ? 'You can still tell what it was.' : n < 9 ? 'About half the idea has gone, and everybody did a good job.' : n < 15 ? 'It is a different idea now. It has a logo on it.' : 'It says 10% off.'}`; } desks.addEventListener('input', pass); pass();
+
+  const RH = [4, 12, 52, 250], svg = $('#curve'), NS = 'http://www.w3.org/2000/svg', picks = $$('#turns button');
+  function rhythm(n) { svg.textContent = ''; const top = 1.01 ** 250, X = t => 14 + t * 770, Y = v => 350 - (v - 1) / (top - 1) * 310, add = (tag, a, t) => { const e = document.createElementNS(NS, tag); for (const k in a) e.setAttribute(k, a[k]); if (t) e.textContent = t; svg.append(e); }; const line = m => 'M' + Array.from({ length: 61 }, (_, i) => `${X(i / 60).toFixed(1)} ${Y(1.01 ** (m * i / 60)).toFixed(1)}`).join(' L'); RH.forEach(m => add('path', { d: line(m) })); add('path', { d: line(n), class: 'me' }); add('text', { x: 14, y: 377 }, 'January'); add('text', { x: 784, y: 377, 'text-anchor': 'end' }, 'December'); const v = 1.01 ** n; add('text', { x: 798, y: Math.min(346, Y(v) + 8) }, v < 2 ? '+' + Math.round((v - 1) * 100) + '%' : v.toFixed(0) + ' times'); $('#turnOut').textContent = v < 2 ? '+' + Math.round((v - 1) * 100) + '%' : v.toFixed(0) + ' times better'; $('#turnSay').textContent = `after ${n} turns of 1% each.`; picks.forEach(b => b.setAttribute('aria-pressed', +b.dataset.n === n)); }
+  picks.forEach(b => b.addEventListener('click', () => rhythm(+b.dataset.n))); rhythm(250);
+
+  const MD = read('#machD'), mb = $$('#mach button'); mb.forEach((b, i) => b.addEventListener('click', () => { mb.forEach(o => o.setAttribute('aria-pressed', o === b)); $('#machSay').textContent = MD[i]; }));
+  const LD = read('#ladD'), rung = $('#rung'), steps = $$('.stairs li'), lc = $('#ladcat');
+  function ladder() { const i = +rung.value, li = steps[i], b = $('#lad').getBoundingClientRect(); steps.forEach((s, j) => s.classList.toggle('on', j === i)); $('#ladSay').textContent = `${LD[i][1]} ${LD[i][2]}`; const hh = Math.min(li.offsetWidth * .8, H * .1 + i * 7), par = li.offsetParent === $('#lad') ? 0 : 0, was = flip; flip = 1; pose(lc, hh, li.offsetLeft + li.offsetWidth / 2 + par, li.offsetTop + 4, 0, true); flip = was; void b; }
+  rung.addEventListener('input', ladder); steps.forEach((s, i) => s.addEventListener('click', () => { rung.value = i; ladder(); }));
+
+  /* ---------- your name, and the card you take home ---------- */
+  const brand = () => inp.value.trim() || 'your brand', pen = document.createElement('canvas').getContext('2d'), em = t => { pen.font = '700 100px Wiggle'; return pen.measureText(t.toUpperCase()).width / 100 || 1; };
+  function names() { const b = brand(), f = $('#flag'); $$('.yb').forEach(e => { e.textContent = b; }); $('b', f).style.fontSize = Math.min(H * (phone ? .075 : .125), f.offsetWidth * .84 / em(b)) + 'px'; inp.style.fontSize = document.activeElement === inp && phone ? '16px' : Math.min(phone ? 1.05 : 1.45, (phone ? 5.6 : 12.4) / em(inp.value.trim() || inp.placeholder)) + 'em'; print(); }
+  inp.addEventListener('input', () => { in2.value = inp.value; names(); }); in2.addEventListener('input', () => { inp.value = in2.value; names(); }); $$('#maker select,#f5').forEach(e => e.addEventListener('input', print)); for (const e of ['focus', 'blur']) inp.addEventListener(e, names); for (const e of [inp, in2]) e.addEventListener('keydown', k => { if (k.key === 'Enter') e.blur(); });
+  const champ = new Image(); champ.onload = () => print();
   function print() {
-    const c = $('#print'), g = c.getContext('2d'), im = s => $(s + ' img'), bits = [im('#ant'), im('#cab'), im('#ear'), im('#mum'), ...arms.map(a => $('img', a))]; if (bits.some(i => !i.naturalWidth)) return;
-    g.fillStyle = '#ffd21f'; g.fillRect(0, 0, 1080, 1350); const u = 440, cx = 540, fy = 1268, D = (i, l, b, w) => { const h = w * i.naturalHeight / i.naturalWidth; g.drawImage(i, cx + l * u, fy - b * u - h * u, w * u, h * u); };
-    arms.forEach((a, i) => { const m = $('img', a), h = .56 * u, w = h * m.naturalWidth / m.naturalHeight; g.save(); g.translate(cx + (i % 2 ? 1 : -1) * u * .1, fy - .98 * u); g.rotate(FAN[i] * Math.PI / 180); g.drawImage(m, -w / 2, -h, w, h); g.restore(); });
-    D(bits[1], -.15, .615, .3); D(bits[2], -.13, 1.3, .26); D(bits[3], -.21, 1.77, .36); D(bits[0], -.505, 0, 1);
-    const b = brand().toUpperCase(), F = (t, room, most) => { let f = most; do { g.font = `700 ${f}px Wiggle`; f -= 2; } while (g.measureText(t).width > room && f > 8); return f; }; g.textAlign = 'center'; g.save(); g.translate(cx, fy - .41 * u); g.rotate(-.05); g.fillStyle = '#ff5a3c'; g.fillRect(-.2 * u, -.065 * u, .4 * u, .13 * u); g.fillStyle = '#fffdf8'; g.fillRect(-.19 * u, -.055 * u, .38 * u, .11 * u); g.fillStyle = '#14110f'; const f = F(b, .33 * u, 34); g.fillText(b, 0, f * .36); g.restore();
-    g.fillStyle = '#14110f'; const f2 = F(b, 960, 270); g.fillText(b, 540, 60 + f2 * .72); g.font = '30px Bright'; g.textAlign = 'right'; g.fillText('shopos.ai', 1022, 1312); g.textAlign = 'left'; g.fillText('Small team. Huge brand.', 58, 1312);
+    const c = $('#print'), g = c.getContext('2d'); if (!champ.naturalWidth) return; const v = i => $('#f' + i).value, b = brand().toUpperCase();
+    g.fillStyle = '#ffd21f'; g.fillRect(0, 0, 1080, 1350); g.fillStyle = '#14110f'; const f = Math.min(270, 960 / em(b)); g.font = `700 ${f}px Wiggle`; g.textAlign = 'center'; g.fillText(b, 540, 62 + f * .72); const y0 = 62 + f * .86, room = 1290 - y0, ch = Math.min(1010, room), cw = ch * champ.naturalWidth / champ.naturalHeight; g.drawImage(champ, 1060 - cw, 1320 - ch, cw, ch);
+    const rows = [['IT CHASES', v(0)], ['IT TURNS EVERY', v(1)], ['QUICK JUDGE', v(2)], ['SLOW TRUTH', v(3)], ['IT CAN NEVER', v(4)], ['WHEN UNSURE, ASK', v(5).trim() || 'a person']]; g.textAlign = 'left'; let y = y0 + 46; const wide = Math.max(440, 1000 - cw), gap = Math.min(150, (1260 - y) / 6);
+    rows.forEach(([k, t], i) => { let z = Math.min(44, gap * .32); do { g.font = `${z}px Bright`; z -= 1; } while (g.measureText(t).width > wide && z > 20); const w = Math.max(g.measureText(t).width, 200) + 44, hh = z * 1.75; g.save(); g.translate(48, y); g.rotate((i % 2 ? .6 : -.7) * Math.PI / 180); g.font = `700 ${Math.min(38, gap * .27)}px Wiggle`; g.fillStyle = '#14110f'; g.fillText(k, 4, 24); g.fillStyle = ['#fffdf8', '#ff9ec4', '#a6d2ff', '#8fdda3', '#ff5a3c', '#fffdf8'][i]; g.fillRect(0, 36, w, hh); g.fillStyle = '#14110f'; g.font = `${z}px Bright`; g.fillText(t, 20, 36 + hh * .66); g.restore(); y += gap; });
+    g.font = '28px Bright'; g.fillStyle = '#14110f'; g.fillText('My first loop. shopos.ai', 50, 1318);
   }
-  $('#home').addEventListener('click', () => { print(); $('#print').toBlob(async b => { const f = new File([b], `${brand().toLowerCase().replace(/[^a-z0-9]+/g, '-')}-hyperbrand.png`, { type: 'image/png' }), bt = $('#home'); try { if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [f] })) { await navigator.share({ files: [f] }); return; } } catch { return; } const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f.name; a.click(); bt.textContent = 'It\u2019s in your downloads'; setTimeout(() => { bt.textContent = 'Take my ant home'; URL.revokeObjectURL(a.href); }, 4000); }); });
+  $('#home').addEventListener('click', () => { print(); $('#print').toBlob(async b => { const f = new File([b], `${brand().toLowerCase().replace(/[^a-z0-9]+/g, '-')}-first-loop.png`, { type: 'image/png' }), bt = $('#home'); try { if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [f] })) { await navigator.share({ files: [f] }); return; } } catch { return; } const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = f.name; a.click(); bt.textContent = 'It\u2019s in your downloads'; setTimeout(() => { bt.textContent = 'Take my card home'; URL.revokeObjectURL(a.href); }, 4000); }); });
 
-  /* ---------- run ---------- */
-  let auto = false, dir = 1, still = 0, sy = -1, held = false, done = false; const goTo = at => { auto = true; scrollTo({ top: climb.offsetTop + at * PACE * H, behavior: calm.matches ? 'auto' : 'smooth' }); };
-  $('#go').addEventListener('click', e => { e.preventDefault(); goTo(REST[1]); });
-  stage.addEventListener('focusin', e => { stage.scrollTop = 0; const s = layers.find(s => s.el.contains(e.target)); if (keys && s && Math.abs(height(p) - s.n * GAP) > .2) goTo(REST[s.n]); }); stage.addEventListener('scroll', () => { stage.scrollTop = stage.scrollLeft = 0; });
-  addEventListener('keydown', e => { if (e.key === 'Tab' && !keys) { keys = true; draw(true); } });
-  addEventListener('touchstart', () => { held = true; }, { passive: true }); for (const e of ['touchend', 'touchcancel']) addEventListener(e, () => { held = false; still = performance.now(); }, { passive: true }); for (const e of ['wheel', 'touchmove', 'keydown', 'pointerdown']) addEventListener(e, () => { done = auto = false; still = performance.now(); }, { passive: true });
-  // stopped half way through a tear? Finish it, in the direction you were going
-  function settle(now) { if (scrollY !== sy) { if (!auto && sy >= 0) { done = false; dir = scrollY > sy ? 1 : -1; } sy = scrollY; still = now; return; } if (auto && now - still > 200) auto = false; if (done || held || keys || calm.matches || now - still < 300) return; const k = START.findIndex((s, i) => i && p > s - MOVE + .03 && p < s - .03); if (k < 1) return; done = true; goTo(dir > 0 ? START[k] + .04 : START[k] - MOVE - .02); }
-  let vis = true, q = 0, last = 0, ly = 0, rose = 0; new IntersectionObserver(es => { vis = es[0].isIntersecting; }).observe(climb); const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), { threshold: .12 }); io.observe($('#yours'));
-  addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - ly) > 24) { rose = y < ly && !auto ? rose + ly - y : 0; topbar.classList.toggle('back', rose > 120 && y > innerHeight); ly = y; } }, { passive: true });
-  function loop(now) { const dt = Math.min(.05, (now - last) / 1000 || .016); last = now; if (vis) { const goal = (scrollY - climb.offsetTop) / H / PACE; q = calm.matches || Math.abs(goal - q) > 2.5 ? goal : q + (goal - q) * (1 - Math.exp(-dt * 12)); if (Math.abs(goal - q) < .0006) q = goal; p = Math.max(0, Math.min(END + .3, q)); if (calm.matches) { const k = START.findIndex((s, i) => i && p >= s - MOVE && p < s); if (k > 0) p = START[k]; } draw(); settle(now); } topbar.classList.toggle('down', !vis || scrollY > climb.offsetTop + climb.offsetHeight - H + 30); requestAnimationFrame(loop); }
-  let rw = 0, rh = 0; addEventListener('resize', () => { if (innerWidth === rw && (phone || innerHeight === rh)) return; const at = p, inside = vis; rw = innerWidth; rh = innerHeight; build(); if (inside) scrollTo(0, climb.offsetTop + at * PACE * H); });
-  $$('#load img').forEach(i => { i.loading = 'eager'; if (!i.complete) i.addEventListener('load', print); }); sheet.onload = () => { was = -1; }; setTimeout(() => { sheet.src = 'img/crew.webp'; $$('#stage img[loading=lazy]').forEach(i => { i.loading = 'eager'; }); }, 200);
-  rw = innerWidth; rh = innerHeight; build(); (document.fonts?.ready || Promise.resolve()).then(() => { build(); requestAnimationFrame(loop); });
-  window.HY = { get p() { return p; }, REST, goTo };
+  let rw = innerWidth, rh = innerHeight; addEventListener('resize', () => { if (innerWidth === rw && (phone || innerHeight === rh)) return; const l = tick.live, c = l && l.c; rw = innerWidth; rh = innerHeight; build(); if (l) scrollTo(0, l.el.getBoundingClientRect().top + scrollY + c / l.s.n * (l.el.offsetHeight - H)); });
+  $$('.lev img').forEach(i => { i.loading = 'eager'; }); champ.src = 'img/hyper/champ.webp'; build(); const im = $('.dog img'); if (!im.complete) im.addEventListener('load', build);
+  // someone arrived on a link to a chapter: the levels only got their height just now
+  (document.fonts?.ready || Promise.resolve()).then(() => { build(); if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView(); } requestAnimationFrame(loop); });
+  // letters pop up as a headline comes in
+  const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('on', e.isIntersecting)), { threshold: .05 }); $$('.hl,.side').forEach(e => io.observe(e));
+  window.HY = { by, jump, get live() { return tick.live; } };
 })();

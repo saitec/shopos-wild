@@ -31,7 +31,7 @@ Average is free now. Every brand has the same tools, the same prompts and the sa
 | `b.html` | Option B of the front page: from a brief to a win. The two are up side by side for feedback |
 | `more.html` | Tell me more: the catalog, the ads, the AI answers, the films |
 | `stories.html` | All the customer stories, and `case-*.html` for each |
-| `hyperbrand.html` | The Hyperbrand: one ant shows how brands, marketing teams and studios get built from now on. Built like Option B, and needs `b.css` |
+| `hyperbrand.html` | The Hyperbrand: a long essay you play. A small cat runs through eight levels, collects six powers and grows, with a chapter after each level. Needs `b.css` |
 | `culture.html` | Who we are and how to join in |
 | `crease/` | A secret deck of 100 cards. It only opens on a phone that folds. Way in: the culture page |
 | `theory.html` | Why the internet went grey |
@@ -65,7 +65,7 @@ sh tools/build.sh
 |---|---|
 | Words on the front page | `tools/r9.py` |
 | A customer story | `stories/<name>.md` |
-| The Hyperbrand | `tools/hyperbrand.py`, `site/hyper.css`, `site/hyper.js` |
+| The Hyperbrand | `tools/hyper/words.py` (the words and sources), `tools/hyperbrand.py`, `site/hyper.css`, `site/hyper.js` |
 | Culture, Tell me more | `tools/culture.py`, `tools/more.py` |
 | The crease | `site/crease/` (`cards.js` for the words, `show.js` for the paper theatre, `fold.js` for the folding) |
 | Looks | `tools/r9.css` (front page), `site/sub.css` (the rest) |
