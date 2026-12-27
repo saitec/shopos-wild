@@ -31,7 +31,7 @@ Average is free now. Every brand has the same tools, the same prompts and the sa
 | `b.html` | Option B of the front page: from a brief to a win. The two are up side by side for feedback |
 | `more.html` | Tell me more: the catalog, the ads, the AI answers, the films |
 | `stories.html` | All the customer stories, and `case-*.html` for each |
-| `hyperbrand.html` | The Hyperbrand: how brands, marketing teams and studios get built from now on |
+| `hyperbrand.html` | The Hyperbrand: one ant shows how brands, marketing teams and studios get built from now on. Built like Option B, and needs `b.css` |
 | `culture.html` | Who we are and how to join in |
 | `crease/` | A secret deck of 100 cards. It only opens on a phone that folds. Way in: the culture page |
 | `theory.html` | Why the internet went grey |
